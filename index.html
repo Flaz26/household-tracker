@@ -182,6 +182,9 @@ textarea.ln{min-height:140px;font:13px/1.4 ui-monospace,monospace;border:1.5px s
 .cat span{font-weight:600}.cat .tr{height:10px;border-radius:9px;background:var(--bg);overflow:hidden}.cat .tr i{display:block;height:100%;border-radius:9px;background:var(--lime-d)}
 .cat.b .tr i{background:var(--violet)}
 .life{display:block;height:6px;border-radius:6px;background:var(--bg);overflow:hidden;margin-top:6px;max-width:220px}.life i{display:block;height:100%;background:var(--teal)}.life.late i{background:var(--rose)}
+.ver{text-align:right;color:var(--mute);font-size:12px;margin:10px 4px 0}
+#upd{position:fixed;left:50%;top:max(12px,env(safe-area-inset-top));transform:translateX(-50%);z-index:45;display:flex;gap:10px;align-items:center;background:var(--lime);color:var(--lime-ink);padding:8px 8px 8px 18px;border-radius:99px;font-size:14px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.25);width:max-content;max-width:calc(100vw - 24px)}
+#upd[hidden]{display:none}#upd button{white-space:nowrap;border:0;border-radius:99px;background:var(--lime-ink);color:var(--lime);font-weight:800;min-height:40px;padding:0 16px}
 .cur{display:flex;gap:10px;align-items:center;justify-content:flex-end;color:var(--mute);font-size:13px;margin-top:14px}
 .cur input{width:72px;min-height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 10px;font-size:16px}
 .hint{font-size:13px;color:var(--mute);margin:0 4px 14px}
@@ -296,6 +299,7 @@ button,.tb a,.chip,.day{-webkit-user-select:none;user-select:none;-webkit-touch-
 <div class="gate" id="gate" hidden><div class="gwrap"><div class="glogo" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></div><h1>Your <b>Household</b></h1><p class="gtag">Chores, shopping and money, shared with the people you live with.</p><div id="gbody" aria-live="polite"></div><p class="gfoot"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Private to your household. Your email is only used to sign you in and is never shown to anyone else.</span></p></div></div>
 <div class="scrim" id="scrim"></div>
 <form class="sheet" id="sheet" aria-label="Add or edit" novalidate></form>
+<div id="upd" role="status" hidden><span>New version ready</span><button type="button" id="updb">Update</button></div>
 <div id="toast" role="status"><span id="tmsg"></span><button id="tundo" type="button">Undo</button></div>
 <input type="file" accept="image/*" capture="environment" class="vh" id="camBar" tabindex="-1" aria-hidden="true">
 <input type="file" accept="image/*" class="vh" id="picBar" tabindex="-1" aria-hidden="true">
@@ -303,6 +307,13 @@ button,.tb a,.chip,.day{-webkit-user-select:none;user-select:none;-webkit-touch-
 <input type="file" accept="image/*" class="vh" id="picSlip" tabindex="-1" aria-hidden="true">
 <script>
 {
+/* ---------- updates: version.txt on the site names the newest version; when it differs, offer a refresh ---------- */
+const APPV='2026.12.06-3';let updShown=false;
+async function checkUpdate(){if(updShown||location.protocol!=='https:'||!navigator.onLine||window.claude)return;
+  try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();
+    if(/^[0-9][0-9.\-]{3,30}$/.test(v)&&v!==APPV){updShown=true;$('upd').hidden=false}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});setInterval(checkUpdate,30*60*1000);setTimeout(checkUpdate,4000);
+document.getElementById('updb')?.addEventListener('click',()=>{$('updb').textContent='Updating…';location.reload()});
 const COLS=['chores','shopping','bills','upkeep','expenses','barcodes','members','prices'];
 const S={};for(const c of COLS)S[c]={};
 const $=id=>document.getElementById(id);
@@ -802,7 +813,7 @@ function vMe(){
   h+=installCard();
   h+='<div class="card"><p class="sub">'+ICON[theme]+'Appearance</p>'+themePicker()+'<p class="sub" style="margin-top:18px">'+svg('<circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.3" fill="currentColor"/><circle cx="12" cy="7.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="10" r="1.3" fill="currentColor"/><path d="M12 21a2.5 2.5 0 0 1 0-5h2a3 3 0 0 0 3-3"/>')+'Colours</p>'+palette()+'<button class="btn lite" type="button" data-a="colors" style="width:100%">'+svg('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>')+'Customise your colours</button>'+(Object.keys(custom).length?'<button class="hintb" type="button" data-a="resetc">Reset to the original colours</button>':'')+'</div>';
   h+='<div class="card"><p class="sub">'+ic('data')+'Your data</p><p class="empty" style="padding:0">'+(db?(navigator.onLine?'Synced with your household.':'Offline. Changes sync when you reconnect.')+(outbox.length?' '+outbox.length+' waiting.':''):'Saved on this device only.')+' A backup lets you move your lists to another device or app.</p><div class="bk"><button class="btn lite sm" type="button" data-a="backup">Copy backup</button>'+(writable?'<button class="btn lite sm" type="button" data-a="restore">Restore backup</button>':'')+'</div></div>';
-  h+='<label class="cur">Currency symbol <input id="cur" maxlength="4" value="'+esc(cur)+'" placeholder="R"></label>';
+  h+='<label class="cur">Currency symbol <input id="cur" maxlength="4" value="'+esc(cur)+'" placeholder="R"></label>'+'<p class="ver">App version '+APPV+'</p>';
   return h}
 function addMe(n){const ex=ents('members').find(([,o])=>String(o.title).toLowerCase()===n.toLowerCase()&&!o.uid);if(ex){claim(ex[0],true);return ex[1].title}
   const id=uid(),used=ents('members').map(([,o])=>o.color),col=(SWATCH.find(([v])=>!used.includes(v))||SWATCH[0])[0];
