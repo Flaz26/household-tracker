@@ -7,6 +7,12 @@ Versions follow MAJOR.MINOR.PATCH:
 
 Every release before this one is kept on GitHub as a `backup/vX.Y.Z` branch, so the app can be rolled back.
 
+## 1.7.0
+- Chore reviews: rate each other's finished chores with 1 to 5 stars (for a week after they are done). You cannot rate your own.
+- Improvement tips: each tip becomes a check box on that chore. The person doing it must tick every box before the chore counts as done.
+- Reviews section under Chores: chores to rate, everyone's average over the last 30 days, and the feedback you received.
+- Home shows a reminder when there are chores to rate; the chore list shows its rating and how many checks it has.
+
 ## 1.6.0
 - Barcode scanner picks up more items: one clear read of a long barcode is enough, small UPC-E barcodes are checked correctly, and products are looked up in the food, beauty, household and pet-food databases.
 - Less blur: Focus slider, automatic re-focusing on phones without continuous focus, and a "Phone camera" button that uses the phone's own camera app.

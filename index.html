@@ -259,6 +259,21 @@ textarea.ln{min-height:140px;font:13px/1.4 ui-monospace,monospace;border:1.5px s
 .camacts{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin-top:14px}
 .shut{width:74px;height:74px;border-radius:50%;border:5px solid var(--p3);background:var(--lime);color:var(--lime-ink);display:grid;place-items:center;padding:0}
 .shut:active{transform:scale(.94)}
+.ratec{display:flex;align-items:center;gap:12px;width:100%;border:0;text-align:left;color:var(--ink);font:inherit}.ratec span{flex:1}.ratec small{display:block;color:var(--mute);font-size:13px}.ratec>svg:first-child{color:var(--lime-d)}
+.segn{display:inline-grid;place-items:center;min-width:18px;height:18px;border-radius:9px;background:var(--rose);color:var(--rose-ink,#fff);font-size:11px;font-weight:800;padding:0 5px;margin-left:4px}
+.starsel{display:flex;gap:6px;margin:6px 0 4px}.starsel button{width:52px;height:52px;border-radius:16px;border:1.5px solid var(--p3);background:none;color:var(--p3);font-size:28px;line-height:1}
+.starsel button.on{background:var(--lime);border-color:var(--lime);color:var(--lime-ink)}
+.hintp{margin:-2px 0 6px;color:var(--pmute);font-size:13px}
+.tipadd{display:flex;gap:10px;align-items:center}.tipadd .ln{flex:1}
+.chkl{list-style:none;margin:8px 0 0;padding:0}.chkl li{display:flex;gap:10px;align-items:center;min-height:44px;border-top:1px solid var(--pline);padding:6px 0}
+.chkl p{flex:1;margin:0;font-size:15px}.chkl small{display:block;color:var(--pmute);font-size:12px}.chkl li>span{color:var(--lime-d)}
+.chkl li>button[data-a]:not(.cbx){border:0;background:none;color:var(--pmute);font-size:20px;width:40px;height:40px}
+.chkl.big li{min-height:60px}.cbx{width:34px;height:34px;flex:none;border-radius:10px;border:2px solid var(--p3);background:none;color:var(--lime-ink);display:grid;place-items:center;padding:0}
+.cbx.on{background:var(--lime);border-color:var(--lime)}
+.acts .btn:disabled{opacity:.45}
+.scl,.fbl{list-style:none;margin:0;padding:0}.scl li{display:flex;align-items:center;gap:10px;min-height:48px;border-top:1px solid var(--line);flex-wrap:wrap}.scl b{flex:1}.scl small,.fbl small{color:var(--mute);font-size:12px}
+.stars{color:var(--lime-d);letter-spacing:1px}
+.fbl>li{border-top:1px solid var(--line);padding:10px 0}.fbl>li>div{display:flex;justify-content:space-between;gap:10px}.fbl ul{margin:6px 0;padding-left:18px;font-size:14px}
 .askc{border:2px solid var(--lime);display:block}.askc .chips .btn{flex:none;width:auto}.askt{margin:0 0 12px;font-size:15px}
 .fslide{display:flex;align-items:center;gap:10px;margin:12px 2px 0;font-size:13px;font-weight:700;color:var(--pmute)}.fslide input{flex:1;accent-color:var(--lime);height:32px}
 .fauto{border:1.5px solid var(--p3);background:none;color:var(--pk);border-radius:99px;min-height:34px;padding:0 12px;font-weight:700;font-size:13px}.fauto.on{background:var(--lime);border-color:var(--lime);color:var(--lime-ink)}
@@ -352,7 +367,7 @@ button,.tb a,.chip,.day{-webkit-user-select:none;user-select:none;-webkit-touch-
 <script>
 {
 /* ---------- updates: version.txt on the site names the newest version; when it differs, offer a refresh ---------- */
-const APPV='1.6.0';let updShown=false;
+const APPV='1.7.0';let updShown=false;
 async function checkUpdate(){if(updShown||location.protocol!=='https:'||!navigator.onLine||window.claude)return;
   try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();
     if(/^[0-9][0-9.\-]{3,30}$/.test(v)&&v!==APPV){updShown=true;$('upd').hidden=false}}catch(e){}}
@@ -389,7 +404,7 @@ const svg=(p,w=18,sw=2.2)=>'<svg width="'+w+'" height="'+w+'" viewBox="0 0 24 24
 const CHECK=svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>',16,3.2),ARROW=svg('<path d="M5 12h14M13 6l6 6-6 6"/>');
 const IBAR=svg('<path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2M8 8v8M11 8v8M14 8v8M17 8v8"/>',22,2);
 const ISLIP=svg('<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/>',22,2);
-const P={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',chores:'<path d="M4 7l2 2 4-4M4 16l2 2 4-4M14 7h6M14 16h6"/>',shopping:'<path d="M5 8h14l-1.2 11a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',money:'<rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10.5h18M16 15h2"/><path d="M6 6l9-3 1.5 3"/>',people:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/>',
+const P={reviews:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',chores:'<path d="M4 7l2 2 4-4M4 16l2 2 4-4M14 7h6M14 16h6"/>',shopping:'<path d="M5 8h14l-1.2 11a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',money:'<rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10.5h18M16 15h2"/><path d="M6 6l9-3 1.5 3"/>',people:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/>',
   bills:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/>',spending:'<path d="M4 20V11M10 20V5M16 20v-6M22 20H2"/>',upkeep:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L4 16.8V20h3.2l5.3-5.3a4 4 0 0 0 5.2-5.4l-2.5 2.5-2.3-.6-.6-2.3z"/>',
   user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',addp:'<circle cx="10" cy="8" r="4"/><path d="M3 21a7 7 0 0 1 14 0M19 7v6M16 10h6"/>',share:'<path d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/>',data:'<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
   sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',cash:'<circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6v2M12 16v2"/>',link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'};
@@ -479,12 +494,13 @@ function status(t){$('status').textContent=t}
 function toast(m,fn){$('tmsg').textContent=m;undo=fn;$('tundo').hidden=!fn;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>{$('toast').classList.remove('on');undo=null},5000)}
 function buzz(){try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}}
 
-function complete(c,id,el){
+function complete(c,id,el,force){
   const o=S[c][id];if(!o||!writable)return;const before={...o},t=today();let msg,extra=null;
+  if(c==='chores'&&!o.done&&!force&&checksLeft(o).length){openChecks(id);return}
   if(el)el.classList.add('pop');buzz();
   if(c==='chores'){if(o.done){save(c,id,{...o,done:false});return}
-    if(o.repeat&&o.repeat!=='none'){const base=diff(o.due)<0?t:o.due,nx=step(base,o.repeat);save(c,id,{...o,due:nx,lastDone:t});msg='Nice. Next: '+nice(nx)}
-    else{save(c,id,{...o,done:true,lastDone:t});msg='Chore done'}}
+    if(o.repeat&&o.repeat!=='none'){const base=diff(o.due)<0?t:o.due,nx=step(base,o.repeat);save(c,id,{...o,due:nx,lastDone:t,lastBy:myName()||'',ticked:[]});msg='Nice. Next: '+nice(nx)}
+    else{save(c,id,{...o,done:true,lastDone:t,lastBy:myName()||'',ticked:[]});msg='Chore done'}}
   else if(c==='shopping'){save(c,id,{...o,got:!o.got});return}
   else if(c==='bills'){if(o.paid){save(c,id,{...o,paid:false});return}
     const amt=Number(o.amount)||0;extra=uid();save('expenses',extra,{title:o.title,amount:amt,date:t,cat:'Bills',billId:id,created:Date.now()},true);
@@ -498,6 +514,46 @@ function complete(c,id,el){
 const addBtn=(c,l)=>writable?'<button class="addb" type="button" data-a="add" data-c="'+c+'" aria-label="Add '+(l||KIND[c]).toLowerCase()+'">'+svg('<path d="M12 5v14M5 12h14"/>',18,2.6)+(l||'Add')+'</button>':'';
 const canManage=()=>!db||!ME.id||ME.isOwner;
 const members=()=>ents('members').sort((a,b)=>String(a[1].title).localeCompare(b[1].title));
+/* ---------- chore reviews: others rate a finished chore and leave improvement points; the points become a checklist for next time ---------- */
+const addD=(x,n)=>{const d=parse(x);d.setDate(d.getDate()+n);return fmt(d)};
+const checksLeft=o=>(o.checklist||[]).filter(x=>!(o.ticked||[]).includes(x.id));
+const avgStars=o=>{const r=(o.reviews||[]).slice(-10);return r.length?(Math.round(r.reduce((t,x)=>t+x.stars,0)/r.length*10)/10).toString():''};
+const canDropTip=x=>!!x&&(x.by===myName()||(SBMODE&&HH&&HH.owner===ME.id)||!SBMODE&&!db);
+function toRate(){const me=myName();if(!me)return[];const lim=addD(today(),-7);
+  return ents('chores').filter(([,o])=>o.lastBy&&o.lastBy!==me&&o.lastDone&&o.lastDone>=lim&&!(o.reviews||[]).some(r=>r.by===me&&r.of===o.lastDone)).sort((a,b)=>String(b[1].lastDone).localeCompare(a[1].lastDone))}
+const starStr=n=>'★★★★★'.slice(0,n)+'☆☆☆☆☆'.slice(0,5-n);
+function vReviews(){const me=myName(),R=toRate();let h='';
+  if(!me)return h+'<div class="card"><p class="empty">Tell the app who you are on the Home tab first, then you can rate each other’s chores.</p></div>';
+  h+='<div class="card"><p class="sub">'+ic('reviews',18)+'Rate a finished chore</p>'+(R.length?'<ul class="rows">'+R.map(([id,o])=>'<li class="row"><button class="rb" type="button" data-a="rate" data-id="'+esc(id)+'" style="padding-left:6px"><b>'+esc(o.title)+'</b><small>'+esc(o.lastBy)+' · '+esc(nice(o.lastDone))+'</small></button><button type="button" class="btn lime sm" data-a="rate" data-id="'+esc(id)+'">Rate</button></li>').join('')+'</ul>':'<p class="empty">Nothing to rate. When someone finishes a chore, you can rate it here for a week.</p>')+'</div>';
+  const all=[];for(const[id,o]of ents('chores'))for(const r of (o.reviews||[]))all.push({...r,title:o.title,id});
+  const lim=Date.now()-30*864e5,score={};for(const r of all)if(r.at>lim&&r.who){(score[r.who]=score[r.who]||[]).push(r.stars)}
+  const names=Object.keys(score).sort((a,b)=>score[b].reduce((x,y)=>x+y,0)/score[b].length-score[a].reduce((x,y)=>x+y,0)/score[a].length);
+  if(names.length)h+='<div class="card"><p class="sub">'+ic('people',18)+'Last 30 days</p><ul class="scl">'+names.map(n=>{const v=score[n],a=Math.round(v.reduce((x,y)=>x+y,0)/v.length*10)/10;return '<li><b>'+esc(n)+(n===me?' <span class="you">You</span>':'')+'</b><span class="stars" aria-label="'+a+' out of 5">'+starStr(Math.round(a))+'</span><small>'+a+' · '+v.length+' rating'+(v.length>1?'s':'')+'</small></li>'}).join('')+'</ul></div>';
+  const mine=all.filter(r=>r.who===me).sort((a,b)=>b.at-a.at).slice(0,15);
+  h+='<div class="card"><p class="sub">'+ic('user',18)+'Feedback for you</p>'+(mine.length?'<ul class="fbl">'+mine.map(r=>'<li><div><b>'+esc(r.title)+'</b><span class="stars">'+starStr(r.stars)+'</span></div>'+(r.tips&&r.tips.length?'<ul>'+r.tips.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>':'')+'<small>'+esc(r.by)+' · '+esc(ago(r.at))+'</small></li>').join('')+'</ul>':'<p class="empty">No ratings yet.</p>')+'</div>';
+  return h}
+function openRate(id){const o=S.chores[id];if(!o)return;sheet={c:'review',id,d:{stars:0,tip:''},tips:[]};drawSheet();showSheet()}
+function drawReview(){const s=sheet,o=S.chores[s.id];if(!o){closeSheet();return}
+  let h='<div class="grab"></div><h2>Rate <b>'+esc(o.title)+'</b></h2><p class="fl" style="margin-top:0">'+esc(o.lastBy)+' finished it '+esc(nice(o.lastDone))+'.</p>';
+  h+='<div class="starsel" role="radiogroup" aria-label="Stars">'+[1,2,3,4,5].map(n=>'<button type="button" role="radio" aria-checked="'+(s.d.stars===n)+'" aria-label="'+n+' star'+(n>1?'s':'')+'" class="'+(n<=s.d.stars?'on':'')+'" data-a="star" data-v="'+n+'">★</button>').join('')+'</div>';
+  h+='<label class="fl" for="f-tip">What can be better next time? (optional)</label><p class="hintp">Each point becomes a check box '+esc(o.lastBy)+' must tick before this chore counts as done.</p>';
+  h+='<div class="tipadd"><input class="ln" id="f-tip" name="tip" maxlength="120" placeholder="e.g. Wipe the counters too" value="'+esc(s.d.tip||'')+'" autocomplete="off"><button type="button" class="btn lite sm" data-a="tipadd">Add</button></div>';
+  if(s.tips.length)h+='<ul class="chkl">'+s.tips.map((t,i)=>'<li><span>☑</span><p>'+esc(t)+'</p><button type="button" data-a="tiprm" data-v="'+i+'" aria-label="Remove">×</button></li>').join('')+'</ul>';
+  $('sheet').innerHTML=h+'<div class="err" id="err"></div><div class="acts"><button class="btn">Save rating '+ARROW+'</button></div>'}
+function saveReview(){const s=sheet,o=S.chores[s.id];if(!o)return closeSheet();
+  if(String(s.d.tip||'').trim())s.tips.push(String(s.d.tip).trim().slice(0,120));
+  if(!s.d.stars){$('err').textContent='Choose 1 to 5 stars first.';return}
+  const me=myName(),at=Date.now(),tips=s.tips.slice(0,6);
+  const rv=[...(o.reviews||[]),{by:me,who:o.lastBy,of:o.lastDone,stars:s.d.stars,tips,at}].slice(-30);
+  const cl=[...(o.checklist||[]),...tips.map((t,i)=>({id:uid(),text:t,by:me,for:o.lastBy,at:at+i}))].slice(-12);
+  save('chores',s.id,{...o,reviews:rv,checklist:cl});closeSheet();toast('Thanks for the feedback'+(tips.length?' · '+tips.length+' point'+(tips.length>1?'s':'')+' added':''),null)}
+function openChecks(id){sheet={c:'checks',id,d:{}};drawSheet();showSheet()}
+function drawChecks(){const s=sheet,o=S.chores[s.id];if(!o){closeSheet();return}const tk=o.ticked||[],left=checksLeft(o).length;
+  let h='<div class="grab"></div><h2>Before you tick off <b>'+esc(o.title)+'</b></h2><p class="fl" style="margin-top:0">Your household asked for these. Tick each one when it is done.</p><ul class="chkl big">'+
+    (o.checklist||[]).map(x=>{const on=tk.includes(x.id);return '<li><button type="button" class="cbx'+(on?' on':'')+'" role="checkbox" aria-checked="'+on+'" data-a="chk" data-id="'+esc(x.id)+'">'+(on?CHECK:'')+'</button><p>'+esc(x.text)+'<small>from '+esc(x.by||'someone')+'</small></p></li>'}).join('')+'</ul>';
+  $('sheet').innerHTML=h+'<div class="acts"><button type="button" class="btn"'+(left?' disabled':'')+' data-a="chkdone">'+(left?left+' still to tick':'Mark chore done '+ARROW)+'</button></div>'}
+function tickCheck(cid){const s=sheet,o=S.chores[s&&s.id];if(!o)return;const tk=new Set(o.ticked||[]);tk.has(cid)?tk.delete(cid):tk.add(cid);save('chores',s.id,{...o,ticked:[...tk]},true);buzz();drawSheet()}
+
 /* ---------- fair share: nobody gets more than 70% of the chores compared with the least busy person, unless they agree ---------- */
 const FAIR=.7;
 function openLoad(){const L={};for(const[,o]of members())L[o.title]=0;for(const[,o]of ents('chores'))if(!o.done&&o.who&&o.who in L)L[o.who]++;return L}
@@ -511,7 +567,7 @@ function askCard(){const me=myName();if(!me)return'';const L=ents('chores').filt
 function answerAsk(id,yes){const o=S.chores[id];if(!o||!o.ask)return;const n={...o};const to=o.ask.to;delete n.ask;if(yes)n.who=to;n.askDone=yes?'accepted':'declined';save('chores',id,n);toast(yes?'It is yours. Thank you!':'Left for anyone',null)}
 
 function vHome(){
-  const M=members(),me=myName();let h=askCard();
+  const M=members(),me=myName();let h=askCard();const tr=toRate().length;if(tr)h+='<button type="button" class="card ratec" data-a="gorate">'+ic('reviews',20)+'<span><b>'+tr+' finished chore'+(tr>1?'s':'')+' to rate</b><small>Give stars and tips so everyone gets better</small></span>'+ARROW+'</button>';
   h+='<a class="fam" href="#people"><span class="stack">'+(M.length?M.slice(0,4).map(([,o])=>avatar(o.title,o.color)).join('')+(M.length>4?'<span class="dotc more">+'+(M.length-4)+'</span>':''):'<span class="dotc more">'+ic('people',18)+'</span>')+'</span><span class="famt"><b>'+(M.length?M.length+' in your household':'Who lives here?')+'</b><small>'+(M.length?esc(M.map(([,o])=>o.title).join(', ')):'Add the people who share the chores')+'</small></span>'+(canManage()&&writable?'<span class="ib lime" aria-hidden="true">'+ic('addp',20)+'</span>':'<span class="ib">'+ARROW+'</span>')+'</a>';
   if(!me&&writable){const free=M.filter(([,o])=>!o.uid);
     h+='<div class="card"><p class="sub">'+ic('user')+'Which one is you?</p>'+(free.length?'<div class="chips">'+free.map(([id,o])=>'<button type="button" class="chip" data-a="claim" data-id="'+esc(id)+'"><span class="cd" style="background:'+esc(o.color)+';color:'+inkOn(o.color)+'">'+esc(o.title[0].toUpperCase())+'</span>'+esc(o.title)+'</button>').join('')+'</div><p class="note" style="margin:10px 0 0">Not listed? Add yourself:</p>':'<p class="empty" style="padding:0">Add your name so chores can be given to you.</p>')+'<form class="ask" id="askme"><input name="n" placeholder="Your name" aria-label="Your name" autocomplete="given-name" value="'+esc(ME.name||'')+'"><button class="btn lime">Add me</button></form></div>';}
@@ -549,14 +605,15 @@ function row(c,id,o,meta,right,isDone,noTick){
 const duePill=d=>{const[w,k]=when(d);return '<span class="pill '+k+'">'+esc(w)+'</span>'};
 
 function vChores(){
-  let h='<div class="ttl"><h2>'+(cseg==='upkeep'?'Home <b>upkeep</b>':'House <b>chores</b>')+'</h2>'+addBtn(cseg==='upkeep'?'upkeep':'chores')+'</div><div class="seg" role="tablist">'+[['chores','Chores'],['upkeep','Upkeep']].map(([k,l])=>'<button type="button" data-a="cseg" data-s="'+k+'" class="'+(cseg===k?'on':'')+'">'+ic(k,16)+l+'</button>').join('')+'</div>';
+  let h='<div class="ttl"><h2>'+(cseg==='upkeep'?'Home <b>upkeep</b>':cseg==='reviews'?'Chore <b>reviews</b>':'House <b>chores</b>')+'</h2>'+(cseg==='reviews'?'':addBtn(cseg==='upkeep'?'upkeep':'chores'))+'</div><div class="seg" role="tablist">'+[['chores','Chores'],['upkeep','Upkeep'],['reviews','Reviews'+(toRate().length?'<span class="segn">'+toRate().length+'</span>':'')]].map(([k,l])=>'<button type="button" data-a="cseg" data-s="'+k+'" class="'+(cseg===k?'on':'')+'">'+ic(k,16)+l+'</button>').join('')+'</div>';
   if(cseg==='upkeep')return h+vUpkeep();
+  if(cseg==='reviews')return h+vReviews();
   const E=ents('chores');
   if(!E.length)return h+'<div class="card"><p class="empty">No chores yet. Add the jobs that keep coming round, like bins, laundry or watering, and give each one a person.</p><button class="btn lime" data-a="add" data-c="chores" type="button">Add a chore '+ARROW+'</button></div>';
   const by={};for(const[id,o]of E)(by[o.who||'Anyone']=by[o.who||'Anyone']||[]).push([id,o]);
   for(const who of Object.keys(by).sort((a,b)=>a==='Anyone'?1:b==='Anyone'?-1:a.localeCompare(b))){
     const L=by[who].sort((a,b)=>(!!a[1].done-!!b[1].done)||String(a[1].due).localeCompare(b[1].due)),n=L.filter(([,o])=>!o.done).length;
-    const mb=memberBy(who);h+='<div class="card"><div class="grp">'+(mb?avatar(who,mb[1].color):who==='Anyone'?'<span class="ini">'+ic('people',16)+'</span>':'<span class="ini">'+esc(who[0].toUpperCase())+'</span>')+esc(who)+(who===myName()?'<span class="you">You</span>':'')+'<small>'+n+' to do</small></div><ul class="rows">'+L.map(([id,o])=>row('chores',id,o,esc((o.repeat&&o.repeat!=='none'?cap(o.repeat):'Once')+(o.lastDone?' · last done '+nice(o.lastDone):'')+(o.ask?' · waiting for '+o.ask.to+' to OK':'')),o.done?'':duePill(o.due),o.done)).join('')+'</ul></div>'}
+    const mb=memberBy(who);h+='<div class="card"><div class="grp">'+(mb?avatar(who,mb[1].color):who==='Anyone'?'<span class="ini">'+ic('people',16)+'</span>':'<span class="ini">'+esc(who[0].toUpperCase())+'</span>')+esc(who)+(who===myName()?'<span class="you">You</span>':'')+'<small>'+n+' to do</small></div><ul class="rows">'+L.map(([id,o])=>row('chores',id,o,esc((o.repeat&&o.repeat!=='none'?cap(o.repeat):'Once')+(o.lastDone?' · last done '+nice(o.lastDone):'')+(o.ask?' · waiting for '+o.ask.to+' to OK':'')+((o.checklist||[]).length?' · ☑ '+o.checklist.length+' to check':'')+(avgStars(o)?' · ★ '+avgStars(o):'')),o.done?'':duePill(o.due),o.done)).join('')+'</ul></div>'}
   return h;
 }
 function vShop(){
@@ -624,7 +681,8 @@ function fields(c,d){let h='';
     h+=inp('title','What',d.title,'Take out the bins')+'<label class="fl" for="f-who">Who does it</label><div class="chips">'+(me?wc(me,dot(me)+'Me'):wc('@me','<span class="cd" style="background:var(--lime);color:var(--lime-ink)">'+ic('user',13,2.6)+'</span>Me'))+ppl.map(p=>wc(p,dot(p)+esc(p))).join('')+wc('','<span class="cd any"></span>Anyone')+'</div>';
     if(d.who==='@me')h+=inp('myname','Your name, so the chore can be yours',d.myname||ME.name||'','e.g. Gerhard',' autocomplete="given-name"');
     else h+='<input class="ln" id="f-who" name="who" value="'+esc(known(d.who)?'':d.who)+'" placeholder="Or type another name" aria-label="Someone else">';
-    h+='<label class="fl">Repeats</label>'+chips('repeat',[['none','Once'],['daily','Daily'],['weekly','Weekly'],['monthly','Monthly']],d.repeat)+dateField('due',d.due,'Due')}
+    h+='<label class="fl">Repeats</label>'+chips('repeat',[['none','Once'],['daily','Daily'],['weekly','Weekly'],['monthly','Monthly']],d.repeat)+dateField('due',d.due,'Due');
+    const cl=sheet&&sheet.id&&S.chores[sheet.id]&&S.chores[sheet.id].checklist||[];if(cl.length)h+='<label class="fl">Improvement points (ticked off each time before it counts as done)</label><ul class="chkl">'+cl.map(x=>'<li><span>☑</span><p>'+esc(x.text)+'<small>from '+esc(x.by||'someone')+'</small></p>'+(canDropTip(x)?'<button type="button" data-a="tipdel" data-id="'+esc(x.id)+'" aria-label="Remove this point">×</button>':'')+'</li>').join('')+'</ul>'}
   if(c==='shopping')h+=inp('title','Item',d.title,'Milk')+inp('qty','How many',d.qty,'2 L')+'<label class="fl">Aisle</label>'+chips('cat',AISLES.map(a=>[a,a]),d.cat)+priceFields(d,sheet&&(sheet.code||(sheet.id&&S.shopping[sheet.id]&&S.shopping[sheet.id].code)))+(storeOpts().length?'<label class="fl">Buy at</label>'+chips('store',[['','Any shop'],...storeOpts().map(x=>[x,x])],d.store||''):'')+(sheet?whereBlock(sheet):'');
   if(c==='bills')h+=inp('title','What',d.title,'Electricity')+inp('amount','Amount'+(cur?' ('+esc(cur)+')':''),d.amount,'0.00',AMT)+'<label class="fl">Repeats</label>'+chips('repeat',[['monthly','Monthly'],['yearly','Yearly'],['once','Once']],d.repeat)+dateField('due',d.due,'Due');
   if(c==='members')h+=inp('title','Name',d.title,'e.g. Sam')+'<label class="fl">Role</label>'+chips('role',ROLES.map(r=>[r,r]),d.role)+'<label class="fl">Colour</label><div class="chips">'+SWATCH.map(([v,n])=>'<button type="button" class="sw'+(v===d.color?' on':'')+'" style="background:'+v+'" data-a="chip" data-k="color" data-v="'+v+'" aria-label="'+n+'"></button>').join('')+'</div>';
@@ -632,7 +690,7 @@ function fields(c,d){let h='';
   if(c==='upkeep')h+=inp('title','What',d.title,'Service the geyser')+'<label class="fl">Every</label>'+chips('every',[[1,'Month'],[3,'3 months'],[6,'6 months'],[12,'Year']],d.every)+'<input class="ln" name="every" type="number" min="1" step="1" inputmode="numeric" value="'+esc(d.every)+'" aria-label="Every how many months"><label class="fl" for="f-last">Last done</label><input class="ln" id="f-last" type="date" name="last" value="'+esc(d.last)+'">';
   return h}
 function drawSheet(){
-  const s=sheet;if(s.c==='scan')return drawScan();if(s.c==='hhname'){$('sheet').innerHTML='<div class="grab"></div><h2>Household <b>name</b></h2><p class="fl" style="margin-top:0">Type your family name. The home screen will say “Welcome to the Smith household”.</p>'+inp('hhn','Name',s.d.hhn,'Smith')+'<div class="err" id="err"></div><div class="acts"><button class="btn">Save '+ARROW+'</button></div>';return}if(s.c==='activity')return drawAct();
+  const s=sheet;if(s.c==='scan')return drawScan();if(s.c==='hhname'){$('sheet').innerHTML='<div class="grab"></div><h2>Household <b>name</b></h2><p class="fl" style="margin-top:0">Type your family name. The home screen will say “Welcome to the Smith household”.</p>'+inp('hhn','Name',s.d.hhn,'Smith')+'<div class="err" id="err"></div><div class="acts"><button class="btn">Save '+ARROW+'</button></div>';return}if(s.c==='activity')return drawAct();if(s.c==='review')return drawReview();if(s.c==='checks')return drawChecks();
   if(s.c==='theme'){const row=(k,l,sub)=>'<div class="crow"><label for="cc-'+k+'">'+l+'<small>'+sub+'</small></label><code id="cx-'+k+'">'+curC(k)+'</code><input type="color" id="cc-'+k+'" data-ck="'+k+'" value="'+curC(k)+'"></div>';
     const dk=modeNow==='dark',ink=inkFor(curC('card')),low=contrast(ink,curC('bg'))<4.5;
     $('sheet').innerHTML='<div class="grab"></div><h2>Your <b>colours</b></h2><div class="prev" aria-hidden="true"><div class="pc"><span class="dotc" style="background:var(--lime);color:var(--lime-ink);margin:0">'+ic('home',16)+'</span><span style="flex:1"><b>Take out bins</b><small>Weekly · preview</small></span><span class="pill today">Today</span></div><div class="tags"><span class="tag k-chores">Chore</span><span class="tag k-bills">Bill</span><span class="tag k-upkeep">Upkeep</span><span class="tag k-late">Overdue</span></div></div>'
@@ -654,6 +712,8 @@ function clean(c,d){const o={...d};o.title=String(o.title||'').trim();
   return o}
 function submitSheet(){
   if(sheet.c==='scan')return saveScan();
+  if(sheet.c==='review')return saveReview();
+  if(sheet.c==='checks')return;
   if(sheet.c==='hhname'){const b=$('sheet').querySelector('.acts .btn');if(b)b.disabled=true;renameHH(sheet.d.hhn).then(er=>{if(er){if(b)b.disabled=false;$('err').textContent=er;return}closeSheet();render();toast('Saved. Welcome to the '+hhShort()+' household',null)});return}
   if(sheet.c==='theme'){saveColors();closeSheet();render();toast('Colours saved',null);return}
   if(sheet.c==='restore'){if(sheet.show)return closeSheet();let d;try{d=JSON.parse(sheet.d.txt||'').data}catch(e){}
@@ -709,6 +769,7 @@ function actText(c,p,o){
   if(!o)return p&&!['expenses','members'].includes(c)?'removed '+nm(p):'';
   if(!p)return c==='chores'?(o.ask?'asked '+o.ask.to+' to take '+nm(o):'added the chore '+nm(o)):c==='shopping'?'added '+nm(o)+' to the shopping list':c==='bills'?'added the bill '+nm(o):c==='upkeep'?'added '+nm(o)+' to upkeep':
     c==='expenses'?(o.billId?'':'spent '+money(o.amount)+' at '+nm(o)):c==='members'?(o.uid&&o.uid===ME.id?'joined the household':'added '+nm(o)+' to the household'):'';
+  if(c==='chores'&&(o.reviews||[]).length>(p.reviews||[]).length){const r=o.reviews[o.reviews.length-1];return 'rated '+r.who+'’s “'+nm(o)+'” '+r.stars+'★'+(r.tips&&r.tips.length?' with '+r.tips.length+' tip'+(r.tips.length>1?'s':''):'')}
   if(c==='chores'&&o.ask&&!p.ask)return 'asked '+o.ask.to+' to take '+nm(o);
   if(c==='chores'&&p.ask&&!o.ask&&o.askDone)return o.askDone+' '+nm(o);
   if(c==='chores'&&((o.lastDone&&o.lastDone!==p.lastDone)||(o.done&&!p.done)))return 'finished '+nm(o);
@@ -1074,6 +1135,14 @@ document.addEventListener('click',e=>{
   else if(a==='delprice'){const pid=b.dataset.id,old=S.prices[pid];if(old){remove('prices',pid);if(sheet){sheet.phOpen=true;drawSheet()}toast('Price deleted',()=>save('prices',pid,old))}}
   else if(a==='torch')torchLive();
   else if(a==='zoom')zoomLive();
+  else if(a==='rate')openRate(id);
+  else if(a==='gorate'){cseg='reviews';location.hash='chores'}
+  else if(a==='star'){sheet.d.stars=Number(b.dataset.v);drawSheet()}
+  else if(a==='tipadd'){const t=String(sheet.d.tip||'').trim();if(t){sheet.tips.push(t.slice(0,120));sheet.d.tip='';drawSheet();const f=$('f-tip');f&&f.focus()}}
+  else if(a==='tiprm'){sheet.tips.splice(Number(b.dataset.v),1);drawSheet()}
+  else if(a==='chk')tickCheck(id);
+  else if(a==='chkdone'){const cid=sheet.id;if(checksLeft(S.chores[cid]||{}).length)return;closeSheet();complete('chores',cid,null,true)}
+  else if(a==='tipdel'){const o=S.chores[sheet.id],x=o&&(o.checklist||[]).find(t=>t.id===id);if(x&&canDropTip(x)){save('chores',sheet.id,{...o,checklist:o.checklist.filter(t=>t.id!==id),ticked:(o.ticked||[]).filter(t=>t!==id)},true);drawSheet();toast('Point removed',null)}}
   else if(a==='askyes')answerAsk(id,true);
   else if(a==='askno')answerAsk(id,false);
   else if(a==='focusauto')setFocus(null);
