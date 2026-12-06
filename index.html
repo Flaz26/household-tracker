@@ -5,6 +5,8 @@
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="application-name" content="Household"><meta name="format-detection" content="telephone=no">
 <title>Household Tracker</title>
+<script>try{var R=document.documentElement,t=localStorage.getItem('ht-theme');if(t==='light'||t==='dark')R.setAttribute('data-mode',t);
+var c=JSON.parse(localStorage.getItem('ht-colors')||'{}').accent;if(/^#[0-9a-f]{6}$/i.test(c||'')){var L=[1,3,5].map(function(i){var v=parseInt(c.slice(i,i+2),16)/255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)}),l=.2126*L[0]+.7152*L[1]+.0722*L[2];R.style.setProperty('--lime',c);R.style.setProperty('--lime-ink',l>.18?'#111111':'#ffffff')}}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -39,6 +41,25 @@ h1{margin:0;font-size:clamp(30px,8vw,40px);line-height:1.05;font-weight:300;lett
 .thm button.on{background:var(--inv);color:var(--invt)}
 .thm.wide{display:flex;width:100%;background:var(--bg)}.thm.wide button{flex:1;width:auto;height:44px;border-radius:99px;display:flex;gap:6px;justify-content:center;align-items:center;font-weight:600;font-size:14px}
 .hbtns{display:flex;gap:8px;flex:none}
+#splash{position:fixed;inset:0;z-index:60;background:var(--bg);display:grid;place-items:center;transition:opacity .45s ease,visibility .45s}
+#splash.out{opacity:0;visibility:hidden}#splash.out .sp-logo{transform:scale(1.35);transition:transform .45s cubic-bezier(.5,0,.2,1)}
+.sp-in{display:grid;justify-items:center;text-align:center;padding:24px}
+.sp-logo{position:relative;width:112px;height:112px;border-radius:34px;background:var(--lime);color:var(--lime-ink);display:grid;place-items:center;animation:sp-pop .7s cubic-bezier(.3,1.5,.5,1) both,sp-float 2.6s ease-in-out .8s infinite;box-shadow:0 18px 40px color-mix(in srgb,var(--lime) 45%,transparent)}
+.sp-logo svg{position:relative;z-index:1}
+.sp-house{stroke-dasharray:1;stroke-dashoffset:1;animation:sp-draw 1s cubic-bezier(.6,0,.3,1) .35s forwards}
+.sp-door{stroke-dasharray:1;stroke-dashoffset:1;animation:sp-draw .5s ease-out 1.1s forwards}
+.sp-ring{position:absolute;inset:0;border-radius:34px;border:3px solid var(--lime);animation:sp-ring 2s ease-out .6s infinite;opacity:0}.sp-ring.r2{animation-delay:1.6s}
+.sp-name{margin:26px 0 0;font-size:26px;font-weight:300;letter-spacing:-.01em;animation:sp-up .6s ease-out .5s both}.sp-name b{font-weight:800}
+.sp-hh{margin:4px 0 0;color:var(--mute);font-size:15px;font-weight:600;min-height:22px;animation:sp-up .6s ease-out .7s both}
+.sp-dots{display:flex;gap:8px;margin-top:22px;animation:sp-up .5s ease-out .9s both}.sp-dots i{width:10px;height:10px;border-radius:50%;background:var(--lime);animation:sp-bounce 1.1s ease-in-out infinite}
+.sp-dots i:nth-child(2){background:var(--violet);animation-delay:.15s}.sp-dots i:nth-child(3){background:var(--teal);animation-delay:.3s}
+@keyframes sp-pop{from{transform:scale(.3) rotate(-25deg);opacity:0}}
+@keyframes sp-float{50%{transform:translateY(-6px)}}
+@keyframes sp-draw{to{stroke-dashoffset:0}}
+@keyframes sp-ring{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.7);opacity:0}}
+@keyframes sp-up{from{transform:translateY(14px);opacity:0}}
+@keyframes sp-bounce{0%,80%,100%{transform:translateY(0);opacity:.5}40%{transform:translateY(-10px);opacity:1}}
+@media(prefers-reduced-motion:reduce){#splash *{animation:none!important}.sp-house,.sp-door{stroke-dashoffset:0}}
 @media(max-width:360px){#modeBtn{display:none}}.bell{position:relative}.bdg{position:absolute;top:-2px;right:-2px;min-width:20px;height:20px;border-radius:10px;background:var(--rose);color:var(--rose-ink,#fff);font-size:11px;font-weight:800;display:grid;place-items:center;padding:0 5px;border:2px solid var(--bg)}.bdg[hidden]{display:none}
 .acts-l{list-style:none;margin:0;padding:0}.acts-l li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--pline)}
 .acts-l .av{width:34px;height:34px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:800;font-size:14px}
@@ -228,7 +249,7 @@ textarea.ln{min-height:140px;font:13px/1.4 ui-monospace,monospace;border:1.5px s
 .shot{display:flex;gap:14px;align-items:center;background:var(--p2);border-radius:20px;padding:10px;margin-bottom:6px}
 .shot img{width:72px;height:72px;object-fit:cover;border-radius:14px;flex:none;background:#000}
 .shot b{display:block}.shot small{color:var(--pmute);font-size:13px}
-.cam{position:relative;border-radius:22px;overflow:hidden;background:#000;aspect-ratio:3/4;max-height:56vh;max-height:56dvh;margin:0 auto;width:100%}
+.cam{position:relative;border-radius:22px;overflow:hidden;background:#000;aspect-ratio:3/4;max-height:50vh;max-height:50dvh;margin:0 auto;width:100%}
 .cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .aim{pointer-events:none;position:absolute;left:8%;right:8%;top:36%;bottom:36%;border:3px solid var(--lime);border-radius:16px;box-shadow:0 0 0 999px rgba(0,0,0,.38);transition:border-color .2s}
 .aim:after{content:"";position:absolute;left:5%;right:5%;top:50%;height:2px;background:var(--lime);box-shadow:0 0 10px var(--lime);animation:scanl 1.4s ease-in-out infinite alternate}
@@ -238,6 +259,10 @@ textarea.ln{min-height:140px;font:13px/1.4 ui-monospace,monospace;border:1.5px s
 .camacts{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin-top:14px}
 .shut{width:74px;height:74px;border-radius:50%;border:5px solid var(--p3);background:var(--lime);color:var(--lime-ink);display:grid;place-items:center;padding:0}
 .shut:active{transform:scale(.94)}
+.askc{border:2px solid var(--lime);display:block}.askc .chips .btn{flex:none;width:auto}.askt{margin:0 0 12px;font-size:15px}
+.fslide{display:flex;align-items:center;gap:10px;margin:12px 2px 0;font-size:13px;font-weight:700;color:var(--pmute)}.fslide input{flex:1;accent-color:var(--lime);height:32px}
+.fauto{border:1.5px solid var(--p3);background:none;color:var(--pk);border-radius:99px;min-height:34px;padding:0 12px;font-weight:700;font-size:13px}.fauto.on{background:var(--lime);border-color:var(--lime);color:var(--lime-ink)}
+.cbw{display:grid;justify-items:center}
 .camtop{position:absolute;top:10px;right:10px;display:flex;gap:8px}
 .cb.sm{width:42px;height:42px;background:rgba(0,0,0,.55);color:#fff;font-weight:800;font-size:14px}
 .focusx{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border:2px solid #fff;border-radius:50%;opacity:0;pointer-events:none}
@@ -306,6 +331,9 @@ button,.tb a,.chip,.day{-webkit-user-select:none;user-select:none;-webkit-touch-
 @media(min-width:720px){#view>div>.seg{max-width:520px}.sheet{padding-top:26px}}
 @media(min-width:1400px){.app{max-width:1500px}#view>div{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style></head><body>
+<div id="splash" role="status" aria-label="Loading"><div class="sp-in"><div class="sp-logo"><span class="sp-ring"></span><span class="sp-ring r2"></span><svg viewBox="2 2.5 20 20" width="58" height="58" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path class="sp-house" pathLength="1" d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/><path class="sp-door" pathLength="1" d="M9 21v-6h6v6"/></svg></div>
+<p class="sp-name">Household <b>Tracker</b></p><p class="sp-hh" id="sp-hh"></p><div class="sp-dots" aria-hidden="true"><i></i><i></i><i></i></div></div></div>
+<script>try{var h=JSON.parse(localStorage.getItem('ht-hhinfo')||'null'),n=((h&&h.name)||localStorage.getItem('ht-hhname')||'').trim().replace(/^the\s+/i,'').replace(/\s+(household|family|home|house)$/i,'');if(n&&!/^(our household|household|my household|our)$/i.test(n))document.getElementById('sp-hh').textContent='The '+n+' household'}catch(e){}</script>
 <div class="app">
   <header class="hd" id="hd"><div class="hrow"><p class="hello" id="hello">Hello</p><div class="hbtns"><button type="button" class="ib bell" id="bellBtn" data-a="activity" aria-label="Household activity"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="bdg" id="bellN" hidden></span></button><button type="button" class="ib" id="modeBtn" data-a="cycle"></button><a class="meb" href="#people" id="meBtn" aria-label="You and your household"></a></div></div><h1 id="hhTitle">Your <b>Household</b></h1></header>
   <p class="st" id="status">Loading your household…</p><p class="st net" id="net"></p>
@@ -324,7 +352,7 @@ button,.tb a,.chip,.day{-webkit-user-select:none;user-select:none;-webkit-touch-
 <script>
 {
 /* ---------- updates: version.txt on the site names the newest version; when it differs, offer a refresh ---------- */
-const APPV='1.5.0';let updShown=false;
+const APPV='1.6.0';let updShown=false;
 async function checkUpdate(){if(updShown||location.protocol!=='https:'||!navigator.onLine||window.claude)return;
   try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();
     if(/^[0-9][0-9.\-]{3,30}$/.test(v)&&v!==APPV){updShown=true;$('upd').hidden=false}}catch(e){}}
@@ -355,7 +383,7 @@ const SPEND=['Groceries','Household','Fuel','Eating out','Health','Bills','Other
 const KIND={chores:'Chore',shopping:'Item',bills:'Bill',upkeep:'Upkeep',expenses:'Expense',members:'Member'};
 const ROLES=['Adult','Teen','Child','Helper','Other'];
 const SWATCH=[['#aeff03','Lime'],['#7c4dff','Violet'],['#12d6b0','Teal'],['#e8285a','Rose'],['#b9a3ff','Lilac'],['#3a3a3a','Graphite']];
-const inkOn=c=>['#aeff03','#12d6b0','#b9a3ff'].includes(String(c).toLowerCase())?'#0d0d0d':'#ffffff';
+const inkOn=c=>/^#[0-9a-f]{6}$/i.test(String(c))?(inkFor(String(c))==='#0d0d0d'?'#0d0d0d':'#ffffff'):'#ffffff';
 const ZX='https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js';
 const svg=(p,w=18,sw=2.2)=>'<svg width="'+w+'" height="'+w+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+sw+'" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>';
 const CHECK=svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>',16,3.2),ARROW=svg('<path d="M5 12h14M13 6l6 6-6 6"/>');
@@ -383,6 +411,12 @@ function applyTheme(){if(theme==='auto')RT.removeAttribute('data-mode');else RT.
 function setTheme(t,say){theme=t;try{localStorage.setItem('ht-theme',t)}catch(e){}applyTheme();if(say)toast(t==='auto'?'Auto: follows your phone':cap(t)+' mode',null)}
 const themePicker=()=>'<div class="thm wide" role="group" aria-label="Colour mode">'+['auto','light','dark'].map(t=>'<button type="button" data-a="theme" data-t="'+t+'" class="'+(t===theme?'on':'')+'" aria-pressed="'+(t===theme)+'">'+ICON[t]+cap(t)+'</button>').join('')+'</div>';
 /* ---------- custom colours: accents for both modes, backgrounds per mode; text colours are derived for contrast ---------- */
+/* the app icon: the preset nearest your main colour (the phone keeps one icon per installed app) */
+const ICONS={lime:'#aeff03',ocean:'#38bdf8',sunset:'#ff7a45',berry:'#ff4d8d',lavender:'#a78bfa',gold:'#ffc531'};
+function iconName(){const a=(typeof custom==='object'&&custom&&/^#[0-9a-f]{6}$/i.test(custom.accent||''))?custom.accent:'#aeff03',c=[1,3,5].map(i=>parseInt(a.slice(i,i+2),16));
+  let best='lime',bd=1e9;for(const[k,v]of Object.entries(ICONS)){const d=[1,3,5].reduce((t,i,j)=>t+(parseInt(v.slice(i,i+2),16)-c[j])**2,0);if(d<bd){bd=d;best=k}}return best}
+function setAppIcon(){const n=iconName(),put=(rel,href)=>{let l=document.querySelector('link[rel="'+rel+'"]');if(!l){l=document.createElement('link');l.rel=rel;document.head.appendChild(l)}if(l.getAttribute('href')!==href)l.href=href};
+  put('icon','icons/'+n+'-192.png');put('apple-touch-icon','icons/'+n+'-192.png');const m=document.getElementById('mf');if(m&&m.getAttribute('href')!=='manifest-'+n+'.webmanifest')m.href='manifest-'+n+'.webmanifest'}
 const PRESETS=[['Lime','#aeff03','#7c4dff','#12d6b0'],['Ocean','#38bdf8','#f59e0b','#22c55e'],['Sunset','#ff7a45','#3b82f6','#14b8a6'],['Berry','#ff4d8d','#06b6d4','#a3e635'],['Lavender','#a78bfa','#f472b6','#34d399'],['Gold','#ffc531','#6366f1','#10b981']];
 const DEFC={accent:'#aeff03',money:'#7c4dff',upkeep:'#12d6b0',overdue:'#e8285a'};
 const DEFS={light:{bg:'#f1f1ef',card:'#ffffff'},dark:{bg:'#050505',card:'#101010'}};
@@ -408,7 +442,7 @@ function applyColors(){const st=RT.style;for(const p of CPROPS)st.removeProperty
   if(hexOk(m)){set('--violet',m);set('--violet-ink',inkFor(m));set('--violet-t',mix(card,m,modeNow==='dark'?.22:.16))}
   if(hexOk(u)){set('--teal',u);set('--teal-ink',inkFor(u)==='#ffffff'?'#ffffff':mix(u,'#000000',.8))}
   if(hexOk(o)){set('--rose',o);set('--rose-ink',inkFor(o))}
-  const tc=document.getElementById('tc');if(tc)tc.content=bg}
+  const tc=document.getElementById('tc');if(tc)tc.content=bg;if(typeof setAppIcon==='function')setAppIcon()}
 const curC=k=>{if(k==='bg'||k==='card'){const sf=custom[modeNow]||{};return hexOk(sf[k])?sf[k]:DEFS[modeNow][k]}return hexOk(custom[k])?custom[k]:DEFC[k]};
 function setColor(k,v,keep){if(k==='bg'||k==='card'){custom[modeNow]={...(custom[modeNow]||{}),[k]:v}}else custom[k]=v;if(!keep)saveColors();applyColors()}
 function saveColors(){try{localStorage.setItem('ht-colors',JSON.stringify(custom))}catch(e){}}
@@ -464,8 +498,20 @@ function complete(c,id,el){
 const addBtn=(c,l)=>writable?'<button class="addb" type="button" data-a="add" data-c="'+c+'" aria-label="Add '+(l||KIND[c]).toLowerCase()+'">'+svg('<path d="M12 5v14M5 12h14"/>',18,2.6)+(l||'Add')+'</button>':'';
 const canManage=()=>!db||!ME.id||ME.isOwner;
 const members=()=>ents('members').sort((a,b)=>String(a[1].title).localeCompare(b[1].title));
+/* ---------- fair share: nobody gets more than 70% of the chores compared with the least busy person, unless they agree ---------- */
+const FAIR=.7;
+function openLoad(){const L={};for(const[,o]of members())L[o.title]=0;for(const[,o]of ents('chores'))if(!o.done&&o.who&&o.who in L)L[o.who]++;return L}
+function fairCheck(name,exceptId){const L=openLoad();if(!(name in L)||Object.keys(L).length<2)return null;
+  if(exceptId&&S.chores[exceptId]&&!S.chores[exceptId].done&&S.chores[exceptId].who===name)L[name]--;
+  const n=L[name]+1;let low=null;for(const[k,v]of Object.entries(L))if(k!==name&&(low===null||v<L[low]))low=k;
+  const m=L[low];return n>FAIR*(n+m)&&n-m>=2?{n,m,low}:null}
+const fairMsg=(who,f,you)=>(you?'You':who)+' would have '+f.n+' chore'+(f.n>1?'s':'')+' while '+f.low+' has '+f.m+'. That is more than 70:30.';
+function askCard(){const me=myName();if(!me)return'';const L=ents('chores').filter(([,o])=>o.ask&&o.ask.to===me);if(!L.length)return'';
+  return L.map(([id,o])=>'<div class="card askc"><p class="sub">'+ic('chores',18)+'Can you take this one?</p><p class="askt"><b>'+esc(o.ask.by||'Someone')+'</b> asked you to take <b>'+esc(o.title)+'</b>. You already have more than your fair share, so it needs your OK.</p><div class="chips"><button type="button" class="btn lime sm" data-a="askyes" data-id="'+esc(id)+'">Take it</button><button type="button" class="btn lite sm" data-a="askno" data-id="'+esc(id)+'">No, leave it for anyone</button></div></div>').join('')}
+function answerAsk(id,yes){const o=S.chores[id];if(!o||!o.ask)return;const n={...o};const to=o.ask.to;delete n.ask;if(yes)n.who=to;n.askDone=yes?'accepted':'declined';save('chores',id,n);toast(yes?'It is yours. Thank you!':'Left for anyone',null)}
+
 function vHome(){
-  const M=members(),me=myName();let h='';
+  const M=members(),me=myName();let h=askCard();
   h+='<a class="fam" href="#people"><span class="stack">'+(M.length?M.slice(0,4).map(([,o])=>avatar(o.title,o.color)).join('')+(M.length>4?'<span class="dotc more">+'+(M.length-4)+'</span>':''):'<span class="dotc more">'+ic('people',18)+'</span>')+'</span><span class="famt"><b>'+(M.length?M.length+' in your household':'Who lives here?')+'</b><small>'+(M.length?esc(M.map(([,o])=>o.title).join(', ')):'Add the people who share the chores')+'</small></span>'+(canManage()&&writable?'<span class="ib lime" aria-hidden="true">'+ic('addp',20)+'</span>':'<span class="ib">'+ARROW+'</span>')+'</a>';
   if(!me&&writable){const free=M.filter(([,o])=>!o.uid);
     h+='<div class="card"><p class="sub">'+ic('user')+'Which one is you?</p>'+(free.length?'<div class="chips">'+free.map(([id,o])=>'<button type="button" class="chip" data-a="claim" data-id="'+esc(id)+'"><span class="cd" style="background:'+esc(o.color)+';color:'+inkOn(o.color)+'">'+esc(o.title[0].toUpperCase())+'</span>'+esc(o.title)+'</button>').join('')+'</div><p class="note" style="margin:10px 0 0">Not listed? Add yourself:</p>':'<p class="empty" style="padding:0">Add your name so chores can be given to you.</p>')+'<form class="ask" id="askme"><input name="n" placeholder="Your name" aria-label="Your name" autocomplete="given-name" value="'+esc(ME.name||'')+'"><button class="btn lime">Add me</button></form></div>';}
@@ -510,7 +556,7 @@ function vChores(){
   const by={};for(const[id,o]of E)(by[o.who||'Anyone']=by[o.who||'Anyone']||[]).push([id,o]);
   for(const who of Object.keys(by).sort((a,b)=>a==='Anyone'?1:b==='Anyone'?-1:a.localeCompare(b))){
     const L=by[who].sort((a,b)=>(!!a[1].done-!!b[1].done)||String(a[1].due).localeCompare(b[1].due)),n=L.filter(([,o])=>!o.done).length;
-    const mb=memberBy(who);h+='<div class="card"><div class="grp">'+(mb?avatar(who,mb[1].color):who==='Anyone'?'<span class="ini">'+ic('people',16)+'</span>':'<span class="ini">'+esc(who[0].toUpperCase())+'</span>')+esc(who)+(who===myName()?'<span class="you">You</span>':'')+'<small>'+n+' to do</small></div><ul class="rows">'+L.map(([id,o])=>row('chores',id,o,esc((o.repeat&&o.repeat!=='none'?cap(o.repeat):'Once')+(o.lastDone?' · last done '+nice(o.lastDone):'')),o.done?'':duePill(o.due),o.done)).join('')+'</ul></div>'}
+    const mb=memberBy(who);h+='<div class="card"><div class="grp">'+(mb?avatar(who,mb[1].color):who==='Anyone'?'<span class="ini">'+ic('people',16)+'</span>':'<span class="ini">'+esc(who[0].toUpperCase())+'</span>')+esc(who)+(who===myName()?'<span class="you">You</span>':'')+'<small>'+n+' to do</small></div><ul class="rows">'+L.map(([id,o])=>row('chores',id,o,esc((o.repeat&&o.repeat!=='none'?cap(o.repeat):'Once')+(o.lastDone?' · last done '+nice(o.lastDone):'')+(o.ask?' · waiting for '+o.ask.to+' to OK':'')),o.done?'':duePill(o.due),o.done)).join('')+'</ul></div>'}
   return h;
 }
 function vShop(){
@@ -618,7 +664,12 @@ function submitSheet(){
   if(!o.title){$('err').textContent='Give it a name first.';$('f-title').focus();return}
   if(c==='chores'&&o.who==='@me'){const n=String(d.myname||'').trim();if(!n){$('err').textContent='Type your name so this chore can be yours.';$('f-myname').focus();return}o.who=addMe(n)}
   if(c==='shopping'&&String(d.price||'').trim()&&!toPrice(d.price)){$('err').textContent='That price does not look right.';$('f-price').focus();return}
-  let pn='';if(c==='shopping'&&recordPrice(o.code||(id&&S.shopping[id]&&S.shopping[id].code),o.title,d.price,d.shop))pn=' · price saved';
+  var pn='';if(c==='shopping'&&recordPrice(o.code||(id&&S.shopping[id]&&S.shopping[id].code),o.title,d.price,d.shop))pn=' · price saved';
+  if(c==='chores'){delete o.okLoad;const prevWho=id&&S.chores[id]&&S.chores[id].who;
+    if(o.who&&o.who!==prevWho){const f=fairCheck(o.who,id);
+      if(f){if(o.who===myName()){if(!sheet.okLoad){sheet.okLoad=true;$('err').textContent=fairMsg(o.who,f,true)+' Tap Save again to take it anyway.';return}}
+        else{o.ask={to:o.who,by:myName()||'Someone',at:Date.now()};o.who='';pn=' · '+o.ask.to+' has a lot already, so they are asked to OK it'}}}
+    if(o.who&&o.ask)delete o.ask}
   const nid=id||uid();if(!id)o.created=Date.now();
   if(c==='chores'&&id&&o.due>=today())o.done=false;
   if(c==='members'){if(ents('members').some(([i,x])=>i!==id&&String(x.title).toLowerCase()===o.title.toLowerCase())){$('err').textContent='There is already a member called '+o.title+'.';return}
@@ -656,8 +707,10 @@ const nm=o=>String(o&&o.title||'').slice(0,60);
 const mineAct=o=>ME.id?o.uid===ME.id:!!o.who&&o.who===myName();
 function actText(c,p,o){
   if(!o)return p&&!['expenses','members'].includes(c)?'removed '+nm(p):'';
-  if(!p)return c==='chores'?'added the chore '+nm(o):c==='shopping'?'added '+nm(o)+' to the shopping list':c==='bills'?'added the bill '+nm(o):c==='upkeep'?'added '+nm(o)+' to upkeep':
+  if(!p)return c==='chores'?(o.ask?'asked '+o.ask.to+' to take '+nm(o):'added the chore '+nm(o)):c==='shopping'?'added '+nm(o)+' to the shopping list':c==='bills'?'added the bill '+nm(o):c==='upkeep'?'added '+nm(o)+' to upkeep':
     c==='expenses'?(o.billId?'':'spent '+money(o.amount)+' at '+nm(o)):c==='members'?(o.uid&&o.uid===ME.id?'joined the household':'added '+nm(o)+' to the household'):'';
+  if(c==='chores'&&o.ask&&!p.ask)return 'asked '+o.ask.to+' to take '+nm(o);
+  if(c==='chores'&&p.ask&&!o.ask&&o.askDone)return o.askDone+' '+nm(o);
   if(c==='chores'&&((o.lastDone&&o.lastDone!==p.lastDone)||(o.done&&!p.done)))return 'finished '+nm(o);
   if(c==='shopping'&&o.got&&!p.got)return 'bought '+nm(o);
   if(c==='bills'&&o.paid&&!p.paid)return 'paid '+nm(o);
@@ -774,7 +827,7 @@ async function onBarPhoto(file,pre){
     }catch(e){if(e&&e.code==='cancelled')return;if(e&&(e.code==='not_granted'||e.code==='images_unavailable'||e.code==='sampling_disabled'))canImg=false;sheet.note=sheet.code?'Type the name once; this barcode will be remembered.':'The barcode could not be read. Try again closer, in good light, or type the item.'}
   }else if(sheet.code&&/^\d{8,14}$/.test(sheet.code)&&navigator.onLine){sheet.msg='Barcode '+sheet.code+'. Looking it up…';drawSheet();
     const r=await offLookup(sheet.code);if(!sheet)return;
-    if(r){sheet.d={title:r.title,qty:r.qty,cat:r.cat};sheet.stores=r.stores;sheet.note='Found in Open Food Facts. Check it, then add.'}else sheet.note='New barcode. Type the name once and it will be remembered for next time.'
+    if(r){sheet.d={title:r.title,qty:r.qty,cat:r.cat};sheet.stores=r.stores;sheet.note='Found in the free Open Facts product database. Check it, then add.'}else sheet.note='This product is not in the free product database yet. Type its name once: everyone in your household will get it next time.'
   }else sheet.note=sheet.code?'New barcode. Type the name once and it will be remembered for next time.':'The barcode could not be read. Try again closer, in good light, or type the item.';
   if(!sheet)return;sheet.state='result';sheet.ctl=null;drawSheet();if(!sheet.d.title){const t=$('f-title');t&&t.focus()}
 }
@@ -804,9 +857,12 @@ async function onSlipPhoto(file){
     sheet.note=e&&e.code==='rate_limited'?'Claude is busy right now. Enter the total yourself or try again later.':'The slip could not be read. Enter the total yourself, or retake the photo flat and in good light.'}
   if(!sheet)return;sheet.state='result';sheet.ctl=null;drawSheet();
 }
-async function offLookup(code){try{const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),8000);
-  const r=await fetch('https://world.openfoodfacts.org/api/v2/product/'+encodeURIComponent(code)+'.json?fields=product_name,brands,quantity,categories_tags,stores',{signal:ctl.signal});clearTimeout(t);
-  const j=await r.json();const p=j&&j.status===1&&j.product;if(!p||!p.product_name)return null;
+const OFHOSTS=['world.openfoodfacts.org','world.openbeautyfacts.org','world.openproductsfacts.org','world.openpetfoodfacts.org'];
+async function offOne(host,code,signal){const r=await fetch('https://'+host+'/api/v2/product/'+encodeURIComponent(code)+'.json?fields=product_name,product_name_en,generic_name,brands,quantity,categories_tags,stores',{signal});
+  const j=await r.json();const p=j&&j.status===1&&j.product;if(!p)throw 0;p.product_name=p.product_name||p.product_name_en||p.generic_name;if(!p.product_name)throw 0;if(host.includes('beauty'))p.categories_tags=['hygiene',...(p.categories_tags||[])];return p}
+async function offLookup(code){try{const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),9000);
+  const codes=[code];if(code.length===12)codes.push('0'+code);if(code.length===8&&/^[01]/.test(code)&&gtinOk(upcEtoA(code)))codes.push(upcEtoA(code));
+  let p=null;try{p=await Promise.any(OFHOSTS.flatMap(h=>codes.map(c=>offOne(h,c,ctl.signal))))}catch(e){p=null}clearTimeout(t);ctl.abort();if(!p)return null;
   const tags=(p.categories_tags||[]).join(' ');const cat=/dair|milk|chees|yogh|egg/.test(tags)?'Dairy & eggs':/frozen/.test(tags)?'Frozen':/beverage|drink|water|juice|coffee|tea/.test(tags)?'Drinks':/meat|fish|seafood|poultry/.test(tags)?'Meat & fish':/bread|bakery|pastr/.test(tags)?'Bakery':/fruit|vegetable/.test(tags)?'Fruit & veg':/hygiene|cosmetic|toothpaste|shampoo|soap/.test(tags)?'Personal care':/cleaning|household|detergent/.test(tags)?'Household':'Pantry';
   return{title:[String(p.brands||'').split(',')[0].trim(),p.product_name].filter(Boolean).join(' ').slice(0,80),qty:String(p.quantity||'').slice(0,30),cat,stores:String(p.stores||'').split(',').map(x=>x.trim()).filter(Boolean).slice(0,5)}}catch(e){return null}}
 const lineNum=l=>{const m=String(l).replace(/,(\d{2})\b/g,'.$1').match(/(\d{1,3}(?:[ ,]\d{3})*|\d+)\.\d{2}(?!\d)/g);return m?Number(m[m.length-1].replace(/[ ,]/g,'')):null};
@@ -833,8 +889,11 @@ function drawScan(){
 
 /* ---------- live barcode camera: scans by itself; the round button takes a photo instead ---------- */
 let cam=null;
-const eanOk=c=>{if(!/^\d+$/.test(c))return true;if(![8,12,13,14].includes(c.length))return c.length>=6;const d=c.split('').map(Number),k=d.pop();let t=0;d.reverse().forEach((v,i)=>t+=v*(i%2?1:3));return(10-t%10)%10===k};
-function stopCam(){if(!cam)return;cam.on=false;clearTimeout(cam.t);try{cam.stream&&cam.stream.getTracks().forEach(x=>x.stop())}catch(e){}cam=null}
+const gtinOk=c=>{const d=c.split('').map(Number),k=d.pop();let t=0;d.reverse().forEach((v,i)=>t+=v*(i%2?1:3));return(10-t%10)%10===k};
+/* UPC-E (8 digits, starts with 0 or 1) carries the check digit of its long UPC-A form */
+const upcEtoA=c=>{const m=c.slice(1,7),l=+m[5],s=c[0];let b;if(l<=2)b=m.slice(0,2)+l+'0000'+m.slice(2,5);else if(l===3)b=m.slice(0,3)+'00000'+m.slice(3,5);else if(l===4)b=m.slice(0,4)+'00000'+m[4];else b=m.slice(0,5)+'0000'+l;return s+b+c[7]};
+const eanOk=c=>{if(!/^\d+$/.test(c))return true;if(![8,12,13,14].includes(c.length))return c.length>=6;if(gtinOk(c))return true;return c.length===8&&/^[01]/.test(c)&&gtinOk(upcEtoA(c))};
+function stopCam(){if(!cam)return;cam.on=false;clearTimeout(cam.t);clearInterval(cam.rf);try{cam.stream&&cam.stream.getTracks().forEach(x=>x.stop())}catch(e){}cam=null}
 async function startLive(){
   if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)){pick('camBar');return}
   sheet={c:'scan',mode:'live',tip:'Starting the camera…'};drawSheet();showSheet();
@@ -851,8 +910,10 @@ async function startLive(){
   const tr=me.stream.getVideoTracks()[0];try{const cp=tr.getCapabilities?tr.getCapabilities():{};me.canTorch=!!cp.torch;me.cp=cp;
     if(cp.focusMode&&cp.focusMode.includes('continuous'))await tr.applyConstraints({advanced:[{focusMode:'continuous'}]});
     /* a little zoom lets you hold the phone further away, where the lens can focus */
-    if(cp.zoom&&cp.zoom.max>=1.5){me.zoom=Math.min(2,cp.zoom.max);await tr.applyConstraints({advanced:[{zoom:me.zoom}]})}}catch(e){}
-  sheet.tip='Hold the phone about 20 cm away. It scans by itself. Tap the picture to focus.';drawSheet();
+    if(cp.zoom&&cp.zoom.max>=1.5){me.zoom=Math.min(2,cp.zoom.max);await tr.applyConstraints({advanced:[{zoom:me.zoom}]})}
+    /* phones without continuous focus: ask for a fresh focus every 2.5 s */
+    if(cp.focusMode&&!cp.focusMode.includes('continuous')&&cp.focusMode.includes('single-shot'))me.rf=setInterval(()=>{if(cam===me&&me.fd==null)tr.applyConstraints({advanced:[{focusMode:'single-shot'}]}).catch(()=>{})},2500)}catch(e){}
+  sheet.tip='Hold the phone about 20 cm away. It scans by itself. Still blurry? Tap the picture, use the Focus slider, or use the phone camera.';drawSheet();
   const v=$('camv');v.srcObject=me.stream;try{await v.play()}catch(e){}
   if('BarcodeDetector' in window){try{const f=await BarcodeDetector.getSupportedFormats(),want=['ean_13','ean_8','upc_a','upc_e','code_128','code_39','itf','codabar'].filter(x=>f.includes(x));if(want.length)me.bd=new BarcodeDetector({formats:want})}catch(e){}}
   if(!me.bd){try{const Z=await zxing(),H=new Map();H.set(Z.DecodeHintType.POSSIBLE_FORMATS,[Z.BarcodeFormat.EAN_13,Z.BarcodeFormat.EAN_8,Z.BarcodeFormat.UPC_A,Z.BarcodeFormat.UPC_E,Z.BarcodeFormat.CODE_128,Z.BarcodeFormat.CODE_39,Z.BarcodeFormat.ITF]);H.set(Z.DecodeHintType.TRY_HARDER,true);const r=new Z.MultiFormatReader();r.setHints(H);me.zx={Z,r}}catch(e){if(cam===me&&sheet&&sheet.mode==='live'){sheet.tip='Auto-scan is not available offline here. Tap the camera button to take a photo.';drawTip()}}}
@@ -866,6 +927,10 @@ async function switchCam(){const me=cam;if(!me||!me.cams||me.cams.length<2)retur
 async function focusAt(e){const me=cam,v=$('camv');if(!me||!v||!me.cp||!me.cp.focusMode)return;const r=v.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
   const tr=me.stream.getVideoTracks()[0];const fx=$('focusx');if(fx){fx.style.left=(x*100)+'%';fx.style.top=(y*100)+'%';fx.classList.remove('go');void fx.offsetWidth;fx.classList.add('go')}
   try{await tr.applyConstraints({advanced:[{focusMode:me.cp.focusMode.includes('single-shot')?'single-shot':'continuous',pointsOfInterest:[{x,y}]}]});setTimeout(()=>{if(cam===me&&me.cp.focusMode.includes('continuous'))tr.applyConstraints({advanced:[{focusMode:'continuous'}]}).catch(()=>{})},2500)}catch(e){}}
+async function setFocus(v){const me=cam;if(!me)return;const tr=me.stream.getVideoTracks()[0];
+  if(v==null){me.fd=null;try{await tr.applyConstraints({advanced:[{focusMode:me.cp.focusMode&&me.cp.focusMode.includes('continuous')?'continuous':'single-shot'}]})}catch(e){}}
+  else{me.fd=Number(v);try{await tr.applyConstraints({advanced:[{focusMode:'manual',focusDistance:me.fd}]})}catch(e){}}
+  const b=document.querySelector('.fauto');b&&b.classList.toggle('on',me.fd==null)}
 function drawTip(){const t=$('camtip');if(t&&sheet)t.textContent=sheet.tip}
 function liveTick(me){if(cam!==me||!me.on)return;me.t=setTimeout(async()=>{
   if(cam!==me||!me.on)return;const v=$('camv');let code=null;
@@ -875,7 +940,7 @@ function liveTick(me){if(cam!==me||!me.on)return;me.t=setTimeout(async()=>{
         const sh=Math.round(vh*.45);c.width=cw;c.height=Math.round(sh*k);c.getContext('2d',{willReadFrequently:true}).drawImage(v,0,(vh-sh)/2,vw,sh,0,0,c.width,c.height);
         const{Z,r}=me.zx;try{const res=r.decode(new Z.BinaryBitmap(new Z.HybridBinarizer(new Z.HTMLCanvasElementLuminanceSource(c))));const t=res&&res.getText();if(t&&okCode(t)&&eanOk(t))code=t}catch(e){}}}catch(e){}}
   if(code&&cam===me){
-    if(me.last===code||!/^\d{8,14}$/.test(code)){gotLive(me,code);return}me.last=code}
+    if(me.last===code||!/^\d{8,14}$/.test(code)||code.length>=12){gotLive(me,code);return}me.last=code}
   liveTick(me)},me.bd?160:260)}
 function frameFile(v){return new Promise(res=>{const c=document.createElement('canvas'),k=Math.min(1,1600/Math.max(v.videoWidth,v.videoHeight));c.width=Math.round(v.videoWidth*k);c.height=Math.round(v.videoHeight*k);c.getContext('2d').drawImage(v,0,0,c.width,c.height);c.toBlob(b=>res(b?new File([b],'barcode.jpg',{type:'image/jpeg'}):null),'image/jpeg',.9)})}
 async function gotLive(me,code){me.on=false;const w=$('camw');w&&w.classList.add('hit');buzz();const f=await frameFile($('camv'));if(cam!==me)return;stopCam();sheet=null;onBarPhoto(f,code)}
@@ -886,13 +951,13 @@ async function snapLive(){const me=cam,v=$('camv');if(!me||!v||!v.videoWidth)ret
 async function torchLive(){if(!cam||!cam.canTorch)return;cam.torch=!cam.torch;try{await cam.stream.getVideoTracks()[0].applyConstraints({advanced:[{torch:cam.torch}]})}catch(e){cam.torch=false}const b=$('torchb');b&&(b.classList.toggle('on',cam.torch),b.setAttribute('aria-pressed',cam.torch))}
 function drawLive(){
   $('sheet').innerHTML='<div class="grab"></div><h2>Scan <b>barcode</b></h2><div class="cam" id="camw"><video id="camv" playsinline muted autoplay></video><div class="aim" aria-hidden="true"></div><span class="focusx" id="focusx" aria-hidden="true"></span>'+
-    '<div class="camtop">'+(cam&&cam.cp&&cam.cp.zoom&&cam.cp.zoom.max>=1.5?'<button type="button" class="cb sm" id="zoomb" data-a="zoom" aria-label="Zoom">'+(cam.zoom||1)+'×</button>':'')+(cam&&cam.cams&&cam.cams.length>1?'<button type="button" class="cb sm" data-a="switchcam" aria-label="Use another camera">'+svg('<path d="M4 8a2 2 0 0 1 2-2h2l1.5-2h5L16 6h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M9 13a3 3 0 0 1 5.2-2M15 13a3 3 0 0 1-5.2 2M14 9v2h-2M10 17v-2h2"/>',20)+'</button>':'')+'</div></div>'+
+    '<div class="camtop">'+(cam&&cam.canTorch?'<button type="button" class="cb sm'+(cam.torch?' on':'')+'" id="torchb" data-a="torch" aria-pressed="'+!!cam.torch+'" aria-label="Torch">'+svg('<path d="M7 2h10l-2 6H9zM9 8h6v12a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2z"/>',20)+'</button>':'')+'<button type="button" class="cb sm" data-a="livepick" aria-label="Pick a photo">'+svg('<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/>',20)+'</button>'+(cam&&cam.cp&&cam.cp.zoom&&cam.cp.zoom.max>=1.5?'<button type="button" class="cb sm" id="zoomb" data-a="zoom" aria-label="Zoom">'+(cam.zoom||1)+'×</button>':'')+(cam&&cam.cams&&cam.cams.length>1?'<button type="button" class="cb sm" data-a="switchcam" aria-label="Use another camera">'+svg('<path d="M4 8a2 2 0 0 1 2-2h2l1.5-2h5L16 6h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M9 13a3 3 0 0 1 5.2-2M15 13a3 3 0 0 1-5.2 2M14 9v2h-2M10 17v-2h2"/>',20)+'</button>':'')+'</div></div>'+
     '<p class="camtip" id="camtip" role="status">'+esc(sheet.tip||'')+'</p>'+
-    '<div class="camacts">'+(cam&&cam.canTorch?'<div><button type="button" class="cb'+(cam.torch?' on':'')+'" id="torchb" data-a="torch" aria-pressed="'+!!cam.torch+'" aria-label="Torch">'+svg('<path d="M7 2h10l-2 6H9zM9 8h6v12a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2z"/>',22)+'</button></div>':'<div><button type="button" class="cb" data-a="livepick" aria-label="Pick a photo">'+svg('<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/>',22)+'</button></div>')+
+    (cam&&cam.cp&&cam.cp.focusDistance&&cam.cp.focusDistance.max>cam.cp.focusDistance.min?'<label class="fslide"><span>Focus</span><input type="range" id="focusr" min="'+cam.cp.focusDistance.min+'" max="'+cam.cp.focusDistance.max+'" step="'+(cam.cp.focusDistance.step||0.01)+'" value="'+(cam.fd??cam.cp.focusDistance.min)+'" aria-label="Focus: slide until the barcode is sharp"><button type="button" class="fauto'+(cam.fd==null?' on':'')+'" data-a="focusauto">Auto</button></label>':'')+'<div class="camacts"><div class="cbw"><button type="button" class="cb" data-a="livecam" aria-label="Use the phone camera app">'+svg('<rect x="6" y="2" width="12" height="20" rx="2.5"/><circle cx="12" cy="10" r="2.5"/><path d="M11 18h2"/>',22)+'</button><span class="camlab">Phone camera</span></div>'+
     '<div><button type="button" class="shut" data-a="snap" aria-label="Take a photo of the barcode">'+svg('<path d="M4 8a2 2 0 0 1 2-2h2l1.5-2h5L16 6h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/>',30,2)+'</button><span class="camlab">Take photo</span></div>'+
     '<div style="justify-self:end"><button type="button" class="cb" data-a="cancel" aria-label="Close camera">'+svg('<path d="M6 6l12 12M18 6L6 18"/>',22)+'</button></div></div>';
   if(cam&&cam.stream){const v=$('camv');v.srcObject=cam.stream;v.play().catch(()=>{})}
-  $('camv').addEventListener('click',focusAt)}
+  $('camv').addEventListener('click',focusAt);const fr=$('focusr');fr&&fr.addEventListener('input',e=>setFocus(e.target.value))}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&cam){closeSheet()}});
 
 function saveScan(){
@@ -916,6 +981,12 @@ const myMember=()=>ents('members').find(([id,o])=>ME.id?o.uid===ME.id:id===local
 const myName=()=>{const m=myMember();return(m&&m[1].title)||ME.name||''};
 const memberBy=name=>ents('members').find(([,o])=>o.title===name);
 const avatar=(name,color,cls)=>'<span class="'+(cls||'dotc')+'" style="background:'+esc(color||'#3a3a3a')+';color:'+inkOn(color||'#3a3a3a')+'">'+esc((name||'?')[0].toUpperCase())+'</span>';
+/* ---------- loading screen: shown while opening and while signing in, at least ~1.4 s so the animation can play ---------- */
+let spAt=performance.now(),spT=setTimeout(()=>hideSplash(true),9000);
+function hideSplash(now){const e=$('splash');if(!e||e.classList.contains('out'))return;const wait=now?0:Math.max(0,1400-(performance.now()-spAt));
+  clearTimeout(spT);spT=setTimeout(()=>{e.classList.add('out');e.setAttribute('aria-hidden','true')},wait)}
+function showSplash(){const e=$('splash');if(!e)return;spAt=performance.now();e.classList.remove('out');e.removeAttribute('aria-hidden');const n=hhShort();$('sp-hh').textContent=n?'The '+n+' household':'';clearTimeout(spT);spT=setTimeout(()=>hideSplash(true),9000)}
+
 /* ---------- the household's name: shared when signed in (the owner sets it), otherwise kept on this phone ---------- */
 const DEFHH=/^(our household|household|my household|)$/i;
 function hhRaw(){if(SBMODE&&HH)return String(HH.name||'');try{return localStorage.getItem('ht-hhname')||''}catch(e){return''}}
@@ -939,7 +1010,7 @@ function vMe(){
   const m=myMember(),nm=myName(),mon=today().slice(0,7),M=members(),mg=canManage()&&writable;
   const mine=ents('chores').filter(([,o])=>nm&&o.who===nm),open_=mine.filter(([,o])=>!o.done).length,ticked=mine.filter(([,o])=>String(o.lastDone||'').slice(0,7)===mon).length;
   let h='<div class="ttl"><h2>Your <b>people</b></h2>'+(canManage()?addBtn('members'):'')+'</div><section class="panel"><div class="prof">';
-  h+=ME.id&&ME.avatarUrl?'<span class="avl"><img alt="" src="'+esc(ME.avatarUrl)+'"></span>':avatar(nm||'You',m&&m[1].color||'#aeff03','avl');
+  h+=ME.id&&ME.avatarUrl?'<span class="avl"><img alt="" src="'+esc(ME.avatarUrl)+'"></span>':avatar(nm||'You',m&&m[1].color||(custom.accent||'#aeff03'),'avl');
   h+='<div><h3>'+esc(nm||'You')+'</h3><p>'+esc(ME.email||(ME.id?'Signed in with Claude':'Not signed in. Lists are saved on this device only.'))+'</p>'+(ME.isOwner?'<span class="badge">Owner</span>':'')+(m?'<span class="badge" style="background:var(--p2);color:var(--pink);margin-left:6px">'+esc(m[1].role||'Member')+'</span>':'')+'</div></div>';
   h+='<div class="stats"><div><b>'+open_+'</b><small>chores on you</small></div><div><b>'+ticked+'</b><small>ticked this month</small></div></div></section>';
   h+='<div class="card"><div class="grp">'+ic('people',20)+'Household<small>'+M.length+' '+(M.length===1?'person':'people')+'</small></div>';
@@ -971,7 +1042,7 @@ async function backup(){const txt=JSON.stringify({app:'household-tracker',v:1,at
 
 /* ---------- render & events ---------- */
 function render(remote){
-  updBell();drawTitle();
+  updBell();drawTitle();if($('gate').hidden)hideSplash();
   for(const a of document.querySelectorAll('#tabs a')){const on=a.dataset.v===tab;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
   if(tab!==lastTab){const i=TABS.findIndex(([k])=>k===tab),b=$('bub');$('tabbar').style.setProperty('--ni',i);b.innerHTML=svg(P[tab],24,2.2);if(lastTab){b.classList.remove('go');void b.offsetWidth;b.classList.add('go')}lastTab=tab}
   if(remote&&document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#quick,.cur'))return;
@@ -1003,6 +1074,10 @@ document.addEventListener('click',e=>{
   else if(a==='delprice'){const pid=b.dataset.id,old=S.prices[pid];if(old){remove('prices',pid);if(sheet){sheet.phOpen=true;drawSheet()}toast('Price deleted',()=>save('prices',pid,old))}}
   else if(a==='torch')torchLive();
   else if(a==='zoom')zoomLive();
+  else if(a==='askyes')answerAsk(id,true);
+  else if(a==='askno')answerAsk(id,false);
+  else if(a==='focusauto')setFocus(null);
+  else if(a==='livecam'){closeSheet();pick('camBar')}
   else if(a==='hhname'){if(!canRename())return;sheet={c:'hhname',d:{hhn:hhShort()}};drawSheet();showSheet();setTimeout(()=>{const f=$('f-hhn');f&&f.focus()},350)}
   else if(a==='activity'){sheet={c:'activity',read:readTs()};drawSheet();showSheet();markRead()}
   else if(a==='pushon')pushOnFn();
@@ -1058,7 +1133,7 @@ const installCard=()=>SBMODE&&!isApp()?'<div class="card"><p class="sub">'+svg('
 addEventListener('popstate',()=>{if(sheetHist&&$('sheet').classList.contains('on'))closeSheet(true)});
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTheme);
 /* installable Android app when the page is hosted on its own https site (not inside Claude's frame) */
-try{if(window.top===window&&(location.protocol==='https:'||location.hostname==='localhost')){const l=document.createElement('link');l.rel='manifest';l.href='manifest.webmanifest';document.head.appendChild(l);
+try{if(window.top===window&&(location.protocol==='https:'||location.hostname==='localhost')){const l=document.createElement('link');l.rel='manifest';l.id='mf';l.href='manifest-'+iconName()+'.webmanifest';document.head.appendChild(l);setAppIcon();
   if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}}catch(e){}
 const hr=new Date().getHours();$('hello').textContent=(hr<12?'Good morning':hr<18?'Good afternoon':'Good evening')+' · '+new Date().toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'});
 route();
@@ -1099,7 +1174,8 @@ let gs={step:'loading',email:'',err:'',prov:{},join:'',busy:false,sentAt:0};
 const GOOG='<svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 38.2 44 33 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
 const APPL='<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 4.9c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg>';
 function gate(on){$('gate').hidden=!on;document.body.classList.toggle('gated',on)}
-function drawGate(){const g=gs,e='<p class="gerr" role="alert">'+esc(g.err)+'</p>';let h='';
+function drawGate(){if(gs.step!=='loading')hideSplash();
+const g=gs,e='<p class="gerr" role="alert">'+esc(g.err)+'</p>';let h='';
   if(g.step==='loading')h='<div style="display:grid;place-items:center;padding:30px"><span class="spin" style="border-color:var(--line);border-top-color:var(--lime-d)"></span></div>';
   else if(g.step==='offline')h='<div class="gcard"><h3>You are offline</h3><p>Connect to the internet once to sign in. After that the app works offline too.</p><button class="gbtn main" type="button" data-g="retry">Try again</button></div>';
   else if(g.step==='login'){
@@ -1139,7 +1215,7 @@ async function startSB(){SBMODE=true;gate(true);drawGate();
   if(!ses){if(!navigator.onLine&&offlineStart())return;gs.step='login';drawGate();return}
   if(gs.recover){gs.step='newpw';drawGate();return}
   await afterLogin(ses.user)}
-async function afterLogin(u){setMe(u);hdr();gs.step='loading';gs.err='';drawGate();
+async function afterLogin(u){setMe(u);hdr();showSplash();gs.step='loading';gs.err='';drawGate();
   let r;try{r=await SBC.from('household_members').select('household_id, households(id,name,owner)').eq('user_id',u.id)}catch(e){r={error:e}}
   if(r.error){if(offlineStart())return;gs.step='login';gerr('Could not reach the server. Check your connection and try again.');return}
   let list=(r.data||[]).map(x=>x.households).filter(Boolean);

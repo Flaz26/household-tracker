@@ -7,6 +7,13 @@ Versions follow MAJOR.MINOR.PATCH:
 
 Every release before this one is kept on GitHub as a `backup/vX.Y.Z` branch, so the app can be rolled back.
 
+## 1.6.0
+- Barcode scanner picks up more items: one clear read of a long barcode is enough, small UPC-E barcodes are checked correctly, and products are looked up in the food, beauty, household and pet-food databases.
+- Less blur: Focus slider, automatic re-focusing on phones without continuous focus, and a "Phone camera" button that uses the phone's own camera app.
+- Fair chores (70:30): nobody gets more than 70% of the chores compared with the least busy person, unless they agree. Others' requests appear on Home to accept or decline.
+- Animated loading screen when opening the app and signing in, in your colours and with your household's name.
+- Your main colour now also sets the app icon (closest colour preset), the tab icon and the text colour on coloured buttons.
+
 ## 1.5.0
 - The home screen welcomes you by name: "Welcome to the Smith household".
 - The household owner can name or rename the household on the People tab.
