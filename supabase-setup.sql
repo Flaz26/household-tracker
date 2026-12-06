@@ -189,3 +189,25 @@ grant execute on function public.new_invite(uuid) to authenticated;
 -- 2026-12-06: allow the 'prices' list (price memory)
 alter table public.items drop constraint if exists items_coll_check;
 alter table public.items add constraint items_coll_check check (coll in ('chores','shopping','bills','upkeep','expenses','barcodes','members','prices'));
+-- 2026-12-06: household activity list + push notification subscriptions
+alter table public.items drop constraint if exists items_coll_check;
+alter table public.items add constraint items_coll_check check (coll in ('chores','shopping','bills','upkeep','expenses','barcodes','members','prices','activity'));
+create table if not exists public.push_subs (
+  endpoint text primary key check (char_length(endpoint) between 10 and 1000 and endpoint like 'https://%'),
+  user_id uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  household_id uuid not null references public.households(id) on delete cascade,
+  p256dh text not null check (char_length(p256dh) < 200),
+  auth text not null check (char_length(auth) < 100),
+  created_at timestamptz not null default now()
+);
+alter table public.push_subs enable row level security;
+drop policy if exists ps_sel on public.push_subs;
+drop policy if exists ps_ins on public.push_subs;
+drop policy if exists ps_upd on public.push_subs;
+drop policy if exists ps_del on public.push_subs;
+create policy ps_sel on public.push_subs for select to authenticated using (user_id = auth.uid());
+create policy ps_ins on public.push_subs for insert to authenticated with check (user_id = auth.uid() and private.is_member(household_id));
+create policy ps_upd on public.push_subs for update to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid() and private.is_member(household_id));
+create policy ps_del on public.push_subs for delete to authenticated using (user_id = auth.uid());
+revoke all on public.push_subs from anon;
+grant select, insert, update, delete on public.push_subs to authenticated;

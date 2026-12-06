@@ -38,7 +38,12 @@ h1{margin:0;font-size:clamp(30px,8vw,40px);line-height:1.05;font-weight:300;lett
 .thm button{width:36px;height:36px;border-radius:50%;border:0;background:none;color:var(--mute);display:grid;place-items:center}
 .thm button.on{background:var(--inv);color:var(--invt)}
 .thm.wide{display:flex;width:100%;background:var(--bg)}.thm.wide button{flex:1;width:auto;height:44px;border-radius:99px;display:flex;gap:6px;justify-content:center;align-items:center;font-weight:600;font-size:14px}
-.hbtns{display:flex;gap:8px;flex:none}.ib{width:44px;height:44px;border-radius:50%;border:0;background:var(--card);color:var(--ink);display:grid;place-items:center}
+.hbtns{display:flex;gap:8px;flex:none}
+@media(max-width:360px){#modeBtn{display:none}}.bell{position:relative}.bdg{position:absolute;top:-2px;right:-2px;min-width:20px;height:20px;border-radius:10px;background:var(--rose);color:var(--rose-ink,#fff);font-size:11px;font-weight:800;display:grid;place-items:center;padding:0 5px;border:2px solid var(--bg)}.bdg[hidden]{display:none}
+.acts-l{list-style:none;margin:0;padding:0}.acts-l li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--pline)}
+.acts-l .av{width:34px;height:34px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:800;font-size:14px}
+.acts-l p{margin:0;flex:1;font-size:15px;overflow-wrap:anywhere}.acts-l small{display:block;color:var(--pmute);font-size:12px;margin-top:2px}.acts-l li.new p{font-weight:700}
+.card .acts-l li{border-color:var(--line)}.card .acts-l small{color:var(--mute)}.ib{width:44px;height:44px;border-radius:50%;border:0;background:var(--card);color:var(--ink);display:grid;place-items:center}
 .meb{width:44px;height:44px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:var(--inv);color:var(--invt);font-weight:800;text-decoration:none}.meb img,.avl img{width:100%;height:100%;object-fit:cover}
 .avl{width:72px;height:72px;border-radius:50%;overflow:hidden;display:grid;place-items:center;font-size:28px;font-weight:800;flex:none}
 .prof{display:flex;gap:16px;align-items:center}.prof h3{margin:0;font-size:22px}.prof p{margin:2px 0 0;color:var(--pmute);font-size:14px;overflow-wrap:anywhere}
@@ -223,7 +228,7 @@ textarea.ln{min-height:140px;font:13px/1.4 ui-monospace,monospace;border:1.5px s
 .shot b{display:block}.shot small{color:var(--pmute);font-size:13px}
 .cam{position:relative;border-radius:22px;overflow:hidden;background:#000;aspect-ratio:3/4;max-height:56vh;max-height:56dvh;margin:0 auto;width:100%}
 .cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.aim{position:absolute;left:8%;right:8%;top:36%;bottom:36%;border:3px solid var(--lime);border-radius:16px;box-shadow:0 0 0 999px rgba(0,0,0,.38);transition:border-color .2s}
+.aim{pointer-events:none;position:absolute;left:8%;right:8%;top:36%;bottom:36%;border:3px solid var(--lime);border-radius:16px;box-shadow:0 0 0 999px rgba(0,0,0,.38);transition:border-color .2s}
 .aim:after{content:"";position:absolute;left:5%;right:5%;top:50%;height:2px;background:var(--lime);box-shadow:0 0 10px var(--lime);animation:scanl 1.4s ease-in-out infinite alternate}
 .cam.hit .aim{border-color:#fff}.cam.hit .aim:after{animation:none;opacity:0}
 @keyframes scanl{from{transform:translateY(-26px)}to{transform:translateY(26px)}}
@@ -231,6 +236,15 @@ textarea.ln{min-height:140px;font:13px/1.4 ui-monospace,monospace;border:1.5px s
 .camacts{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin-top:14px}
 .shut{width:74px;height:74px;border-radius:50%;border:5px solid var(--p3);background:var(--lime);color:var(--lime-ink);display:grid;place-items:center;padding:0}
 .shut:active{transform:scale(.94)}
+.camtop{position:absolute;top:10px;right:10px;display:flex;gap:8px}
+.cb.sm{width:42px;height:42px;background:rgba(0,0,0,.55);color:#fff;font-weight:800;font-size:14px}
+.focusx{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border:2px solid #fff;border-radius:50%;opacity:0;pointer-events:none}
+.focusx.go{animation:fx 1s ease-out}@keyframes fx{0%{opacity:1;transform:scale(1.4)}40%{opacity:1;transform:scale(1)}100%{opacity:0}}
+.wl{list-style:none;margin:0;padding:0}.wl li{display:flex;align-items:center;gap:6px;min-height:48px;border-top:1px solid var(--pline);flex-wrap:wrap;padding:6px 0}
+.wn{flex:1;font-weight:700;font-size:14px;min-width:110px}.wn small{display:block;font-weight:600;color:var(--lime-d);font-size:12px}
+.chip.sm{min-height:34px;padding:0 11px;font-size:13px;text-decoration:none;display:inline-flex;align-items:center}
+.card .chip{color:var(--ink);border-color:var(--line)}
+.sf{margin:0 0 12px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.sf .chip{flex:none;background:var(--card);border-color:var(--card)}.sf .chip.on{background:var(--inv);color:var(--invt);border-color:var(--inv)}.sf small{opacity:.7}
 .cb{width:50px;height:50px;border-radius:50%;border:0;background:var(--p2);color:var(--pk);display:grid;place-items:center}
 .cb.on{background:var(--lime);color:var(--lime-ink)}
 .camlab{display:block;text-align:center;font-size:12px;font-weight:600;color:var(--pmute);margin-top:6px}
@@ -291,7 +305,7 @@ button,.tb a,.chip,.day{-webkit-user-select:none;user-select:none;-webkit-touch-
 @media(min-width:1400px){.app{max-width:1500px}#view>div{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style></head><body>
 <div class="app">
-  <header class="hd"><div class="hrow"><p class="hello" id="hello">Hello</p><div class="hbtns"><button type="button" class="ib" id="modeBtn" data-a="cycle"></button><a class="meb" href="#people" id="meBtn" aria-label="You and your household"></a></div></div><h1>Your <b>Household</b></h1></header>
+  <header class="hd"><div class="hrow"><p class="hello" id="hello">Hello</p><div class="hbtns"><button type="button" class="ib bell" id="bellBtn" data-a="activity" aria-label="Household activity"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="bdg" id="bellN" hidden></span></button><button type="button" class="ib" id="modeBtn" data-a="cycle"></button><a class="meb" href="#people" id="meBtn" aria-label="You and your household"></a></div></div><h1>Your <b>Household</b></h1></header>
   <p class="st" id="status">Loading your household…</p><p class="st net" id="net"></p>
   <main id="view"></main>
 </div>
@@ -308,13 +322,13 @@ button,.tb a,.chip,.day{-webkit-user-select:none;user-select:none;-webkit-touch-
 <script>
 {
 /* ---------- updates: version.txt on the site names the newest version; when it differs, offer a refresh ---------- */
-const APPV='2026.12.06-3';let updShown=false;
+const APPV='2026.12.06-4';let updShown=false;
 async function checkUpdate(){if(updShown||location.protocol!=='https:'||!navigator.onLine||window.claude)return;
   try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();
     if(/^[0-9][0-9.\-]{3,30}$/.test(v)&&v!==APPV){updShown=true;$('upd').hidden=false}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});setInterval(checkUpdate,30*60*1000);setTimeout(checkUpdate,4000);
 document.getElementById('updb')?.addEventListener('click',()=>{$('updb').textContent='Updating…';location.reload()});
-const COLS=['chores','shopping','bills','upkeep','expenses','barcodes','members','prices'];
+const COLS=['chores','shopping','bills','upkeep','expenses','barcodes','members','prices','activity'];
 const S={};for(const c of COLS)S[c]={};
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -422,8 +436,8 @@ async function flush(){if(!db||flushing||!outbox.length||!navigator.onLine)retur
   flushing=false;net()}
 function net(){const off=!navigator.onLine,n=outbox.length;$('net').textContent=off?'Offline. '+(n?n+' change'+(n>1?'s':'')+' will sync when you reconnect.':'Showing your saved lists.'):(n?'Syncing '+n+' change'+(n>1?'s':'')+'…':'')}
 addEventListener('online',()=>{net();flush()});addEventListener('offline',net);
-function save(c,id,o,quiet){S[c][id]=o;if(!quiet)render();push({c,id,o})}
-function remove(c,id){delete S[c][id];render();push({c,id,o:null})}
+function save(c,id,o,quiet){const pv=S[c][id];S[c][id]=o;if(!quiet)render();push({c,id,o});logAct(c,pv,o)}
+function remove(c,id){const pv=S[c][id];delete S[c][id];render();push({c,id,o:null});logAct(c,pv,null)}
 function fail(e){const c=e&&e.code;if(c==='permission_denied'){status('Only the household owner can change that.');render();return}if(c==='invalid_argument'){writable=false;status('You can view this tracker but not change it. Ask the owner to share it with you as a Contributor.')}else if(c==='quota_exceeded')status('The tracker is full. Delete some old items and try again.');else status('That change could not be saved. Check your connection and try again.');render()}
 function status(t){$('status').textContent=t}
 function toast(m,fn){$('tmsg').textContent=m;undo=fn;$('tundo').hidden=!fn;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>{$('toast').classList.remove('on');undo=null},5000)}
@@ -455,7 +469,7 @@ function vHome(){
     h+='<div class="card"><p class="sub">'+ic('user')+'Which one is you?</p>'+(free.length?'<div class="chips">'+free.map(([id,o])=>'<button type="button" class="chip" data-a="claim" data-id="'+esc(id)+'"><span class="cd" style="background:'+esc(o.color)+';color:'+inkOn(o.color)+'">'+esc(o.title[0].toUpperCase())+'</span>'+esc(o.title)+'</button>').join('')+'</div><p class="note" style="margin:10px 0 0">Not listed? Add yourself:</p>':'<p class="empty" style="padding:0">Add your name so chores can be given to you.</p>')+'<form class="ask" id="askme"><input name="n" placeholder="Your name" aria-label="Your name" autocomplete="given-name" value="'+esc(ME.name||'')+'"><button class="btn lime">Add me</button></form></div>';}
   if(me)h+='<div class="seg" role="tablist" style="margin-top:'+(me?0:12)+'px">'+[['mine','My tasks','user'],['all','Everyone','people']].map(([k,l,i])=>'<button type="button" data-a="scope" data-s="'+k+'" class="'+(scope===k?'on':'')+'">'+ic(i,16)+l+'</button>').join('')+'</div>';
   const mine=me&&scope==='mine';
-  return h+vToday(mine?j=>j.c==='chores'&&(j.o.who===me||!j.o.who):null,mine);
+  return h+vToday(mine?j=>j.c==='chores'&&(j.o.who===me||!j.o.who):null,mine)+actCard();
 }
 function vToday(only,mine){
   const t=today(),J=jobs().filter(j=>!only||only(j)),isT=sel===t;
@@ -503,9 +517,13 @@ function vShop(){
   if(writable){h+='<div class="scan"><button class="btn lime" type="button" data-a="scanbar">'+IBAR+'Scan barcode</button><button class="btn vio" type="button" data-a="scanslip">'+ISLIP+'Scan slip</button></div>';
     h+='<p class="hint">Scans by itself, or tap the camera button. <button type="button" data-a="pickbar">Use a photo instead</button></p>';
     h+='<form class="quick" id="quick"><input name="q" placeholder="Or type an item, e.g. 2 L Milk" aria-label="Add an item" autocomplete="off"><button class="btn" aria-label="Add item">'+ARROW+'</button></form>'}
+  const sts=[...new Set([...myStores,...ents('shopping').map(([,o])=>o.store).filter(Boolean)])];if(shopF&&!sts.includes(shopF))shopF='';
+  if(sts.length&&E.length)h+='<div class="chips sf" role="group" aria-label="Show items for a shop">'+[['','All shops'],...sts.map(x=>[x,x])].map(([v,l])=>'<button type="button" class="chip'+(shopF===v?' on':'')+'" data-a="shopf" data-v="'+esc(v)+'" aria-pressed="'+(shopF===v)+'">'+esc(l)+(v&&E.some(([,o])=>!o.got&&o.store===v)?' <small>'+E.filter(([,o])=>!o.got&&o.store===v).length+'</small>':'')+'</button>').join('')+'</div>';
+  const E0=E;
   if(!E.length)return h+'<div class="card"><p class="empty">The list is empty. Scan a barcode or type what you ran out of, then tick items off in the shop.</p></div>';
-  for(const a of AISLES){const g=E.filter(([,o])=>(AISLES.includes(o.cat)?o.cat:'Other')===a).sort((x,y)=>(!!x[1].got-!!y[1].got)||String(x[1].title).localeCompare(y[1].title));
-    if(g.length)h+='<div class="card"><div class="grp">'+esc(a)+'<small>'+g.filter(([,o])=>!o.got).length+'</small></div><ul class="rows">'+g.map(([id,o])=>row('shopping',id,o,[esc(o.qty||''),rowPrice(o)].filter(Boolean).join(' · '),'',o.got)).join('')+'</ul></div>'}
+  const E1=shopF?E0.filter(([,o])=>!o.store||o.store===shopF):E0;if(shopF)h+='<p class="hint">Showing items for '+esc(shopF)+' and items for any shop.</p>';
+  for(const a of AISLES){const g=E1.filter(([,o])=>(AISLES.includes(o.cat)?o.cat:'Other')===a).sort((x,y)=>(!!x[1].got-!!y[1].got)||String(x[1].title).localeCompare(y[1].title));
+    if(g.length)h+='<div class="card"><div class="grp">'+esc(a)+'<small>'+g.filter(([,o])=>!o.got).length+'</small></div><ul class="rows">'+g.map(([id,o])=>row('shopping',id,o,[esc(o.qty||''),o.store&&!shopF?'@ '+esc(o.store):'',rowPrice(o)].filter(Boolean).join(' · '),'',o.got)).join('')+'</ul></div>'}
   return h;
 }
 function vMoney(){
@@ -559,14 +577,14 @@ function fields(c,d){let h='';
     if(d.who==='@me')h+=inp('myname','Your name, so the chore can be yours',d.myname||ME.name||'','e.g. Gerhard',' autocomplete="given-name"');
     else h+='<input class="ln" id="f-who" name="who" value="'+esc(known(d.who)?'':d.who)+'" placeholder="Or type another name" aria-label="Someone else">';
     h+='<label class="fl">Repeats</label>'+chips('repeat',[['none','Once'],['daily','Daily'],['weekly','Weekly'],['monthly','Monthly']],d.repeat)+dateField('due',d.due,'Due')}
-  if(c==='shopping')h+=inp('title','Item',d.title,'Milk')+inp('qty','How many',d.qty,'2 L')+'<label class="fl">Aisle</label>'+chips('cat',AISLES.map(a=>[a,a]),d.cat)+priceFields(d,sheet&&(sheet.code||(sheet.id&&S.shopping[sheet.id]&&S.shopping[sheet.id].code)));
+  if(c==='shopping')h+=inp('title','Item',d.title,'Milk')+inp('qty','How many',d.qty,'2 L')+'<label class="fl">Aisle</label>'+chips('cat',AISLES.map(a=>[a,a]),d.cat)+priceFields(d,sheet&&(sheet.code||(sheet.id&&S.shopping[sheet.id]&&S.shopping[sheet.id].code)))+(storeOpts().length?'<label class="fl">Buy at</label>'+chips('store',[['','Any shop'],...storeOpts().map(x=>[x,x])],d.store||''):'')+(sheet?whereBlock(sheet):'');
   if(c==='bills')h+=inp('title','What',d.title,'Electricity')+inp('amount','Amount'+(cur?' ('+esc(cur)+')':''),d.amount,'0.00',AMT)+'<label class="fl">Repeats</label>'+chips('repeat',[['monthly','Monthly'],['yearly','Yearly'],['once','Once']],d.repeat)+dateField('due',d.due,'Due');
   if(c==='members')h+=inp('title','Name',d.title,'e.g. Sam')+'<label class="fl">Role</label>'+chips('role',ROLES.map(r=>[r,r]),d.role)+'<label class="fl">Colour</label><div class="chips">'+SWATCH.map(([v,n])=>'<button type="button" class="sw'+(v===d.color?' on':'')+'" style="background:'+v+'" data-a="chip" data-k="color" data-v="'+v+'" aria-label="'+n+'"></button>').join('')+'</div>';
   if(c==='expenses')h+=inp('title','Where',d.title,'Store name')+inp('amount','Total'+(cur?' ('+esc(cur)+')':''),d.amount,'0.00',AMT)+dateField('date',d.date,'Date',true)+'<label class="fl">Category</label>'+chips('cat',SPEND.map(a=>[a,a]),d.cat);
   if(c==='upkeep')h+=inp('title','What',d.title,'Service the geyser')+'<label class="fl">Every</label>'+chips('every',[[1,'Month'],[3,'3 months'],[6,'6 months'],[12,'Year']],d.every)+'<input class="ln" name="every" type="number" min="1" step="1" inputmode="numeric" value="'+esc(d.every)+'" aria-label="Every how many months"><label class="fl" for="f-last">Last done</label><input class="ln" id="f-last" type="date" name="last" value="'+esc(d.last)+'">';
   return h}
 function drawSheet(){
-  const s=sheet;if(s.c==='scan')return drawScan();
+  const s=sheet;if(s.c==='scan')return drawScan();if(s.c==='activity')return drawAct();
   if(s.c==='theme'){const row=(k,l,sub)=>'<div class="crow"><label for="cc-'+k+'">'+l+'<small>'+sub+'</small></label><code id="cx-'+k+'">'+curC(k)+'</code><input type="color" id="cc-'+k+'" data-ck="'+k+'" value="'+curC(k)+'"></div>';
     const dk=modeNow==='dark',ink=inkFor(curC('card')),low=contrast(ink,curC('bg'))<4.5;
     $('sheet').innerHTML='<div class="grab"></div><h2>Your <b>colours</b></h2><div class="prev" aria-hidden="true"><div class="pc"><span class="dotc" style="background:var(--lime);color:var(--lime-ink);margin:0">'+ic('home',16)+'</span><span style="flex:1"><b>Take out bins</b><small>Weekly · preview</small></span><span class="pill today">Today</span></div><div class="tags"><span class="tag k-chores">Chore</span><span class="tag k-bills">Bill</span><span class="tag k-upkeep">Upkeep</span><span class="tag k-late">Overdue</span></div></div>'
@@ -584,14 +602,14 @@ function clean(c,d){const o={...d};o.title=String(o.title||'').trim();
   if(c==='bills'||c==='expenses')o.amount=Math.max(0,Math.round((Number(o.amount)||0)*100)/100);
   if(c==='upkeep')o.every=Math.max(1,Math.round(Number(o.every)||6));
   if(c==='chores'){o.who=String(o.who||'').trim();delete o.myname}
-  if(c==='shopping'){delete o.price;delete o.shop}
+  if(c==='shopping'){delete o.price;delete o.shop;o.store=String(o.store||'').trim().slice(0,40);if(!o.store)delete o.store}
   return o}
 function submitSheet(){
   if(sheet.c==='scan')return saveScan();
   if(sheet.c==='theme'){saveColors();closeSheet();render();toast('Colours saved',null);return}
   if(sheet.c==='restore'){if(sheet.show)return closeSheet();let d;try{d=JSON.parse(sheet.d.txt||'').data}catch(e){}
     if(!d||typeof d!=='object'){$('err').textContent='That is not a backup from this app.';return}
-    let n=0;for(const c of COLS)if(d[c]&&typeof d[c]==='object')for(const[id,o]of Object.entries(d[c]))if(o&&typeof o==='object'&&/^[0-9A-Za-z_\-.~:@+]{1,190}$/.test(id)){save(c,id,o,true);n++}
+    let n=0;bulk=true;try{for(const c of COLS)if(d[c]&&typeof d[c]==='object')for(const[id,o]of Object.entries(d[c]))if(o&&typeof o==='object'&&/^[0-9A-Za-z_\-.~:@+]{1,190}$/.test(id)){save(c,id,o,true);n++}}finally{bulk=false}
     closeSheet();render();toast('Restored '+n+' items',null);return}
   const{c,id,d}=sheet,o=clean(c,d);
   if(!o.title){$('err').textContent='Give it a name first.';$('f-title').focus();return}
@@ -604,6 +622,93 @@ function submitSheet(){
     const old=id&&S.members[id]&&S.members[id].title;if(old&&old!==o.title)for(const[i,x]of ents('chores'))if(x.who===old)save('chores',i,{...x,who:o.title},true)}
   save(c,nid,o);buzz();closeSheet();toast((id?'Saved':KIND[c]+' added')+pn,id?null:()=>remove(c,nid));
 }
+
+/* ---------- shops: the ones you prefer (this phone), the one each item should be bought at (shared) ---------- */
+const STORES=[['Checkers','checkers.co.za'],['Pick n Pay','pnp.co.za'],['Woolworths','woolworths.co.za'],['Spar','spar.co.za'],['Shoprite','shoprite.co.za'],['Makro','makro.co.za'],['Game','game.co.za'],['Dis-Chem','dischem.co.za'],['Clicks','clicks.co.za'],["Food Lover's Market",'foodloversmarket.co.za'],['Boxer','boxer.co.za'],['OK Foods','okfoods.co.za']];
+let myStores=[];try{myStores=JSON.parse(localStorage.getItem('ht-stores')||'[]').filter(x=>typeof x==='string').slice(0,12)}catch(e){}
+let shopF='';
+function setStores(a){myStores=a.slice(0,12);try{localStorage.setItem('ht-stores',JSON.stringify(myStores))}catch(e){}}
+const storeDomain=n=>{const f=STORES.find(([a])=>a.toLowerCase()===String(n).toLowerCase());return f?f[1]:''};
+const storeOpts=()=>{const a=[...myStores];for(const[,o]of ents('shopping'))if(o.store&&!a.includes(o.store))a.push(o.store);if(!a.length)for(const x of shopNames())if(!a.includes(x))a.push(x);return a.slice(0,10)};
+function storesCard(){const all=[...STORES.map(x=>x[0]),...myStores.filter(x=>!storeDomain(x))];
+  return '<div class="card"><p class="sub">'+svg('<path d="M3 9l1.5-5h15L21 9M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0zM5 13v7h14v-7"/>',18)+'Your shops</p><p class="empty" style="padding:0 0 10px">Tap the shops you like to buy at. The first one you pick is your favourite. Items can then be marked for a shop, and the list can show one shop at a time.</p><div class="chips">'+
+    all.map(n=>{const i=myStores.indexOf(n);return '<button type="button" class="chip'+(i>=0?' on':'')+'" data-a="mystore" data-v="'+esc(n)+'" aria-pressed="'+(i>=0)+'">'+(i===0?'★ ':'')+esc(n)+'</button>'}).join('')+'</div>'+
+    '<form class="quick" id="addstore" style="margin-top:12px"><input name="st" placeholder="Another shop, e.g. corner café" aria-label="Add a shop" maxlength="40" autocomplete="off"><button class="btn" aria-label="Add shop">'+ARROW+'</button></form></div>'}
+function whereBlock(s){const t=String(s.d&&s.d.title||'').trim();if(!t)return'';const q=encodeURIComponent(t),ext=' target="_blank" rel="noopener noreferrer"';
+  const L=priceList(s.code||s.pcode,t),at={};for(const[,o]of L)if(o.shop&&!(o.shop in at))at[o.shop]=Number(o.price);
+  let list=myStores.length?[...myStores]:[];for(const x of (s.stores||[]))if(!list.some(y=>y.toLowerCase()===x.toLowerCase()))list.push(x);for(const x of Object.keys(at))if(!list.includes(x))list.push(x);
+  if(!list.length)list=['Checkers','Pick n Pay','Woolworths','Spar'];list=list.slice(0,6);
+  const known=list.filter(x=>x in at),cheap=known.length>1?known.reduce((a,b)=>at[b]<at[a]?b:a):'';
+  let h='<div class="where"><b>'+svg('<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',18)+'Where to buy</b><p>'+((s.stores||[]).length?'Usually sold at '+esc(s.stores.join(', '))+'. ':'')+(myStores.length?'Your shops first.':'Pick your shops on the People tab to see them here.')+' Prices are what your household paid.</p><ul class="wl">';
+  for(const n of list){const dm=storeDomain(n),srch=dm?'https://www.google.com/search?q='+q+'+site%3A'+dm:'https://www.google.com/search?q='+encodeURIComponent(t+' '+n);
+    h+='<li><span class="wn">'+(myStores[0]===n?'★ ':'')+esc(n)+(n in at?'<small>'+esc(money(at[n]))+(n===cheap?' · cheapest':'')+'</small>':'')+'</span>'+
+      '<a class="chip sm" href="'+srch+'"'+ext+' aria-label="Find '+esc(t)+' at '+esc(n)+'">Find</a><a class="chip sm" href="https://www.google.com/maps/search/'+encodeURIComponent(n+' near me')+'"'+ext+' aria-label="'+esc(n)+' near me">Map</a>'+
+      (writable?'<button type="button" class="chip sm'+(s.d.store===n?' on':'')+'" data-a="chip" data-k="store" data-v="'+esc(n)+'">'+(s.d.store===n?'✓ Buying here':'Buy here')+'</button>':'')+'</li>'}
+  return h+'</ul><div class="chips" style="margin-top:10px"><a class="chip" href="https://www.google.com/search?tbm=shop&q='+q+'"'+ext+'>'+ITAG+'Compare prices and specials</a></div></div>'}
+
+/* ---------- household activity: who did what; alerts and push notifications for the others ---------- */
+const VAPID='BHlZc9kRxBzT6okcMMkvEtYkYtjKf7VaJjKHDkdqrE_yMq7pBmzzjyTr_0JOMhh8QC_Yywj1zzjX7ngAlYjGo1o';
+const QUIET=new Set(['barcodes','prices','activity']);let bulk=false,actQ=[],actT=null,seenAct=null;const bootAt=Date.now();
+const nm=o=>String(o&&o.title||'').slice(0,60);
+const mineAct=o=>ME.id?o.uid===ME.id:!!o.who&&o.who===myName();
+function actText(c,p,o){
+  if(!o)return p&&!['expenses','members'].includes(c)?'removed '+nm(p):'';
+  if(!p)return c==='chores'?'added the chore '+nm(o):c==='shopping'?'added '+nm(o)+' to the shopping list':c==='bills'?'added the bill '+nm(o):c==='upkeep'?'added '+nm(o)+' to upkeep':
+    c==='expenses'?(o.billId?'':'spent '+money(o.amount)+' at '+nm(o)):c==='members'?(o.uid&&o.uid===ME.id?'joined the household':'added '+nm(o)+' to the household'):'';
+  if(c==='chores'&&((o.lastDone&&o.lastDone!==p.lastDone)||(o.done&&!p.done)))return 'finished '+nm(o);
+  if(c==='shopping'&&o.got&&!p.got)return 'bought '+nm(o);
+  if(c==='bills'&&o.paid&&!p.paid)return 'paid '+nm(o);
+  return''}
+function logAct(c,p,o){if(bulk||QUIET.has(c)||!writable)return;const t=actText(c,p,o);if(!t)return;actQ.push(t);clearTimeout(actT);actT=setTimeout(flushAct,1500)}
+function flushAct(){const q=actQ.slice(0,20);actQ=[];if(!q.length)return;const who=myName()||'Someone',at=Date.now();
+  q.forEach((t,i)=>save('activity',uid(),{who,uid:ME.id||'',text:t,at:at+i},true));
+  const old=ents('activity').sort((a,b)=>(b[1].at||0)-(a[1].at||0)).filter(([,o],i)=>i>=150||(o.at||0)<at-45*864e5);for(const[id]of old.slice(0,40)){delete S.activity[id];push({c:'activity',id,o:null})}
+  markRead();render(true);
+  if(SBMODE&&HH&&SBC&&navigator.onLine){const body=who+' '+(q.length===1?q[0]:q[0]+', and '+(q.length-1)+' more');try{SBC.functions.invoke('notify',{body:{household_id:HH.id,body}}).catch(()=>{})}catch(e){}}}
+addEventListener('pagehide',()=>{if(actQ.length){clearTimeout(actT);flushAct()}});
+const readKey=()=>'ht-actread'+(typeof NS==='string'?NS:'');
+const readTs=()=>{try{return Number(localStorage.getItem(readKey()))||0}catch(e){return 0}};
+function markRead(){try{localStorage.setItem(readKey(),String(Date.now()))}catch(e){}updBell()}
+function unreadN(){const r=readTs();return ents('activity').filter(([,o])=>(o.at||0)>r&&!mineAct(o)).length}
+function updBell(){const b=$('bellN');if(!b)return;const n=unreadN();b.hidden=!n;b.textContent=n>9?'9+':String(n);$('bellBtn').setAttribute('aria-label','Household activity'+(n?', '+n+' new':''))}
+function onActivity(m){const ids=Object.keys(m);if(!seenAct){seenAct=new Set(ids);return}
+  const fresh=ids.filter(i=>!seenAct.has(i)).map(i=>m[i]).filter(o=>o&&!mineAct(o)&&(o.at||0)>bootAt-120000).sort((a,b)=>a.at-b.at);ids.forEach(i=>seenAct.add(i));
+  if(!fresh.length)return;const o=fresh[fresh.length-1],msg=o.who+' '+o.text+(fresh.length>1?' (+'+(fresh.length-1)+' more)':'');
+  if(sheet&&sheet.c==='activity'){drawSheet();markRead()}else toast(msg,null);
+  if(document.hidden&&!pushIsOn()&&'Notification' in window&&Notification.permission==='granted')navigator.serviceWorker&&navigator.serviceWorker.ready.then(r=>r.showNotification('Household Tracker',{body:msg,tag:'hh-act',icon:'icon-192.png'})).catch(()=>{})}
+const ago=t=>{const m=Math.round((Date.now()-t)/60000);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':nice(new Date(t).toISOString().slice(0,10))};
+function actRows(L,r){return '<ul class="acts-l">'+L.map(([,o])=>{const mem=ents('members').find(([,x])=>x.title===o.who),col=mem&&mem[1].color||'#3a3a3a';
+  return '<li class="'+((o.at||0)>r&&!mineAct(o)?'new':'')+'"><span class="av" style="background:'+esc(col)+';color:'+inkOn(col)+'">'+esc(String(o.who||'?').slice(0,1).toUpperCase())+'</span><p>'+esc((mineAct(o)?'You':o.who)+' '+o.text)+'<small>'+esc(ago(o.at||0))+'</small></p></li>'}).join('')+'</ul>'}
+function drawAct(){const L=ents('activity').sort((a,b)=>(b[1].at||0)-(a[1].at||0)).slice(0,60);
+  let h='<div class="grab"></div><h2>Household <b>activity</b></h2>';
+  if(SBMODE&&!pushIsOn())h+='<p class="fl" style="margin-top:0">Want an alert on your phone when something happens? <button type="button" class="glink" data-a="pushon" style="color:var(--pk)">Turn on notifications</button></p>';
+  h+=L.length?actRows(L,sheet.read):'<p class="empty">Nothing yet. When someone adds, buys, finishes or pays something, it shows here.</p>';
+  $('sheet').innerHTML=h+'<div class="acts"><button type="button" class="btn" data-a="cancel">Done</button></div>'}
+function actCard(){const L=ents('activity').sort((a,b)=>(b[1].at||0)-(a[1].at||0)).slice(0,4);if(!L.length||!(SBMODE||db))return'';
+  return '<div class="card"><p class="sub">'+svg('<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>',18)+'Latest in your household</p>'+actRows(L,readTs())+'<button type="button" class="glink" data-a="activity">See all</button></div>'}
+/* push: this phone asks the browser for a subscription and stores it (private to you) so the others' changes reach you when the app is closed */
+const pushKey=()=>'ht-push'+(typeof NS==='string'?NS:'');
+const pushIsOn=()=>{try{return localStorage.getItem(pushKey())==='1'&&'Notification' in window&&Notification.permission==='granted'}catch(e){return false}};
+const b64u=s=>{const p='='.repeat((4-s.length%4)%4),b=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(b,c=>c.charCodeAt(0))};
+const canPush=()=>'Notification' in window&&'serviceWorker' in navigator&&'PushManager' in window;
+const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent);
+function notifCard(){let t,btn='';
+  if(!SBMODE)t='Notifications work in the signed-in app (flaz26.github.io/household-tracker).';
+  else if(!canPush())t=isIOS()&&!isApp()?'On iPhone, first add the app to your Home Screen (Share, then Add to Home Screen), then open it from there to turn notifications on.':'This browser cannot show notifications. Open the app in Chrome, or install it.';
+  else if(pushIsOn()){t='On for this phone. You get a notification when someone else adds, buys, finishes or pays something.';btn='<button type="button" class="btn lite sm" data-a="pushtest">Send me a test</button><button type="button" class="btn lite sm" data-a="pushoff">Turn off</button>'}
+  else if(Notification.permission==='denied')t='Notifications are blocked for this app. Allow them in your phone settings (Apps, then Chrome or Household Tracker, then Notifications), then come back here.';
+  else{t='Get a notification when someone in your household adds, buys, finishes or pays something, even when the app is closed.';btn='<button type="button" class="btn lime" data-a="pushon">'+svg('<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',18)+'Turn on notifications</button>'}
+  return '<div class="card"><p class="sub">'+svg('<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',18)+'Notifications</p><p class="empty" style="padding:0 0 '+(btn?'12px':'0')+'">'+esc(t)+'</p>'+(btn?'<div class="chips">'+btn+'</div>':'')+'</div>'}
+async function pushOnFn(){if(!SBMODE||!SBC||!HH||!canPush())return;
+  try{const p=await Notification.requestPermission();if(p!=='granted'){toast('Notifications were not allowed',null);render();return}
+    const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(VAPID)});
+    const j=sub.toJSON(),r=await SBC.from('push_subs').upsert({endpoint:j.endpoint,household_id:HH.id,user_id:ME.id,p256dh:j.keys.p256dh,auth:j.keys.auth},{onConflict:'endpoint'});if(r.error)throw r.error;
+    localStorage.setItem(pushKey(),'1');toast('Notifications are on',null);if(sheet&&sheet.c==='activity')drawSheet();
+    reg.showNotification('Household Tracker',{body:'Notifications are on. You will hear what your household is up to.',icon:'icon-192.png',tag:'hh-test'})}
+  catch(e){toast(navigator.onLine?'Notifications could not be turned on. Try again.':'Connect to the internet to turn on notifications.',null)}render()}
+async function unsubPush(){try{if(!canPush())return;const reg=await navigator.serviceWorker.getRegistration();const sub=reg&&await reg.pushManager.getSubscription();if(sub){if(SBC)await SBC.from('push_subs').delete().eq('endpoint',sub.endpoint);await sub.unsubscribe()}}catch(e){}try{localStorage.removeItem(pushKey())}catch(e){}}
+async function pushOffFn(){await unsubPush();toast('Notifications are off',null);render()}
+async function pushTest(){try{const reg=await navigator.serviceWorker.ready;await reg.showNotification('Household Tracker',{body:'This is how household updates will look.',icon:'icon-192.png',tag:'hh-test'})}catch(e){toast('The test could not be shown',null)}}
 
 /* ---------- price memory: every price the household records, per product (barcode, or name) ---------- */
 const normT=t=>String(t||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
@@ -646,7 +751,7 @@ async function decode(im){
 const okCode=c=>/^[0-9A-Za-z\-.]{4,48}$/.test(String(c||''));
 function addItem(o,code,pr){const ex=ents('shopping').find(([,x])=>!x.got&&String(x.title).toLowerCase()===String(o.title).toLowerCase());
   if(ex){if(code&&!ex[1].code)save('shopping',ex[0],{...ex[1],code},true);if(pr)render();toast(o.title+' is already on the list'+(pr?' · price saved':''),null);return}
-  const id=uid();save('shopping',id,{title:o.title,qty:o.qty||'',cat:AISLES.includes(o.cat)?o.cat:'Other',code:code||'',created:Date.now()});buzz();
+  const id=uid();save('shopping',id,{title:o.title,qty:o.qty||'',cat:AISLES.includes(o.cat)?o.cat:'Other',code:code||'',...(o.store?{store:o.store}:{}),created:Date.now()});buzz();
   toast('Added '+o.title+(pr?' · price saved':''),()=>remove('shopping',id))}
 async function onBarPhoto(file,pre){
   if(!file)return;let L;try{L=await loadImage(file)}catch(e){toast('That photo could not be opened. Try another.',null);return}
@@ -715,17 +820,12 @@ function drawScan(){
   const s=sheet;if(s.mode==='live')return drawLive();const bar=s.mode==='bar';let h='<div class="grab"></div><h2>Scan <b>'+(bar?'barcode':'slip')+'</b></h2>';
   h+='<div class="shot"><img src="'+esc(s.img)+'" alt="Your photo"><div style="flex:1">'+(s.state==='busy'?'<b>'+esc(s.msg)+'</b><small>'+(bar?'Hold on a second.':'This can take up to a minute.')+'</small>':'<b>'+(bar?(s.code?'Barcode <span class="code">'+esc(s.code)+'</span>':'No barcode read'):'Slip read')+'</b><small>'+esc(s.note||'')+'</small>')+'</div>'+(s.state==='busy'?'<span class="spin" aria-hidden="true"></span>':'')+'</div>';
   if(s.state==='busy'){$('sheet').innerHTML=h+'<div class="acts"><button type="button" class="btn lite" data-a="cancel" style="background:var(--p2);color:var(--pk);border:0">Cancel</button></div>';return}
-  if(bar){h+=fields('shopping',s.d);h+=whereBlock(s)}
+  if(bar){h+=fields('shopping',s.d)}
   else{h+=fields('expenses',s.d);
     if(s.match.length)h+='<label class="fl">On your shopping list</label><button type="button" class="chip'+(s.tickOff?' on':'')+'" data-a="tickoff">'+(s.tickOff?'Tick off ':'Leave ')+s.match.length+' item'+(s.match.length>1?'s':'')+': '+esc(s.match.map(i=>S.shopping[i]&&S.shopping[i].title).filter(Boolean).slice(0,4).join(', '))+(s.match.length>4?'…':'')+'</button>'}
   h+='<div class="err" id="err"></div><div class="acts"><button type="button" class="del" style="color:var(--pink)" data-a="'+(bar?'scanbar':'scanslip')+'">Retake</button><button class="btn">'+(bar?'Add to list':'Save to spending')+' '+ARROW+'</button></div>';
   $('sheet').innerHTML=h;
 }
-function whereBlock(s){const t=String(s.d&&s.d.title||'').trim();if(!t)return'';const q=encodeURIComponent(t);
-  const st=(s.stores||[]).length?s.stores:[],ext=' target="_blank" rel="noopener noreferrer"';
-  return '<div class="where"><b>'+svg('<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',18)+'Where to buy and specials</b><p>'+(st.length?'Usually sold at '+esc(st.join(', '))+'. ':'')+'Opens Google with the product name only. Specials change daily, so check the price before you go.</p><div class="chips">'+
-    '<a class="chip" href="https://www.google.com/search?tbm=shop&q='+q+'"'+ext+'>'+svg('<path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/>',16)+'Prices and specials</a>'+
-    '<a class="chip" href="https://www.google.com/maps/search/'+encodeURIComponent((st[0]||'supermarket')+' near me')+'"'+ext+'>'+svg('<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/>',16)+'Shops near me</a></div></div>'}
 
 /* ---------- live barcode camera: scans by itself; the round button takes a photo instead ---------- */
 let cam=null;
@@ -735,15 +835,33 @@ async function startLive(){
   if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)){pick('camBar');return}
   sheet={c:'scan',mode:'live',tip:'Starting the camera…'};drawSheet();showSheet();
   const me={on:true,t:0,stream:null,torch:false,canTorch:false,bd:null,zx:null};stopCam();cam=me;
-  try{me.stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false})}
+  let want='';try{want=localStorage.getItem('ht-camdev')||''}catch(e){}
+  const open=id=>navigator.mediaDevices.getUserMedia({video:{...(id?{deviceId:{exact:id}}:{facingMode:{ideal:'environment'}}),width:{ideal:1920},height:{ideal:1080},advanced:[{focusMode:'continuous'}]},audio:false});
+  try{try{me.stream=await open(want)}catch(e){if(!want)throw e;me.stream=await open('')}
+    /* phones with several back lenses often give the wide-angle one first, which cannot focus close: use the main back camera */
+    if(!want){const back=await backCams();me.cams=back;const cur=me.stream.getVideoTracks()[0].getSettings().deviceId,main=back[0];
+      if(main&&cur&&main.deviceId!==cur){try{const st=await open(main.deviceId);me.stream.getTracks().forEach(x=>x.stop());me.stream=st}catch(e){}}}
+    else me.cams=await backCams()}
   catch(e){if(cam!==me)return;stopCam();closeSheet();toast(e&&e.name==='NotAllowedError'?'Camera blocked. Allow it in your browser settings, or pick a photo.':'The live camera is not available here. Opening the camera app.',null);pick('camBar');return}
   if(cam!==me||!sheet||sheet.mode!=='live'){me.stream.getTracks().forEach(x=>x.stop());return}
-  const tr=me.stream.getVideoTracks()[0];try{const cp=tr.getCapabilities?tr.getCapabilities():{};me.canTorch=!!cp.torch;if(cp.focusMode&&cp.focusMode.includes('continuous'))await tr.applyConstraints({advanced:[{focusMode:'continuous'}]})}catch(e){}
-  sheet.tip='Hold the barcode inside the box. It scans by itself.';drawSheet();
+  const tr=me.stream.getVideoTracks()[0];try{const cp=tr.getCapabilities?tr.getCapabilities():{};me.canTorch=!!cp.torch;me.cp=cp;
+    if(cp.focusMode&&cp.focusMode.includes('continuous'))await tr.applyConstraints({advanced:[{focusMode:'continuous'}]});
+    /* a little zoom lets you hold the phone further away, where the lens can focus */
+    if(cp.zoom&&cp.zoom.max>=1.5){me.zoom=Math.min(2,cp.zoom.max);await tr.applyConstraints({advanced:[{zoom:me.zoom}]})}}catch(e){}
+  sheet.tip='Hold the phone about 20 cm away. It scans by itself. Tap the picture to focus.';drawSheet();
   const v=$('camv');v.srcObject=me.stream;try{await v.play()}catch(e){}
   if('BarcodeDetector' in window){try{const f=await BarcodeDetector.getSupportedFormats(),want=['ean_13','ean_8','upc_a','upc_e','code_128','code_39','itf','codabar'].filter(x=>f.includes(x));if(want.length)me.bd=new BarcodeDetector({formats:want})}catch(e){}}
   if(!me.bd){try{const Z=await zxing(),H=new Map();H.set(Z.DecodeHintType.POSSIBLE_FORMATS,[Z.BarcodeFormat.EAN_13,Z.BarcodeFormat.EAN_8,Z.BarcodeFormat.UPC_A,Z.BarcodeFormat.UPC_E,Z.BarcodeFormat.CODE_128,Z.BarcodeFormat.CODE_39,Z.BarcodeFormat.ITF]);H.set(Z.DecodeHintType.TRY_HARDER,true);const r=new Z.MultiFormatReader();r.setHints(H);me.zx={Z,r}}catch(e){if(cam===me&&sheet&&sheet.mode==='live'){sheet.tip='Auto-scan is not available offline here. Tap the camera button to take a photo.';drawTip()}}}
   liveTick(me)}
+async function backCams(){try{const d=(await navigator.mediaDevices.enumerateDevices()).filter(x=>x.kind==='videoinput');
+  const b=d.filter(x=>/back|rear|environment|achter/i.test(x.label));const n=x=>{const m=x.label.match(/camera2? (\d+)/i);return m?Number(m[1]):99};return(b.length?b:d).sort((x,y)=>n(x)-n(y))}catch(e){return[]}}
+async function zoomLive(){const me=cam;if(!me||!me.cp||!me.cp.zoom)return;const mx=me.cp.zoom.max,steps=[1,2,3].filter(z=>z<=mx);const i=steps.indexOf(me.zoom||1);me.zoom=steps[(i+1)%steps.length];
+  try{await me.stream.getVideoTracks()[0].applyConstraints({advanced:[{zoom:me.zoom}]})}catch(e){}const b=$('zoomb');if(b)b.textContent=me.zoom+'×'}
+async function switchCam(){const me=cam;if(!me||!me.cams||me.cams.length<2)return;const cur=me.stream.getVideoTracks()[0].getSettings().deviceId;const i=me.cams.findIndex(x=>x.deviceId===cur);const nx=me.cams[(i+1)%me.cams.length];
+  try{localStorage.setItem('ht-camdev',nx.deviceId)}catch(e){}stopCam();startLive()}
+async function focusAt(e){const me=cam,v=$('camv');if(!me||!v||!me.cp||!me.cp.focusMode)return;const r=v.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+  const tr=me.stream.getVideoTracks()[0];const fx=$('focusx');if(fx){fx.style.left=(x*100)+'%';fx.style.top=(y*100)+'%';fx.classList.remove('go');void fx.offsetWidth;fx.classList.add('go')}
+  try{await tr.applyConstraints({advanced:[{focusMode:me.cp.focusMode.includes('single-shot')?'single-shot':'continuous',pointsOfInterest:[{x,y}]}]});setTimeout(()=>{if(cam===me&&me.cp.focusMode.includes('continuous'))tr.applyConstraints({advanced:[{focusMode:'continuous'}]}).catch(()=>{})},2500)}catch(e){}}
 function drawTip(){const t=$('camtip');if(t&&sheet)t.textContent=sheet.tip}
 function liveTick(me){if(cam!==me||!me.on)return;me.t=setTimeout(async()=>{
   if(cam!==me||!me.on)return;const v=$('camv');let code=null;
@@ -757,15 +875,20 @@ function liveTick(me){if(cam!==me||!me.on)return;me.t=setTimeout(async()=>{
   liveTick(me)},me.bd?160:260)}
 function frameFile(v){return new Promise(res=>{const c=document.createElement('canvas'),k=Math.min(1,1600/Math.max(v.videoWidth,v.videoHeight));c.width=Math.round(v.videoWidth*k);c.height=Math.round(v.videoHeight*k);c.getContext('2d').drawImage(v,0,0,c.width,c.height);c.toBlob(b=>res(b?new File([b],'barcode.jpg',{type:'image/jpeg'}):null),'image/jpeg',.9)})}
 async function gotLive(me,code){me.on=false;const w=$('camw');w&&w.classList.add('hit');buzz();const f=await frameFile($('camv'));if(cam!==me)return;stopCam();sheet=null;onBarPhoto(f,code)}
-async function snapLive(){const me=cam,v=$('camv');if(!me||!v||!v.videoWidth)return;me.on=false;const f=await frameFile(v);if(cam!==me)return;stopCam();sheet=null;if(f)onBarPhoto(f);else{closeSheet();toast('That photo did not work. Try again.',null)}}
+async function snapLive(){const me=cam,v=$('camv');if(!me||!v||!v.videoWidth)return;me.on=false;let f=null;
+  /* a real photo (full resolution, focused) where the phone allows it, otherwise the current video frame */
+  try{if(window.ImageCapture){const b=await Promise.race([new ImageCapture(me.stream.getVideoTracks()[0]).takePhoto(),new Promise((_,j)=>setTimeout(()=>j(0),4000))]);if(b&&b.size)f=new File([b],'barcode.jpg',{type:b.type||'image/jpeg'})}}catch(e){}
+  if(!f)f=await frameFile(v);if(cam!==me)return;stopCam();sheet=null;if(f)onBarPhoto(f);else{closeSheet();toast('That photo did not work. Try again.',null)}}
 async function torchLive(){if(!cam||!cam.canTorch)return;cam.torch=!cam.torch;try{await cam.stream.getVideoTracks()[0].applyConstraints({advanced:[{torch:cam.torch}]})}catch(e){cam.torch=false}const b=$('torchb');b&&(b.classList.toggle('on',cam.torch),b.setAttribute('aria-pressed',cam.torch))}
 function drawLive(){
-  $('sheet').innerHTML='<div class="grab"></div><h2>Scan <b>barcode</b></h2><div class="cam" id="camw"><video id="camv" playsinline muted autoplay></video><div class="aim" aria-hidden="true"></div></div>'+
+  $('sheet').innerHTML='<div class="grab"></div><h2>Scan <b>barcode</b></h2><div class="cam" id="camw"><video id="camv" playsinline muted autoplay></video><div class="aim" aria-hidden="true"></div><span class="focusx" id="focusx" aria-hidden="true"></span>'+
+    '<div class="camtop">'+(cam&&cam.cp&&cam.cp.zoom&&cam.cp.zoom.max>=1.5?'<button type="button" class="cb sm" id="zoomb" data-a="zoom" aria-label="Zoom">'+(cam.zoom||1)+'×</button>':'')+(cam&&cam.cams&&cam.cams.length>1?'<button type="button" class="cb sm" data-a="switchcam" aria-label="Use another camera">'+svg('<path d="M4 8a2 2 0 0 1 2-2h2l1.5-2h5L16 6h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M9 13a3 3 0 0 1 5.2-2M15 13a3 3 0 0 1-5.2 2M14 9v2h-2M10 17v-2h2"/>',20)+'</button>':'')+'</div></div>'+
     '<p class="camtip" id="camtip" role="status">'+esc(sheet.tip||'')+'</p>'+
     '<div class="camacts">'+(cam&&cam.canTorch?'<div><button type="button" class="cb'+(cam.torch?' on':'')+'" id="torchb" data-a="torch" aria-pressed="'+!!cam.torch+'" aria-label="Torch">'+svg('<path d="M7 2h10l-2 6H9zM9 8h6v12a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2z"/>',22)+'</button></div>':'<div><button type="button" class="cb" data-a="livepick" aria-label="Pick a photo">'+svg('<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/>',22)+'</button></div>')+
     '<div><button type="button" class="shut" data-a="snap" aria-label="Take a photo of the barcode">'+svg('<path d="M4 8a2 2 0 0 1 2-2h2l1.5-2h5L16 6h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/>',30,2)+'</button><span class="camlab">Take photo</span></div>'+
     '<div style="justify-self:end"><button type="button" class="cb" data-a="cancel" aria-label="Close camera">'+svg('<path d="M6 6l12 12M18 6L6 18"/>',22)+'</button></div></div>';
-  if(cam&&cam.stream){const v=$('camv');v.srcObject=cam.stream;v.play().catch(()=>{})}}
+  if(cam&&cam.stream){const v=$('camv');v.srcObject=cam.stream;v.play().catch(()=>{})}
+  $('camv').addEventListener('click',focusAt)}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&cam){closeSheet()}});
 
 function saveScan(){
@@ -811,6 +934,7 @@ function vMe(){
     h+='<div class="card"><p class="sub">'+ic('user')+'Your account</p><p class="empty" style="padding:0 0 10px">Signed in as '+esc(ME.email||'you')+'. Only you can see your email.</p><div class="bk"><button class="btn lite sm" type="button" data-a="signout">Sign out</button>'+(ME.isOwner?'':'<button class="btn lite sm" type="button" data-a="leave" style="color:var(--rose)">Leave household</button>')+'</div></div>';
   }else h+='<div class="card"><p class="sub">'+ic('share')+'Get them on their own phone</p>'+[['1','Add them above','so you can give them chores straight away.'],['2','Tap Share in Claude','at the top of this page, type their email and choose Contributor.'],['3','They open the link','sign in to Claude, and tap their name under “Which one is you?”.']].map(([n,b,t])=>'<div class="mi"><span>'+n+'</span><p><b>'+b+'</b> '+t+'</p></div>').join('')+'</div>';
   h+=installCard();
+  h+=notifCard()+storesCard();
   h+='<div class="card"><p class="sub">'+ICON[theme]+'Appearance</p>'+themePicker()+'<p class="sub" style="margin-top:18px">'+svg('<circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.3" fill="currentColor"/><circle cx="12" cy="7.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="10" r="1.3" fill="currentColor"/><path d="M12 21a2.5 2.5 0 0 1 0-5h2a3 3 0 0 0 3-3"/>')+'Colours</p>'+palette()+'<button class="btn lite" type="button" data-a="colors" style="width:100%">'+svg('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>')+'Customise your colours</button>'+(Object.keys(custom).length?'<button class="hintb" type="button" data-a="resetc">Reset to the original colours</button>':'')+'</div>';
   h+='<div class="card"><p class="sub">'+ic('data')+'Your data</p><p class="empty" style="padding:0">'+(db?(navigator.onLine?'Synced with your household.':'Offline. Changes sync when you reconnect.')+(outbox.length?' '+outbox.length+' waiting.':''):'Saved on this device only.')+' A backup lets you move your lists to another device or app.</p><div class="bk"><button class="btn lite sm" type="button" data-a="backup">Copy backup</button>'+(writable?'<button class="btn lite sm" type="button" data-a="restore">Restore backup</button>':'')+'</div></div>';
   h+='<label class="cur">Currency symbol <input id="cur" maxlength="4" value="'+esc(cur)+'" placeholder="R"></label>'+'<p class="ver">App version '+APPV+'</p>';
@@ -827,6 +951,7 @@ async function backup(){const txt=JSON.stringify({app:'household-tracker',v:1,at
 
 /* ---------- render & events ---------- */
 function render(remote){
+  updBell();
   for(const a of document.querySelectorAll('#tabs a')){const on=a.dataset.v===tab;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
   if(tab!==lastTab){const i=TABS.findIndex(([k])=>k===tab),b=$('bub');$('tabbar').style.setProperty('--ni',i);b.innerHTML=svg(P[tab],24,2.2);if(lastTab){b.classList.remove('go');void b.offsetWidth;b.classList.add('go')}lastTab=tab}
   if(remote&&document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#quick,.cur'))return;
@@ -857,6 +982,14 @@ document.addEventListener('click',e=>{
   else if(a==='snap')snapLive();
   else if(a==='delprice'){const pid=b.dataset.id,old=S.prices[pid];if(old){remove('prices',pid);if(sheet){sheet.phOpen=true;drawSheet()}toast('Price deleted',()=>save('prices',pid,old))}}
   else if(a==='torch')torchLive();
+  else if(a==='zoom')zoomLive();
+  else if(a==='activity'){sheet={c:'activity',read:readTs()};drawSheet();showSheet();markRead()}
+  else if(a==='pushon')pushOnFn();
+  else if(a==='pushoff')pushOffFn();
+  else if(a==='pushtest')pushTest();
+  else if(a==='mystore'){const v=b.dataset.v,i=myStores.indexOf(v);setStores(i>=0?myStores.filter(x=>x!==v):[...myStores,v]);render()}
+  else if(a==='shopf'){shopF=b.dataset.v||'';render()}
+  else if(a==='switchcam')switchCam();
   else if(a==='livepick'){closeSheet();pick('picBar')}
   else if(a==='pickbar')pick('picBar');
   else if(a==='scanslip'){if(sheet)closeSheet();pick('camSlip')}
@@ -885,6 +1018,7 @@ $('sheet').addEventListener('input',e=>{const ck=e.target.dataset&&e.target.data
 $('sheet').addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.ck&&sheet&&sheet.c==='theme')drawSheet()});
 $('sheet').addEventListener('submit',e=>{e.preventDefault();submitSheet()});
 document.addEventListener('submit',e=>{if(e.target.id==='askme'){e.preventDefault();const n=e.target.n.value.trim();if(n){addMe(n);toast('Welcome, '+n,null)}return}
+  if(e.target.id==='addstore'){e.preventDefault();const v=e.target.st.value.trim().slice(0,40);if(v&&!myStores.some(x=>x.toLowerCase()===v.toLowerCase())){setStores([...myStores,v]);render()}return}
   if(e.target.id!=='quick')return;e.preventDefault();const q=e.target.q.value.trim();if(!q)return;
   const m=q.match(/^(\d+[.,]?\d*\s*[a-zA-Z]{0,3})\s+(.+)$/);addItem({title:m?m[2]:q,qty:m?m[1]:'',cat:'Other'});
   setTimeout(()=>{const i=document.querySelector('#quick input');i&&i.focus()},0)});
@@ -914,7 +1048,7 @@ function subscribeAll(u){
   for(const c of COLS){let first=true;
     db.collection(c).onSnapshot(snap=>{const m={};for(const d of snap.docs)m[d.id]=d.data();
       for(const op of outbox)if(op.c===c){if(op.o)m[op.id]=op.o;else delete m[op.id]}
-      S[c]=m;
+      S[c]=m;if(c==='activity')onActivity(m);
       if(first&&!snap.metadata.fromCache){first=false;if(c==='members')setTimeout(ensureMe,0);if(++loaded===COLS.length){clearTimeout(timer);if(writable)status('');flush()}}
       keepLocal();render(true)},()=>{clearTimeout(timer);status(navigator.onLine?'Your lists could not be loaded right now. Reopen the app later.':'')})}
 }
@@ -1014,9 +1148,9 @@ async function newInvite(){if(!SBC)return toast('Connect to the internet first',
 async function copyInvite(){const url=location.origin+location.pathname+'#join='+invCode,txt='Join our household on Household Tracker: '+url+' (invite code '+invCode+')';
   try{if(navigator.share){await navigator.share({title:'Household Tracker',text:txt});return}}catch(e){if(e&&e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(txt);toast('Invite link copied',null)}catch(e){toast('Code: '+invCode,null)}}
-async function signOut(){try{for(const k of Object.keys(localStorage))if(/^ht-(cache|outbox|hh|hhinfo|sbme|me)/.test(k))localStorage.removeItem(k)}catch(e){}
+async function signOut(){await unsubPush();try{for(const k of Object.keys(localStorage))if(/^ht-(cache|outbox|hh|hhinfo|sbme|me)/.test(k))localStorage.removeItem(k)}catch(e){}
   try{SBC&&await SBC.auth.signOut()}catch(e){}location.replace(location.pathname)}
-async function leaveHH(){const {error}=await SBC.from('household_members').delete().match({household_id:HH.id,user_id:ME.id});if(error)return toast('Could not leave. Try again online.',null);
+async function leaveHH(){await unsubPush();const {error}=await SBC.from('household_members').delete().match({household_id:HH.id,user_id:ME.id});if(error)return toast('Could not leave. Try again online.',null);
   try{localStorage.removeItem('ht-hh');localStorage.removeItem('ht-hhinfo');localStorage.removeItem('ht-cache'+NS)}catch(e){}location.replace(location.pathname)}
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-g]');if(!b)return;const g=b.dataset.g;
   if(g==='google'||g==='apple'){const {error}=await SBC.auth.signInWithOAuth({provider:g,options:{redirectTo:location.origin+location.pathname}});if(error)gerr('That sign-in option is not ready yet. Use your email instead.')}
