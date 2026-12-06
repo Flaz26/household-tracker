@@ -187,7 +187,9 @@ textarea.ln{min-height:140px;font:13px/1.4 ui-monospace,monospace;border:1.5px s
 .cat span{font-weight:600}.cat .tr{height:10px;border-radius:9px;background:var(--bg);overflow:hidden}.cat .tr i{display:block;height:100%;border-radius:9px;background:var(--lime-d)}
 .cat.b .tr i{background:var(--violet)}
 .life{display:block;height:6px;border-radius:6px;background:var(--bg);overflow:hidden;margin-top:6px;max-width:220px}.life i{display:block;height:100%;background:var(--teal)}.life.late i{background:var(--rose)}
-.ver{text-align:right;color:var(--mute);font-size:12px;margin:10px 4px 0}
+.ver{text-align:right;color:var(--mute);font-size:12px;margin:10px 4px 0}.ver a{color:inherit}
+.nameit{border:0;background:none;padding:0;margin-top:6px;color:var(--mute);font-weight:600;font-size:14px;text-decoration:underline;min-height:32px}
+.hhn{display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:10px 0 12px;border-bottom:1px solid var(--line)}.hhn b{flex:1;font-size:17px;overflow-wrap:anywhere}.hhn small{display:block;color:var(--mute);font-size:12px;font-weight:600}
 #upd{position:fixed;left:50%;top:max(12px,env(safe-area-inset-top));transform:translateX(-50%);z-index:45;display:flex;gap:10px;align-items:center;background:var(--lime);color:var(--lime-ink);padding:8px 8px 8px 18px;border-radius:99px;font-size:14px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.25);width:max-content;max-width:calc(100vw - 24px)}
 #upd[hidden]{display:none}#upd button{white-space:nowrap;border:0;border-radius:99px;background:var(--lime-ink);color:var(--lime);font-weight:800;min-height:40px;padding:0 16px}
 .cur{display:flex;gap:10px;align-items:center;justify-content:flex-end;color:var(--mute);font-size:13px;margin-top:14px}
@@ -305,7 +307,7 @@ button,.tb a,.chip,.day{-webkit-user-select:none;user-select:none;-webkit-touch-
 @media(min-width:1400px){.app{max-width:1500px}#view>div{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style></head><body>
 <div class="app">
-  <header class="hd"><div class="hrow"><p class="hello" id="hello">Hello</p><div class="hbtns"><button type="button" class="ib bell" id="bellBtn" data-a="activity" aria-label="Household activity"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="bdg" id="bellN" hidden></span></button><button type="button" class="ib" id="modeBtn" data-a="cycle"></button><a class="meb" href="#people" id="meBtn" aria-label="You and your household"></a></div></div><h1>Your <b>Household</b></h1></header>
+  <header class="hd" id="hd"><div class="hrow"><p class="hello" id="hello">Hello</p><div class="hbtns"><button type="button" class="ib bell" id="bellBtn" data-a="activity" aria-label="Household activity"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="bdg" id="bellN" hidden></span></button><button type="button" class="ib" id="modeBtn" data-a="cycle"></button><a class="meb" href="#people" id="meBtn" aria-label="You and your household"></a></div></div><h1 id="hhTitle">Your <b>Household</b></h1></header>
   <p class="st" id="status">Loading your household…</p><p class="st net" id="net"></p>
   <main id="view"></main>
 </div>
@@ -322,7 +324,7 @@ button,.tb a,.chip,.day{-webkit-user-select:none;user-select:none;-webkit-touch-
 <script>
 {
 /* ---------- updates: version.txt on the site names the newest version; when it differs, offer a refresh ---------- */
-const APPV='2026.12.06-4';let updShown=false;
+const APPV='1.5.0';let updShown=false;
 async function checkUpdate(){if(updShown||location.protocol!=='https:'||!navigator.onLine||window.claude)return;
   try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();
     if(/^[0-9][0-9.\-]{3,30}$/.test(v)&&v!==APPV){updShown=true;$('upd').hidden=false}}catch(e){}}
@@ -584,7 +586,7 @@ function fields(c,d){let h='';
   if(c==='upkeep')h+=inp('title','What',d.title,'Service the geyser')+'<label class="fl">Every</label>'+chips('every',[[1,'Month'],[3,'3 months'],[6,'6 months'],[12,'Year']],d.every)+'<input class="ln" name="every" type="number" min="1" step="1" inputmode="numeric" value="'+esc(d.every)+'" aria-label="Every how many months"><label class="fl" for="f-last">Last done</label><input class="ln" id="f-last" type="date" name="last" value="'+esc(d.last)+'">';
   return h}
 function drawSheet(){
-  const s=sheet;if(s.c==='scan')return drawScan();if(s.c==='activity')return drawAct();
+  const s=sheet;if(s.c==='scan')return drawScan();if(s.c==='hhname'){$('sheet').innerHTML='<div class="grab"></div><h2>Household <b>name</b></h2><p class="fl" style="margin-top:0">Type your family name. The home screen will say “Welcome to the Smith household”.</p>'+inp('hhn','Name',s.d.hhn,'Smith')+'<div class="err" id="err"></div><div class="acts"><button class="btn">Save '+ARROW+'</button></div>';return}if(s.c==='activity')return drawAct();
   if(s.c==='theme'){const row=(k,l,sub)=>'<div class="crow"><label for="cc-'+k+'">'+l+'<small>'+sub+'</small></label><code id="cx-'+k+'">'+curC(k)+'</code><input type="color" id="cc-'+k+'" data-ck="'+k+'" value="'+curC(k)+'"></div>';
     const dk=modeNow==='dark',ink=inkFor(curC('card')),low=contrast(ink,curC('bg'))<4.5;
     $('sheet').innerHTML='<div class="grab"></div><h2>Your <b>colours</b></h2><div class="prev" aria-hidden="true"><div class="pc"><span class="dotc" style="background:var(--lime);color:var(--lime-ink);margin:0">'+ic('home',16)+'</span><span style="flex:1"><b>Take out bins</b><small>Weekly · preview</small></span><span class="pill today">Today</span></div><div class="tags"><span class="tag k-chores">Chore</span><span class="tag k-bills">Bill</span><span class="tag k-upkeep">Upkeep</span><span class="tag k-late">Overdue</span></div></div>'
@@ -606,6 +608,7 @@ function clean(c,d){const o={...d};o.title=String(o.title||'').trim();
   return o}
 function submitSheet(){
   if(sheet.c==='scan')return saveScan();
+  if(sheet.c==='hhname'){const b=$('sheet').querySelector('.acts .btn');if(b)b.disabled=true;renameHH(sheet.d.hhn).then(er=>{if(er){if(b)b.disabled=false;$('err').textContent=er;return}closeSheet();render();toast('Saved. Welcome to the '+hhShort()+' household',null)});return}
   if(sheet.c==='theme'){saveColors();closeSheet();render();toast('Colours saved',null);return}
   if(sheet.c==='restore'){if(sheet.show)return closeSheet();let d;try{d=JSON.parse(sheet.d.txt||'').data}catch(e){}
     if(!d||typeof d!=='object'){$('err').textContent='That is not a backup from this app.';return}
@@ -673,6 +676,7 @@ function unreadN(){const r=readTs();return ents('activity').filter(([,o])=>(o.at
 function updBell(){const b=$('bellN');if(!b)return;const n=unreadN();b.hidden=!n;b.textContent=n>9?'9+':String(n);$('bellBtn').setAttribute('aria-label','Household activity'+(n?', '+n+' new':''))}
 function onActivity(m){const ids=Object.keys(m);if(!seenAct){seenAct=new Set(ids);return}
   const fresh=ids.filter(i=>!seenAct.has(i)).map(i=>m[i]).filter(o=>o&&!mineAct(o)&&(o.at||0)>bootAt-120000).sort((a,b)=>a.at-b.at);ids.forEach(i=>seenAct.add(i));
+  if(fresh.some(o=>/^renamed the household/.test(o.text)))refreshHH();
   if(!fresh.length)return;const o=fresh[fresh.length-1],msg=o.who+' '+o.text+(fresh.length>1?' (+'+(fresh.length-1)+' more)':'');
   if(sheet&&sheet.c==='activity'){drawSheet();markRead()}else toast(msg,null);
   if(document.hidden&&!pushIsOn()&&'Notification' in window&&Notification.permission==='granted')navigator.serviceWorker&&navigator.serviceWorker.ready.then(r=>r.showNotification('Household Tracker',{body:msg,tag:'hh-act',icon:'icon-192.png'})).catch(()=>{})}
@@ -912,6 +916,21 @@ const myMember=()=>ents('members').find(([id,o])=>ME.id?o.uid===ME.id:id===local
 const myName=()=>{const m=myMember();return(m&&m[1].title)||ME.name||''};
 const memberBy=name=>ents('members').find(([,o])=>o.title===name);
 const avatar=(name,color,cls)=>'<span class="'+(cls||'dotc')+'" style="background:'+esc(color||'#3a3a3a')+';color:'+inkOn(color||'#3a3a3a')+'">'+esc((name||'?')[0].toUpperCase())+'</span>';
+/* ---------- the household's name: shared when signed in (the owner sets it), otherwise kept on this phone ---------- */
+const DEFHH=/^(our household|household|my household|)$/i;
+function hhRaw(){if(SBMODE&&HH)return String(HH.name||'');try{return localStorage.getItem('ht-hhname')||''}catch(e){return''}}
+const hhShort=()=>{const n=hhRaw().trim();return DEFHH.test(n)?'':n.replace(/^the\s+/i,'').replace(/\s+(household|family|home|house)$/i,'').trim()};
+const canRename=()=>SBMODE?!!(HH&&ME.id&&HH.owner===ME.id):writable;
+function drawTitle(){const t=$('hhTitle');if(!t)return;const n=hhShort();
+  t.innerHTML=n?(tab==='home'?'Welcome to the <b>'+esc(n)+'</b> household':'The <b>'+esc(n)+'</b> household'):'Your <b>Household</b>';
+  let x=$('nameit');if(!n&&tab==='home'&&canRename()){if(!x){x=document.createElement('button');x.type='button';x.id='nameit';x.className='nameit';x.dataset.a='hhname';x.textContent='Give your household a name';t.after(x)}}else if(x)x.remove()}
+async function renameHH(v){v=String(v||'').replace(/\s+/g,' ').trim().slice(0,60);if(!v)return'Type a name first.';
+  if(SBMODE){if(!HH||!SBC)return'You need to be online.';const r=await SBC.from('households').update({name:v}).eq('id',HH.id).select('id');if(r.error||!r.data||!r.data.length)return navigator.onLine?'Only the household owner can rename it.':'You need to be online to rename the household.';
+    HH.name=v;try{localStorage.setItem('ht-hhinfo',JSON.stringify(HH))}catch(e){}}
+  else try{localStorage.setItem('ht-hhname',v)}catch(e){}
+  actQ.push('renamed the household to '+v);clearTimeout(actT);actT=setTimeout(flushAct,300);return''}
+async function refreshHH(){if(!SBMODE||!SBC||!HH||!navigator.onLine)return;try{const r=await SBC.from('households').select('name,owner').eq('id',HH.id).single();if(r.data&&r.data.name!==HH.name){HH.name=r.data.name;try{localStorage.setItem('ht-hhinfo',JSON.stringify(HH))}catch(e){}drawTitle()}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshHH()});
 function hdr(){const m=myMember(),b=$('meBtn');
   if(ME.id&&ME.avatarUrl)b.innerHTML='<img alt="" src="'+esc(ME.avatarUrl)+'">';
   else{const n=myName();b.innerHTML=n?esc(n[0].toUpperCase()):svg('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',22,2);if(m){b.style.background=m[1].color;b.style.color=inkOn(m[1].color)}}}
@@ -924,6 +943,7 @@ function vMe(){
   h+='<div><h3>'+esc(nm||'You')+'</h3><p>'+esc(ME.email||(ME.id?'Signed in with Claude':'Not signed in. Lists are saved on this device only.'))+'</p>'+(ME.isOwner?'<span class="badge">Owner</span>':'')+(m?'<span class="badge" style="background:var(--p2);color:var(--pink);margin-left:6px">'+esc(m[1].role||'Member')+'</span>':'')+'</div></div>';
   h+='<div class="stats"><div><b>'+open_+'</b><small>chores on you</small></div><div><b>'+ticked+'</b><small>ticked this month</small></div></div></section>';
   h+='<div class="card"><div class="grp">'+ic('people',20)+'Household<small>'+M.length+' '+(M.length===1?'person':'people')+'</small></div>';
+  h+='<div class="hhn"><b><small>Household name</small>'+(hhShort()?'The '+esc(hhShort())+' household':'Not named yet')+'</b>'+(canRename()?'<button type="button" class="btn lite sm" data-a="hhname">'+(hhShort()?'Rename':'Name it')+'</button>':'')+'</div>';
   h+=M.length?'<ul class="rows">'+M.map(([id,o])=>{const n=ents('chores').filter(([,c])=>c.who===o.title&&!c.done).length,mine=m&&m[0]===id,ed=mg||mine;return '<li class="row">'+avatar(o.title,o.color)+'<button class="rb" type="button"'+(ed?' data-a="edit" data-c="members" data-id="'+esc(id)+'"':' disabled style="color:inherit"')+'><b>'+esc(o.title)+(mine?'<span class="you">You</span>':o.uid?'<span class="app2">On the app</span>':'')+'</b><small>'+esc((o.role||'Member')+' · '+n+' open chore'+(n===1?'':'s'))+'</small></button>'+(ed?'<span style="color:var(--mute)">'+svg('<path d="M9 6l6 6-6 6"/>')+'</span>':'')+'</li>'}).join('')+'</ul>':'<p class="empty">No one yet. Add everyone who shares the chores, including people without a phone.</p>';
   if(mg)h+='<button class="btn lime" type="button" data-a="add" data-c="members" style="margin-top:10px;width:100%">'+ic('addp',20)+'Add a person</button>';
   else h+='<p class="note">Only the household owner can add or remove people. You can change your own name and colour.</p>';
@@ -937,7 +957,7 @@ function vMe(){
   h+=notifCard()+storesCard();
   h+='<div class="card"><p class="sub">'+ICON[theme]+'Appearance</p>'+themePicker()+'<p class="sub" style="margin-top:18px">'+svg('<circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.3" fill="currentColor"/><circle cx="12" cy="7.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="10" r="1.3" fill="currentColor"/><path d="M12 21a2.5 2.5 0 0 1 0-5h2a3 3 0 0 0 3-3"/>')+'Colours</p>'+palette()+'<button class="btn lite" type="button" data-a="colors" style="width:100%">'+svg('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>')+'Customise your colours</button>'+(Object.keys(custom).length?'<button class="hintb" type="button" data-a="resetc">Reset to the original colours</button>':'')+'</div>';
   h+='<div class="card"><p class="sub">'+ic('data')+'Your data</p><p class="empty" style="padding:0">'+(db?(navigator.onLine?'Synced with your household.':'Offline. Changes sync when you reconnect.')+(outbox.length?' '+outbox.length+' waiting.':''):'Saved on this device only.')+' A backup lets you move your lists to another device or app.</p><div class="bk"><button class="btn lite sm" type="button" data-a="backup">Copy backup</button>'+(writable?'<button class="btn lite sm" type="button" data-a="restore">Restore backup</button>':'')+'</div></div>';
-  h+='<label class="cur">Currency symbol <input id="cur" maxlength="4" value="'+esc(cur)+'" placeholder="R"></label>'+'<p class="ver">App version '+APPV+'</p>';
+  h+='<label class="cur">Currency symbol <input id="cur" maxlength="4" value="'+esc(cur)+'" placeholder="R"></label>'+'<p class="ver">Version '+APPV+' · <a href="https://github.com/Flaz26/household-tracker/blob/main/CHANGELOG.md" target="_blank" rel="noopener">What’s new</a></p>';
   return h}
 function addMe(n){const ex=ents('members').find(([,o])=>String(o.title).toLowerCase()===n.toLowerCase()&&!o.uid);if(ex){claim(ex[0],true);return ex[1].title}
   const id=uid(),used=ents('members').map(([,o])=>o.color),col=(SWATCH.find(([v])=>!used.includes(v))||SWATCH[0])[0];
@@ -951,7 +971,7 @@ async function backup(){const txt=JSON.stringify({app:'household-tracker',v:1,at
 
 /* ---------- render & events ---------- */
 function render(remote){
-  updBell();
+  updBell();drawTitle();
   for(const a of document.querySelectorAll('#tabs a')){const on=a.dataset.v===tab;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
   if(tab!==lastTab){const i=TABS.findIndex(([k])=>k===tab),b=$('bub');$('tabbar').style.setProperty('--ni',i);b.innerHTML=svg(P[tab],24,2.2);if(lastTab){b.classList.remove('go');void b.offsetWidth;b.classList.add('go')}lastTab=tab}
   if(remote&&document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#quick,.cur'))return;
@@ -983,6 +1003,7 @@ document.addEventListener('click',e=>{
   else if(a==='delprice'){const pid=b.dataset.id,old=S.prices[pid];if(old){remove('prices',pid);if(sheet){sheet.phOpen=true;drawSheet()}toast('Price deleted',()=>save('prices',pid,old))}}
   else if(a==='torch')torchLive();
   else if(a==='zoom')zoomLive();
+  else if(a==='hhname'){if(!canRename())return;sheet={c:'hhname',d:{hhn:hhShort()}};drawSheet();showSheet();setTimeout(()=>{const f=$('f-hhn');f&&f.focus()},350)}
   else if(a==='activity'){sheet={c:'activity',read:readTs()};drawSheet();showSheet();markRead()}
   else if(a==='pushon')pushOnFn();
   else if(a==='pushoff')pushOffFn();
@@ -1098,7 +1119,7 @@ function drawGate(){const g=gs,e='<p class="gerr" role="alert">'+esc(g.err)+'</p
   }else if(g.step==='house'){const nm=ME.name;
     h='<p style="margin:0 0 14px;font-weight:600">Welcome'+(nm?', '+esc(nm.split(' ')[0]):'')+'. One last step.</p>'+(nm?'':'<label class="fl" for="g-name" style="color:var(--mute);margin-top:0">What should your household call you?</label><input class="gin" id="g-name" placeholder="Your first name" autocomplete="given-name" value="'+esc(gs.name||'')+'">')+e
       +'<form class="gcard" id="gJoin" novalidate><h3>Join your household</h3><p>Enter the invite code from the person who set it up.</p><input class="gin" name="code" placeholder="Invite code" value="'+esc(g.join)+'" autocapitalize="characters" autocomplete="off" aria-label="Invite code" style="text-transform:uppercase;letter-spacing:.15em;font-weight:700"><button class="gbtn main"'+(g.busy?' disabled':'')+'>Join</button></form>'
-      +'<form class="gcard" id="gNew" novalidate><h3>Or start a new one</h3><p>You become the owner and can invite everyone else.</p><input class="gin" name="hh" placeholder="Household name, e.g. The Smiths" aria-label="Household name"><button class="gbtn"'+(g.busy?' disabled':'')+'>Create household</button></form>'
+      +'<form class="gcard" id="gNew" novalidate><h3>Or start a new one</h3><p>You become the owner and can invite everyone else.</p><input class="gin" name="hh" placeholder="Family name, e.g. Smith" aria-label="Household name"><button class="gbtn"'+(g.busy?' disabled':'')+'>Create household</button></form>'
       +'<button class="glink" type="button" data-g="signout">Sign out</button>';
   }
   if(!isApp()&&(g.step==='login'||g.step==='pw'))h+='<button class="glink" type="button" data-g="install" style="display:flex;gap:8px;align-items:center;margin:14px auto 0">'+svg('<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>',18)+'Install the app on this phone</button>';

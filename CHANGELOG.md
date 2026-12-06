@@ -1,0 +1,38 @@
+# Household Tracker – what's new
+
+Versions follow MAJOR.MINOR.PATCH:
+- **Major** (2.0.0): big new features, redesigns, or changes that aren't backward-compatible.
+- **Minor** (1.2.0): smaller features and improvements that keep everything compatible.
+- **Patch** (1.2.1): bug fixes and hotfixes.
+
+Every release before this one is kept on GitHub as a `backup/vX.Y.Z` branch, so the app can be rolled back.
+
+## 1.5.0
+- The home screen welcomes you by name: "Welcome to the Smith household".
+- The household owner can name or rename the household on the People tab.
+- Version numbers now use the Major.Minor.Patch scheme, with this list of changes.
+
+## 1.4.0
+- Sharper barcode camera: uses the main lens, keeps focusing, starts at 2× zoom, tap to focus, zoom and lens buttons.
+- Your shops: pick favourite shops, mark items "Buy here", filter the shopping list by shop.
+- "Where to buy": your shops with the prices you paid, links to find the product and the shop near you.
+- Household activity: bell with new items, latest activity on Home, live alerts.
+- Push notifications to other household members when something is added, bought, finished or paid.
+
+## 1.3.1
+- Fixed list and People rows showing a grey oval behind the names.
+- "New version ready" banner and the version number on the People tab.
+
+## 1.3.0
+- Price memory: record prices and shops, see your last and lowest price, spot specials, read prices from till slips.
+
+## 1.2.0
+- Live barcode camera that scans by itself, with a button to take a photo instead.
+- "Where to buy and specials" links after a scan.
+- Light theme now applies to every page and pop-up.
+
+## 1.1.0
+- Install button, sign-in with password and forgot password, clearer email errors.
+
+## 1.0.0
+- First standalone version: sign-in by email code, private households with invites, offline use, GitHub hosting.
