@@ -211,3 +211,19 @@ create policy ps_upd on public.push_subs for update to authenticated using (user
 create policy ps_del on public.push_subs for delete to authenticated using (user_id = auth.uid());
 revoke all on public.push_subs from anon;
 grant select, insert, update, delete on public.push_subs to authenticated;
+-- 2026-12-06 (1.8.0 / 2.0.0): budgets, staples, meters, meals, recipes
+alter table public.items drop constraint if exists items_coll_check;
+alter table public.items add constraint items_coll_check check (coll in ('chores','shopping','bills','upkeep','expenses','barcodes','members','prices','activity','budgets','staples','meters','meals','recipes'));
+-- 2026-12-06 (1.8.0): private photo storage for upkeep, one folder per household
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('photos', 'photos', false, 3145728, array['image/jpeg','image/png','image/webp'])
+on conflict (id) do update set public = false, file_size_limit = excluded.file_size_limit, allowed_mime_types = excluded.allowed_mime_types;
+create or replace function private.photo_hh(name text) returns uuid language sql immutable as $$
+  select case when split_part(name,'/',1) ~ '^[0-9a-f-]{36}$' then split_part(name,'/',1)::uuid end $$;
+grant execute on function private.photo_hh(text) to authenticated;
+drop policy if exists photos_sel on storage.objects;
+drop policy if exists photos_ins on storage.objects;
+drop policy if exists photos_del on storage.objects;
+create policy photos_sel on storage.objects for select to authenticated using (bucket_id = 'photos' and private.is_member(private.photo_hh(name)));
+create policy photos_ins on storage.objects for insert to authenticated with check (bucket_id = 'photos' and private.is_member(private.photo_hh(name)));
+create policy photos_del on storage.objects for delete to authenticated using (bucket_id = 'photos' and private.is_member(private.photo_hh(name)));

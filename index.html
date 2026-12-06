@@ -260,6 +260,21 @@ textarea.ln{min-height:140px;font:13px/1.4 ui-monospace,monospace;border:1.5px s
 .shut{width:74px;height:74px;border-radius:50%;border:5px solid var(--p3);background:var(--lime);color:var(--lime-ink);display:grid;place-items:center;padding:0}
 .shut:active{transform:scale(.94)}
 .ratec{display:flex;align-items:center;gap:12px;width:100%;border:0;text-align:left;color:var(--ink);font:inherit}.ratec span{flex:1}.ratec small{display:block;color:var(--mute);font-size:13px}.ratec>svg:first-child{color:var(--lime-d)}
+.cat.over .tr i{background:var(--rose)}.cat.near .tr i{background:#f5a524}.cat small{color:var(--mute);font-weight:500}.cat em{grid-column:1/-1;font-style:normal;font-size:12px;font-weight:700;color:var(--rose)}.cat.near em{color:#b26a00}
+.stp{margin:0 0 12px}
+.guide .gbar{height:6px;border-radius:6px;background:var(--line);overflow:hidden;margin:4px 0 8px}.guide .gbar i{display:block;height:100%;background:var(--lime)}
+.gl{list-style:none;margin:0;padding:0}.gl li{border-top:1px solid var(--line)}.gl li>button,.gl li.ok{display:flex;align-items:center;gap:12px;width:100%;min-height:50px;border:0;background:none;text-align:left;font:inherit;font-weight:600;color:var(--ink);padding:0}
+.gl li.ok{color:var(--mute);text-decoration:line-through}.gl li>button span:nth-child(2){flex:1}
+.gk{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;flex:none}.gl li.ok .gk{background:var(--lime);border-color:var(--lime);color:var(--lime-ink)}.gk svg{width:14px;height:14px}
+.row{position:relative;background:var(--card)}.rows{position:relative}
+.row.swr{box-shadow:-200px 0 0 0 var(--lime) inset}.row.swl{box-shadow:200px 0 0 0 var(--rose) inset}
+.mtr .grp{gap:10px}.mi{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#111}
+.mbig{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:4px 0}.mbig b{font-size:30px;font-weight:800}.mbig span{color:var(--mute);font-weight:600}.mbig.low b{color:var(--rose)}
+.mwarn{margin:0 0 6px;color:var(--rose);font-weight:700;font-size:14px}.mst{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute)}.mst b{color:var(--ink)}
+.tok{font-family:ui-monospace,monospace;letter-spacing:.5px}.card .chkl li{border-color:var(--line)}.card .chkl small{color:var(--mute)}
+.phs{display:flex;flex-wrap:wrap;gap:10px}.ph{width:84px;height:84px;border-radius:16px;overflow:hidden;border:0;padding:0;background:var(--p2);color:var(--pk);display:grid;place-items:center}.ph img{width:100%;height:100%;object-fit:cover}.ph.add{border:2px dashed var(--p3)}
+.phbig{width:100%;max-height:70vh;object-fit:contain;border-radius:18px;background:#000}
+.calb{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--pline)}.calb>span{display:flex;gap:8px;align-items:center;font-weight:700;font-size:14px;flex:1;min-width:140px}
 .segn{display:inline-grid;place-items:center;min-width:18px;height:18px;border-radius:9px;background:var(--rose);color:var(--rose-ink,#fff);font-size:11px;font-weight:800;padding:0 5px;margin-left:4px}
 .starsel{display:flex;gap:6px;margin:6px 0 4px}.starsel button{width:52px;height:52px;border-radius:16px;border:1.5px solid var(--p3);background:none;color:var(--p3);font-size:28px;line-height:1}
 .starsel button.on{background:var(--lime);border-color:var(--lime);color:var(--lime-ink)}
@@ -362,18 +377,19 @@ button,.tb a,.chip,.day{-webkit-user-select:none;user-select:none;-webkit-touch-
 <div id="toast" role="status"><span id="tmsg"></span><button id="tundo" type="button">Undo</button></div>
 <input type="file" accept="image/*" capture="environment" class="vh" id="camBar" tabindex="-1" aria-hidden="true">
 <input type="file" accept="image/*" class="vh" id="picBar" tabindex="-1" aria-hidden="true">
+<input type="file" accept="image/*" class="vh" id="picPhoto" tabindex="-1" aria-hidden="true">
 <input type="file" accept="image/*" capture="environment" class="vh" id="camSlip" tabindex="-1" aria-hidden="true">
 <input type="file" accept="image/*" class="vh" id="picSlip" tabindex="-1" aria-hidden="true">
 <script>
 {
 /* ---------- updates: version.txt on the site names the newest version; when it differs, offer a refresh ---------- */
-const APPV='1.7.0';let updShown=false;
+const APPV='1.8.0';let updShown=false;
 async function checkUpdate(){if(updShown||location.protocol!=='https:'||!navigator.onLine||window.claude)return;
   try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();
     if(/^[0-9][0-9.\-]{3,30}$/.test(v)&&v!==APPV){updShown=true;$('upd').hidden=false}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});setInterval(checkUpdate,30*60*1000);setTimeout(checkUpdate,4000);
 document.getElementById('updb')?.addEventListener('click',()=>{$('updb').textContent='Updating…';location.reload()});
-const COLS=['chores','shopping','bills','upkeep','expenses','barcodes','members','prices','activity'];
+const COLS=['chores','shopping','bills','upkeep','expenses','barcodes','members','prices','activity','budgets','staples','meters','meals','recipes'];
 const S={};for(const c of COLS)S[c]={};
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -566,8 +582,32 @@ function askCard(){const me=myName();if(!me)return'';const L=ents('chores').filt
   return L.map(([id,o])=>'<div class="card askc"><p class="sub">'+ic('chores',18)+'Can you take this one?</p><p class="askt"><b>'+esc(o.ask.by||'Someone')+'</b> asked you to take <b>'+esc(o.title)+'</b>. You already have more than your fair share, so it needs your OK.</p><div class="chips"><button type="button" class="btn lime sm" data-a="askyes" data-id="'+esc(id)+'">Take it</button><button type="button" class="btn lite sm" data-a="askno" data-id="'+esc(id)+'">No, leave it for anyone</button></div></div>').join('')}
 function answerAsk(id,yes){const o=S.chores[id];if(!o||!o.ask)return;const n={...o};const to=o.ask.to;delete n.ask;if(yes)n.who=to;n.askDone=yes?'accepted':'declined';save('chores',id,n);toast(yes?'It is yours. Thank you!':'Left for anyone',null)}
 
+/* ---------- first-run guide: a short checklist on Home until the household is set up ---------- */
+const guideKey=()=>'ht-guide-off'+(typeof NS==='string'?NS:'');
+function guideCard(){if(!writable)return'';try{if(localStorage.getItem(guideKey()))return''}catch(e){}
+  const steps=[[!!hhShort(),'Name your household','hhname',''],[members().length>=2,'Add the people you live with','add','members'],[ents('chores').length>0,'Add your first chore','add','chores'],
+    [ents('shopping').length+ents('staples').length>0,'Put something on the shopping list','go','shopping'],[myStores.length>0,'Pick the shops you like','go','people']];
+  if(SBMODE&&canPush())steps.push([pushIsOn(),'Turn on notifications','pushon','']);
+  if(!isApp()&&location.protocol==='https:')steps.push([false,'Install the app on this phone','install','']);
+  const done=steps.filter(x=>x[0]).length;if(done===steps.length)return'';
+  return '<div class="card guide"><div class="grp">'+ic('reviews',18)+'Get started<small>'+done+' of '+steps.length+'</small></div><div class="gbar"><i style="width:'+Math.round(done/steps.length*100)+'%"></i></div><ul class="gl">'+
+    steps.map(([ok,t,a,c])=>'<li class="'+(ok?'ok':'')+'">'+(ok?'<span class="gk">'+CHECK+'</span><span>'+esc(t)+'</span>':'<button type="button" data-a="'+a+'"'+(c?(a==='go'?' data-v="'+c+'"':' data-c="'+c+'"'):'')+'><span class="gk"></span><span>'+esc(t)+'</span>'+ARROW+'</button>')+'</li>').join('')+'</ul><button type="button" class="glink" data-a="guideoff">Hide this guide</button></div>'}
+
+/* ---------- swipe a row: right to tick it off, left to delete (with undo) ---------- */
+(function(){let st=null;const TH=90;
+  const end=()=>{if(!st)return;const{li,dx,c,id,noTick}=st;st=null;li.style.transition='transform .2s';li.style.transform='';li.classList.remove('swr','swl');
+    if(dx>TH&&!noTick&&writable)complete(c,id,li.querySelector('.tick'));
+    else if(dx<-TH&&writable){const o=S[c]&&S[c][id];if(o&&c!=='members'){remove(c,id);toast((o.title||'Item')+' deleted',()=>save(c,id,o))}}};
+  document.addEventListener('touchstart',e=>{const li=e.target.closest&&e.target.closest('#view .row');if(!li||e.touches.length>1)return;const eb=li.querySelector('[data-a=edit]');if(!eb)return;
+    st={li,x:e.touches[0].clientX,y:e.touches[0].clientY,dx:0,on:false,c:eb.dataset.c,id:eb.dataset.id,noTick:!li.querySelector('.tick')}},{passive:true});
+  document.addEventListener('touchmove',e=>{if(!st)return;const dx=e.touches[0].clientX-st.x,dy=e.touches[0].clientY-st.y;
+    if(!st.on){if(Math.abs(dy)>12&&Math.abs(dy)>Math.abs(dx)){st=null;return}if(Math.abs(dx)<14)return;st.on=true;st.li.style.transition='none'}
+    st.dx=st.noTick?Math.min(0,dx):dx;st.li.style.transform='translateX('+(st.dx*.85)+'px)';st.li.classList.toggle('swr',st.dx>TH);st.li.classList.toggle('swl',st.dx<-TH)},{passive:true});
+  document.addEventListener('touchend',end);document.addEventListener('touchcancel',()=>{if(st){st.dx=0;end()}});
+  document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#view .row')&&document.querySelector('#view .row[style*="translateX"]'))e.stopPropagation()},true)})();
+
 function vHome(){
-  const M=members(),me=myName();let h=askCard();const tr=toRate().length;if(tr)h+='<button type="button" class="card ratec" data-a="gorate">'+ic('reviews',20)+'<span><b>'+tr+' finished chore'+(tr>1?'s':'')+' to rate</b><small>Give stars and tips so everyone gets better</small></span>'+ARROW+'</button>';
+  const M=members(),me=myName();let h=guideCard()+askCard()+swapCard();for(const k of meterLow()){const e=meterEst(k);h+='<a class="card ratec" href="#money" data-a="gometer">'+svg('<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',20)+'<span><b>'+MK[k][0]+' is running low</b><small>About '+(e.days<1?'less than a day':e.days+' day'+(e.days===1?'':'s'))+' left. Buy a token soon.</small></span>'+ARROW+'</a>'}const tr=toRate().length;if(tr)h+='<button type="button" class="card ratec" data-a="gorate">'+ic('reviews',20)+'<span><b>'+tr+' finished chore'+(tr>1?'s':'')+' to rate</b><small>Give stars and tips so everyone gets better</small></span>'+ARROW+'</button>';
   h+='<a class="fam" href="#people"><span class="stack">'+(M.length?M.slice(0,4).map(([,o])=>avatar(o.title,o.color)).join('')+(M.length>4?'<span class="dotc more">+'+(M.length-4)+'</span>':''):'<span class="dotc more">'+ic('people',18)+'</span>')+'</span><span class="famt"><b>'+(M.length?M.length+' in your household':'Who lives here?')+'</b><small>'+(M.length?esc(M.map(([,o])=>o.title).join(', ')):'Add the people who share the chores')+'</small></span>'+(canManage()&&writable?'<span class="ib lime" aria-hidden="true">'+ic('addp',20)+'</span>':'<span class="ib">'+ARROW+'</span>')+'</a>';
   if(!me&&writable){const free=M.filter(([,o])=>!o.uid);
     h+='<div class="card"><p class="sub">'+ic('user')+'Which one is you?</p>'+(free.length?'<div class="chips">'+free.map(([id,o])=>'<button type="button" class="chip" data-a="claim" data-id="'+esc(id)+'"><span class="cd" style="background:'+esc(o.color)+';color:'+inkOn(o.color)+'">'+esc(o.title[0].toUpperCase())+'</span>'+esc(o.title)+'</button>').join('')+'</div><p class="note" style="margin:10px 0 0">Not listed? Add yourself:</p>':'<p class="empty" style="padding:0">Add your name so chores can be given to you.</p>')+'<form class="ask" id="askme"><input name="n" placeholder="Your name" aria-label="Your name" autocomplete="given-name" value="'+esc(ME.name||'')+'"><button class="btn lime">Add me</button></form></div>';}
@@ -622,6 +662,7 @@ function vShop(){
   if(writable){h+='<div class="scan"><button class="btn lime" type="button" data-a="scanbar">'+IBAR+'Scan barcode</button><button class="btn vio" type="button" data-a="scanslip">'+ISLIP+'Scan slip</button></div>';
     h+='<p class="hint">Scans by itself, or tap the camera button. <button type="button" data-a="pickbar">Use a photo instead</button></p>';
     h+='<form class="quick" id="quick"><input name="q" placeholder="Or type an item, e.g. 2 L Milk" aria-label="Add an item" autocomplete="off"><button class="btn" aria-label="Add item">'+ARROW+'</button></form>'}
+  h+=staplesBar();
   const sts=[...new Set([...myStores,...ents('shopping').map(([,o])=>o.store).filter(Boolean)])];if(shopF&&!sts.includes(shopF))shopF='';
   if(sts.length&&E.length)h+='<div class="chips sf" role="group" aria-label="Show items for a shop">'+[['','All shops'],...sts.map(x=>[x,x])].map(([v,l])=>'<button type="button" class="chip'+(shopF===v?' on':'')+'" data-a="shopf" data-v="'+esc(v)+'" aria-pressed="'+(shopF===v)+'">'+esc(l)+(v&&E.some(([,o])=>!o.got&&o.store===v)?' <small>'+E.filter(([,o])=>!o.got&&o.store===v).length+'</small>':'')+'</button>').join('')+'</div>';
   const E0=E;
@@ -632,7 +673,7 @@ function vShop(){
   return h;
 }
 function vMoney(){
-  let h='<div class="ttl"><h2>Household <b>money</b></h2>'+addBtn(seg==='spending'?'expenses':'bills')+'</div><div class="seg" role="tablist">'+[['bills','Bills'],['spending','Spending']].map(([k,l])=>'<button type="button" data-a="seg" data-s="'+k+'" class="'+(seg===k?'on':'')+'">'+ic(k,16)+l+'</button>').join('')+'</div>';
+  let h='<div class="ttl"><h2>Household <b>money</b></h2>'+(seg==='meters'?'':addBtn(seg==='spending'?'expenses':'bills'))+'</div><div class="seg" role="tablist">'+[['bills','Bills'],['spending','Spending'],['meters','Utilities']].map(([k,l])=>'<button type="button" data-a="seg" data-s="'+k+'" class="'+(seg===k?'on':'')+'">'+(k==='meters'?svg('<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',16):ic(k,16))+l+(k==='meters'&&meterLow().length?'<span class="segn">!</span>':'')+'</button>').join('')+'</div>';
   if(seg==='bills'){
     const E=ents('bills'),m=today().slice(0,7);
     const owe=E.filter(([,o])=>!o.paid&&o.due&&o.due.slice(0,7)<=m).reduce((s,[,o])=>s+(Number(o.amount)||0),0);
@@ -642,18 +683,125 @@ function vMoney(){
     if(!E.length)h+='<div class="card"><p class="empty">No bills yet. Add rent, utilities, insurance and subscriptions. Paying one adds it to Spending.</p><button class="btn lime" data-a="add" data-c="bills" type="button">Add a bill '+ARROW+'</button></div>';
     else{E.sort((a,b)=>(!!a[1].paid-!!b[1].paid)||String(a[1].due).localeCompare(b[1].due));
       h+='<div class="card"><ul class="rows">'+E.map(([id,o])=>row('bills',id,o,esc((o.repeat==='once'?'One-off':cap(o.repeat))+(o.paid?'':' · '+when(o.due)[0])),'<span class="amt">'+esc(money(o.amount))+'</span>',o.paid)).join('')+'</ul></div>'}
+  }else if(seg==='meters'){h+=vMeters()
   }else if(seg==='spending'){
     const L=spent(spM).sort((a,b)=>String(b[1].date).localeCompare(a[1].date)),tot=L.reduce((s,[,o])=>s+(Number(o.amount)||0),0),last=addMonths(spM+'-01',-1).slice(0,7),prev=spent(last).reduce((s,[,o])=>s+(Number(o.amount)||0),0);
     const by={};for(const[,o]of L){const k=SPEND.includes(o.cat)?o.cat:'Other';by[k]=(by[k]||0)+(Number(o.amount)||0)}
     const top=Math.max(1,...Object.values(by)),chg=prev?Math.round((tot-prev)/prev*100):null,isNow=spM===today().slice(0,7);
     h+='<div class="panel sum"><div class="mon"><button type="button" data-a="mon" data-d="-1" aria-label="Previous month">'+svg('<path d="M15 6l-6 6 6 6"/>')+'</button><p style="color:var(--pk);font-weight:700">'+esc(monthName(spM))+'</p><button type="button" data-a="mon" data-d="1" aria-label="Next month"'+(isNow?' disabled':'')+'>'+svg('<path d="M9 6l6 6-6 6"/>')+'</button></div><p>Spent '+(isNow?'so far':'in total')+'</p><div class="big">'+esc(money(tot))+'</div><p>'+L.length+' entr'+(L.length===1?'y':'ies')+(chg===null?'':' · '+(chg>0?'+':'')+chg+'% vs '+esc(parse(last+'-01').toLocaleDateString(undefined,{month:'long'})))+'</p></div>';
     if(writable)h+='<div class="scan" style="margin-top:12px"><button class="btn vio" type="button" data-a="scanslip">'+ISLIP+'Scan slip</button><button class="btn lite" type="button" data-a="add" data-c="expenses">'+svg('<path d="M12 5v14M5 12h14"/>')+'Add expense</button></div><p class="hint">Snap a till slip and Claude reads the store, date and total. <button type="button" data-a="pickslip">Use a photo instead</button></p>';
-    if(Object.keys(by).length)h+='<div class="card"><div class="grp">By category</div><div class="cats">'+SPEND.filter(k=>by[k]).sort((a,b)=>by[b]-by[a]).map(k=>'<div class="cat'+(k==='Bills'?' b':'')+'"><span>'+esc(k)+'</span><div class="tr"><i style="width:'+(by[k]/top*100)+'%"></i></div><span class="amt">'+esc(money(by[k]))+'</span></div>').join('')+'</div></div>';
+    h+=budgetCard(by,top,isNow);
     h+=L.length?'<div class="card"><ul class="rows">'+L.map(([id,o])=>row('expenses',id,o,esc((o.cat||'Other')+' · '+nice(o.date)+(o.source==='slip'?' · scanned':'')),'<span class="amt">'+esc(money(o.amount))+'</span>',false,true)).join('')+'</ul></div>':'<div class="card"><p class="empty">Nothing spent in '+esc(monthName(spM))+' yet. Scan a slip after shopping, or pay a bill, and it shows up here.</p></div>';
   }
   h+='<label class="cur">Currency symbol <input id="cur" maxlength="4" value="'+esc(cur)+'" placeholder="R"></label>';
   return h;
 }
+/* ---------- budgets: a monthly limit per spending category, shared by the household ---------- */
+const budgetOf=k=>{const b=S.budgets[k];return b&&Number(b.amount)>0?Number(b.amount):0};
+function budgetCard(by,top,isNow){const ks=SPEND.filter(k=>by[k]||budgetOf(k));if(!ks.length)return writable?'<div class="card"><button type="button" class="glink" data-a="budgets">Set a monthly budget per category</button></div>':'';
+  return '<div class="card"><div class="grp">By category'+(writable?'<button type="button" class="glink" style="margin-left:auto" data-a="budgets">'+(Object.keys(S.budgets).length?'Budgets':'Set budgets')+'</button>':'')+'</div><div class="cats">'+ks.sort((a,b)=>(by[b]||0)-(by[a]||0)).map(k=>{const v=by[k]||0,bu=budgetOf(k),pc=bu?v/bu:0,over=bu&&pc>=1,near=bu&&pc>=.8&&!over;
+    return '<div class="cat'+(k==='Bills'?' b':'')+(over?' over':near?' near':'')+'"><span>'+esc(k)+'</span><div class="tr"><i style="width:'+Math.min(100,bu?pc*100:v/top*100)+'%"></i></div><span class="amt">'+esc(money(v))+(bu?'<small> of '+esc(money(bu))+'</small>':'')+'</span>'+(isNow&&(over||near)?'<em>'+(over?'Over budget by '+esc(money(v-bu)):Math.round(pc*100)+'% of the budget used')+'</em>':'')+'</div>'}).join('')+'</div></div>'}
+function budgetWarn(cat){const bu=budgetOf(cat);if(!bu)return'';const m=today().slice(0,7),v=spent(m).filter(([,o])=>(SPEND.includes(o.cat)?o.cat:'Other')===cat).reduce((t,[,o])=>t+(Number(o.amount)||0),0);
+  return v>=bu?' · '+cat+' is over budget':v>=bu*.8?' · '+cat+' is at '+Math.round(v/bu*100)+'% of its budget':''}
+function drawBudgets(){$('sheet').innerHTML='<div class="grab"></div><h2>Monthly <b>budgets</b></h2><p class="fl" style="margin-top:0">Leave a category empty for no budget. You get a warning at 80% and when it is over.</p>'+SPEND.map(k=>inp('b_'+k.replace(/\W/g,''),k+(cur?' ('+esc(cur)+')':''),sheet.d['b_'+k.replace(/\W/g,'')]||'','No budget',' inputmode="decimal"')).join('')+'<div class="acts"><button class="btn">Save budgets '+ARROW+'</button></div>'}
+function saveBudgets(){for(const k of SPEND){const v=toPrice(sheet.d['b_'+k.replace(/\W/g,'')]),had=budgetOf(k);if(v&&v!==had)save('budgets',k,{amount:v},true);else if(!v&&had)remove('budgets',k)}closeSheet();render();toast('Budgets saved',null)}
+
+/* ---------- staples: things the household always buys; one tap puts them back on the list ---------- */
+function staplesBar(){const L=ents('staples').sort((a,b)=>String(a[1].title).localeCompare(b[1].title));if(!writable)return'';
+  const onList=t=>ents('shopping').some(([,o])=>!o.got&&normT(o.title)===normT(t));
+  return '<div class="stp"><div class="grp" style="margin:0 0 8px">'+ic('reviews',16)+'Staples<button type="button" class="glink" style="margin-left:auto" data-a="staples">'+(L.length?'Edit':'Add staples')+'</button></div>'+(L.length?'<div class="chips sf">'+L.map(([id,o])=>{const on=onList(o.title);return '<button type="button" class="chip'+(on?' on':'')+'" data-a="staple" data-id="'+esc(id)+'"'+(on?' aria-label="'+esc(o.title)+' is on the list"':'')+'>'+(on?'✓ ':'+ ')+esc(o.title)+'</button>'}).join('')+'</div>':'<p class="hint" style="margin:0">Milk, bread, eggs… add the things you always buy and put them back on the list with one tap.</p>')+'</div>'}
+function drawStaples(){const L=ents('staples').sort((a,b)=>String(a[1].title).localeCompare(b[1].title));
+  $('sheet').innerHTML='<div class="grab"></div><h2>Your <b>staples</b></h2><div class="tipadd"><input class="ln" id="f-st" name="st" maxlength="60" placeholder="e.g. 2 L Milk" value="'+esc(sheet.d.st||'')+'" autocomplete="off"><button type="button" class="btn lite sm" data-a="stapleadd">Add</button></div>'+
+  (L.length?'<ul class="chkl">'+L.map(([id,o])=>'<li><span>★</span><p>'+esc(o.title)+(o.qty?'<small>'+esc(o.qty)+'</small>':'')+'</p><button type="button" data-a="stapledel" data-id="'+esc(id)+'" aria-label="Remove '+esc(o.title)+'">×</button></li>').join('')+'</ul>':'<p class="empty">No staples yet.</p>')+'<div class="acts"><button type="button" class="btn" data-a="cancel">Done</button></div>'}
+const parseQuick=q=>{const m=String(q).trim().match(/^(\d+[.,]?\d*\s*[a-zA-Z]{0,3})\s+(.+)$/);return{title:(m?m[2]:String(q)).trim().slice(0,80),qty:m?m[1]:'',cat:'Other'}};
+function addStaple(txt){const p=parseQuick(txt);if(!p.title)return;if(ents('staples').some(([,o])=>normT(o.title)===normT(p.title)))return toast(p.title+' is already a staple',null);save('staples',uid(),{title:p.title,qty:p.qty||'',cat:p.cat||'Other'},true)}
+
+/* ---------- prepaid electricity and water: tokens bought, meter readings, and an estimate of how long it lasts ---------- */
+const MK={elec:['Electricity','kWh','#f5a524'],water:['Water','kL','#38bdf8']};
+const mEnts=k=>ents('meters').filter(([,o])=>o.kind===k).sort((a,b)=>String(a[1].date).localeCompare(b[1].date)||(a[1].at||0)-(b[1].at||0));
+const dBetween=(a,b)=>Math.round((parse(b)-parse(a))/864e5);
+function meterEst(k){const L=mEnts(k).map(([,o])=>o);if(!L.length)return null;const tok=L.filter(o=>o.type==='token'),rd=L.filter(o=>o.type==='reading');let daily=0;
+  /* use between readings: (reading + tokens bought in between - next reading) / days */
+  const uses=[];for(let i=1;i<rd.length;i++){const a=rd[i-1],b=rd[i],days=dBetween(a.date,b.date);if(days<1)continue;const bought=tok.filter(t=>t.date>a.date&&t.date<=b.date).reduce((s,t)=>s+(Number(t.units)||0),0);const u=(Number(a.units)+bought-Number(b.units))/days;if(u>=0)uses.push(u)}
+  if(uses.length)daily=uses.slice(-4).reduce((s,x)=>s+x,0)/Math.min(4,uses.length);
+  else if(tok.length>=2){const span=dBetween(tok[0].date,tok[tok.length-1].date);if(span>0)daily=tok.slice(0,-1).reduce((s,t)=>s+(Number(t.units)||0),0)/span}
+  const t=today();let left=null;const lastR=rd[rd.length-1];
+  if(lastR){left=Number(lastR.units)+tok.filter(x=>x.date>lastR.date).reduce((s,x)=>s+(Number(x.units)||0),0)-daily*dBetween(lastR.date,t)}
+  else if(tok.length&&daily){const lt=tok[tok.length-1];left=Number(lt.units)-daily*dBetween(lt.date,t)}
+  if(left!==null)left=Math.max(0,left);const days=daily>0&&left!==null?Math.floor(left/daily):null;
+  const cost=tok.filter(x=>Number(x.amount)>0&&Number(x.units)>0).map(x=>Number(x.amount)/Number(x.units));
+  const m=today().slice(0,7),month=tok.filter(x=>String(x.date).startsWith(m)).reduce((s,x)=>s+(Number(x.amount)||0),0);
+  return{daily,left,days,rate:cost.length?cost[cost.length-1]:0,prevRate:cost.length>1?cost[cost.length-2]:0,month,last:L[L.length-1]}}
+const meterLow=()=>Object.keys(MK).filter(k=>{const e=meterEst(k);return e&&e.days!==null&&e.days<=3});
+function vMeters(){let h='';
+  for(const k of Object.keys(MK)){const[nm,u,col]=MK[k],e=meterEst(k),L=mEnts(k).slice(-8).reverse();
+    h+='<div class="card mtr"><div class="grp"><span class="mi" style="background:'+col+'">'+(k==='elec'?svg('<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',16):svg('<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',16))+'</span>'+nm+'</div>';
+    if(e&&e.left!==null&&e.daily){const low=e.days<=3;h+='<div class="mbig'+(low?' low':'')+'"><b>'+(Math.round(e.left*10)/10)+' '+u+'</b><span>about '+(e.days<1?'less than a day':e.days+' day'+(e.days===1?'':'s'))+' left</span></div>'+(low?'<p class="mwarn">Running low. Buy a token soon.</p>':'')}
+    else h+='<p class="empty" style="padding:0 0 8px">'+(L.length?'Add a meter reading now and then (the number on the meter) so the app can work out how long it lasts.':'Log each prepaid token you buy. Add the number on the meter now and then, and the app estimates how many days you have left.')+'</p>';
+    if(e)h+='<div class="mst">'+(e.daily?'<span><b>'+(Math.round(e.daily*10)/10)+'</b> '+u+' a day</span>':'')+(e.rate?'<span><b>'+esc(money(e.rate))+'</b> per '+u+(e.prevRate&&e.rate>e.prevRate*1.02?' ▲':'')+'</span>':'')+'<span><b>'+esc(money(e.month))+'</b> this month</span></div>';
+    if(writable)h+='<div class="chips" style="margin-top:12px"><button type="button" class="btn lime sm" data-a="mtok" data-v="'+k+'">+ Token</button><button type="button" class="btn lite sm" data-a="mread" data-v="'+k+'">Meter reading</button></div>';
+    if(L.length)h+='<ul class="chkl">'+L.map(([id,o])=>'<li><span>'+(o.type==='token'?'⚡':'◷')+'</span><p>'+(o.type==='token'?esc(money(o.amount))+' · '+esc(o.units)+' '+u+(o.token?'<small class="tok">'+esc(o.token)+'</small>':''):'Meter: '+esc(o.units)+' '+u)+'<small>'+esc(nice(o.date))+(o.by?' · '+esc(o.by):'')+'</small></p>'+(o.token?'<button type="button" data-a="mcopy" data-id="'+esc(id)+'" aria-label="Copy token">⧉</button>':'')+(writable?'<button type="button" data-a="mdel" data-id="'+esc(id)+'" aria-label="Delete">×</button>':'')+'</li>').join('')+'</ul>';
+    h+='</div>'}
+  return h}
+function drawMeter(){const s=sheet,[nm,u]=MK[s.kind],tok=s.type==='token';
+  $('sheet').innerHTML='<div class="grab"></div><h2>'+esc(nm)+' <b>'+(tok?'token':'reading')+'</b></h2>'+(tok?inp('amount','Amount paid'+(cur?' ('+esc(cur)+')':''),s.d.amount,'0.00',' inputmode="decimal"')+inp('units','Units ('+u+')',s.d.units,'e.g. 150',' inputmode="decimal"')+inp('token','Token number (optional)',s.d.token,'20 digits',' inputmode="numeric"'):inp('units','What the meter shows now ('+u+')',s.d.units,'e.g. 87.4',' inputmode="decimal"'))+dateField('date',s.d.date,'Date',true)+
+    (tok?'<p class="hintp">The amount is also added to Spending under Bills.</p>':'')+'<div class="err" id="err"></div><div class="acts"><button class="btn">Save '+ARROW+'</button></div>'}
+function saveMeter(){const s=sheet,d=s.d,tok=s.type==='token',units=Number(String(d.units||'').replace(',','.'));
+  if(!(units>=0)||String(d.units||'').trim()===''){$('err').textContent='Enter the units.';return}
+  const amt=toPrice(d.amount);if(tok&&!amt){$('err').textContent='Enter the amount paid.';return}
+  const date=isDate(d.date)?d.date:today(),o={kind:s.kind,type:s.type,units:Math.round(units*100)/100,date,at:Date.now(),by:myName()||''};
+  if(tok){o.amount=amt;const tn=String(d.token||'').replace(/[^\d]/g,'').slice(0,24);if(tn)o.token=tn.replace(/(\d{4})(?=\d)/g,'$1 ');save('expenses',uid(),{title:MK[s.kind][0]+' token',amount:amt,date,cat:'Bills',created:Date.now()},true)}
+  save('meters',uid(),o);closeSheet();const e=meterEst(s.kind);toast(tok?'Token saved'+(e&&e.days!==null?' · about '+e.days+' days left':''):'Reading saved',null)}
+
+/* ---------- swap a chore: offer one of yours for one of theirs; they accept or decline ---------- */
+function swapBtn(id){const o=S.chores[id],me=myName();if(!o||!me||o.who!==me||o.done||!writable)return'';
+  if(o.swap)return '<p class="hintp" style="margin-top:14px">Waiting for '+esc(o.swap.with)+' to answer your swap. <button type="button" class="glink" data-a="swapcancel">Cancel it</button></p>';
+  return '<button type="button" class="btn lite" style="margin-top:14px;width:100%" data-a="swapask">'+svg('<path d="M7 7h11l-3-3M17 17H6l3 3"/>',18)+'Ask someone to swap</button>'}
+function drawSwap(){const o=S.chores[sheet.id],me=myName();const L=ents('chores').filter(([,x])=>x.who&&x.who!==me&&!x.done&&!x.swap);
+  const by={};for(const[i,x]of L)(by[x.who]=by[x.who]||[]).push([i,x]);
+  $('sheet').innerHTML='<div class="grab"></div><h2>Swap <b>'+esc(o.title)+'</b></h2><p class="fl" style="margin-top:0">Pick the chore you would do instead. They get a request to accept.</p>'+
+    (L.length?Object.keys(by).map(w=>'<label class="fl">'+esc(w)+'</label><div class="chips">'+by[w].map(([i,x])=>'<button type="button" class="chip" data-a="swappick" data-id="'+esc(i)+'">'+esc(x.title)+'</button>').join('')+'</div>').join(''):'<p class="empty">Nobody else has an open chore to swap with.</p>')+'<div class="acts"><button type="button" class="btn lite" data-a="cancel">Cancel</button></div>'}
+function swapCard(){const me=myName();if(!me)return'';return ents('chores').filter(([,o])=>o.swap&&o.swap.with===me&&S.chores[o.swap.theirId]).map(([id,o])=>{const t=S.chores[o.swap.theirId];
+  return '<div class="card askc"><p class="sub">'+svg('<path d="M7 7h11l-3-3M17 17H6l3 3"/>',18)+'Swap request</p><p class="askt"><b>'+esc(o.swap.by)+'</b> will do your <b>'+esc(t.title)+'</b> if you do their <b>'+esc(o.title)+'</b>.</p><div class="chips"><button type="button" class="btn lime sm" data-a="swapyes" data-id="'+esc(id)+'">Swap</button><button type="button" class="btn lite sm" data-a="swapno" data-id="'+esc(id)+'">No thanks</button></div></div>'}).join('')}
+function answerSwap(id,yes){const o=S.chores[id];if(!o||!o.swap)return;const sw=o.swap,t=S.chores[sw.theirId];const n={...o};delete n.swap;
+  if(yes&&t&&t.who===sw.with&&o.who===sw.by){n.who=sw.with;n.swapped='accepted';save('chores',sw.theirId,{...t,who:sw.by},true);save('chores',id,n);toast('Swapped',null)}
+  else{n.swapped='declined';save('chores',id,n);toast(yes?'That swap is no longer possible':'Swap declined',null)}}
+
+/* ---------- upkeep photos: paint codes, filter models, the DB board. Kept private to the household ---------- */
+const photoUrls={};
+function localPhotos(){try{return JSON.parse(localStorage.getItem('ht-photos'+(typeof NS==='string'?NS:''))||'{}')}catch(e){return{}}}
+function photoBlock(id){const o=S.upkeep[id];if(!o)return'';const ph=o.photos||[];
+  setTimeout(()=>ph.forEach(loadPhoto),0);
+  return '<label class="fl">Photos (paint codes, model numbers, how it was done)</label><div class="phs">'+ph.map(p=>'<button type="button" class="ph" data-a="photoview" data-v="'+esc(p)+'"><img alt="Upkeep photo" data-ph="'+esc(p)+'"'+(photoUrls[p]?' src="'+esc(photoUrls[p])+'"':'')+'></button>').join('')+
+    (writable&&ph.length<6?'<button type="button" class="ph add" data-a="photoadd" aria-label="Add a photo">'+svg('<path d="M12 5v14M5 12h14"/>',24)+'</button>':'')+'</div>'}
+async function loadPhoto(p){if(photoUrls[p]){setImg(p);return}
+  if(p.startsWith('local:')){const u=localPhotos()[p];if(u){photoUrls[p]=u;setImg(p)}return}
+  if(!SBC)return;try{const r=await SBC.storage.from('photos').createSignedUrl(p,3600);if(r.data&&r.data.signedUrl){photoUrls[p]=r.data.signedUrl;setImg(p)}}catch(e){}}
+function setImg(p){for(const im of document.querySelectorAll('img[data-ph]'))if(im.dataset.ph===p)im.src=photoUrls[p]}
+async function addPhoto(file){const id=sheet&&sheet.id,o=id&&S.upkeep[id];if(!file||!o)return;let L;try{L=await loadImage(file)}catch(e){return toast('That photo could not be opened',null)}
+  const c=toCanvas(L.im,1280);URL.revokeObjectURL(L.u);const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.82));if(!blob)return;toast('Saving the photo…',null);let path;
+  if(SBMODE&&SBC&&HH){path=HH.id+'/'+uid()+'.jpg';const r=await SBC.storage.from('photos').upload(path,blob,{contentType:'image/jpeg'});if(r.error)return toast(navigator.onLine?'The photo could not be saved':'Connect to the internet to add photos',null)}
+  else{path='local:'+uid();const all=localPhotos();all[path]=c.toDataURL('image/jpeg',.6);try{localStorage.setItem('ht-photos'+(typeof NS==='string'?NS:''),JSON.stringify(all))}catch(e){return toast('This phone is out of space for photos',null)}}
+  photoUrls[path]=URL.createObjectURL(blob);const cur2=S.upkeep[id];save('upkeep',id,{...cur2,photos:[...(cur2.photos||[]),path]},true);if(sheet&&sheet.id===id)drawSheet();toast('Photo saved',null)}
+async function delPhoto(p){const id=sheet&&sheet.back,o=id&&S.upkeep[id];if(!o)return;save('upkeep',id,{...o,photos:(o.photos||[]).filter(x=>x!==p)},true);
+  if(p.startsWith('local:')){const all=localPhotos();delete all[p];try{localStorage.setItem('ht-photos'+(typeof NS==='string'?NS:''),JSON.stringify(all))}catch(e){}}else if(SBC)SBC.storage.from('photos').remove([p]).catch(()=>{});
+  openSheet('upkeep',id);toast('Photo deleted',null)}
+
+/* ---------- calendar: Google Calendar link per item, or a calendar file for any other calendar ---------- */
+const ymd=x=>String(x).replace(/-/g,'');
+function calInfo(c,id){const o=S[c][id];if(!o)return null;
+  if(c==='chores'){if(!o.due)return null;const rr={daily:'DAILY',weekly:'WEEKLY',monthly:'MONTHLY'}[o.repeat];return{t:(o.who?o.who+': ':'')+o.title,d:o.due,rr,det:'Chore in Household Tracker'}}
+  if(c==='bills'){if(!o.due)return null;const rr={monthly:'MONTHLY',yearly:'YEARLY'}[o.repeat];return{t:'Pay '+o.title+(Number(o.amount)?' ('+money(o.amount)+')':''),d:o.due,rr,det:'Bill in Household Tracker'}}
+  if(c==='upkeep'){const ev=Math.max(1,Number(o.every)||6),d=o.last?addMonths(o.last,ev):today();return{t:o.title,d,rr:'MONTHLY;INTERVAL='+ev,det:'Home upkeep in Household Tracker'}}}
+function gcalUrl(x){const end=fmt(new Date(parse(x.d).getTime()+864e5));return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(x.t)+'&dates='+ymd(x.d)+'/'+ymd(end)+'&details='+encodeURIComponent(x.det)+(x.rr?'&recur='+encodeURIComponent('RRULE:FREQ='+x.rr):'')}
+const icsEsc=t=>String(t).replace(/[\;,]/g,m=>'\\'+m).replace(/\n/g,'\\n');
+function icsFor(list){const st=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
+  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Household Tracker//EN','CALSCALE:GREGORIAN',...list.flatMap(([k,x])=>['BEGIN:VEVENT','UID:'+k+'@household-tracker','DTSTAMP:'+st,'DTSTART;VALUE=DATE:'+ymd(x.d),'DTEND;VALUE=DATE:'+ymd(fmt(new Date(parse(x.d).getTime()+864e5))),'SUMMARY:'+icsEsc(x.t),'DESCRIPTION:'+icsEsc(x.det),...(x.rr?['RRULE:FREQ='+x.rr]:[]),'END:VEVENT']),'END:VCALENDAR'].join('\r\n')}
+function dlIcs(name,list){const u=URL.createObjectURL(new Blob([icsFor(list)],{type:'text/calendar'})),a=document.createElement('a');a.href=u;a.download=name+'.ics';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(u);a.remove()},2000)}
+function calBlock(c,id){const x=calInfo(c,id);if(!x)return'';return '<div class="calb"><span>'+svg('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',18)+'Add to calendar</span><a class="chip sm" target="_blank" rel="noopener noreferrer" href="'+esc(gcalUrl(x))+'">Google</a><button type="button" class="chip sm" data-a="icsone">Other (file)</button></div>'}
+function exportAll(){const me=myName(),L=[];for(const c of['bills','upkeep','chores'])for(const[id]of ents(c)){const o=S[c][id];if(c==='chores'&&(o.done||(me&&o.who&&o.who!==me)))continue;if(c==='bills'&&o.paid)continue;const x=calInfo(c,id);if(x)L.push([c+'-'+id,x])}
+  if(!L.length)return toast('Nothing with a date to add yet',null);dlIcs('household-calendar',L);toast('Calendar file with '+L.length+' item'+(L.length>1?'s':'')+'. Open it to add them.',null)}
+
 function vUpkeep(){let h='';{
     const E=ents('upkeep').map(([id,o])=>[id,o,dueOf('upkeep',o)]).sort((a,b)=>a[2].localeCompare(b[2]));
     if(!E.length)h+='<div class="card"><p class="empty">No upkeep jobs yet. Track the ones you forget: filters, gutters, smoke alarms, the geyser, the car service.</p><button class="btn lime" data-a="add" data-c="upkeep" type="button">Add upkeep '+ARROW+'</button></div>';
@@ -688,9 +836,10 @@ function fields(c,d){let h='';
   if(c==='members')h+=inp('title','Name',d.title,'e.g. Sam')+'<label class="fl">Role</label>'+chips('role',ROLES.map(r=>[r,r]),d.role)+'<label class="fl">Colour</label><div class="chips">'+SWATCH.map(([v,n])=>'<button type="button" class="sw'+(v===d.color?' on':'')+'" style="background:'+v+'" data-a="chip" data-k="color" data-v="'+v+'" aria-label="'+n+'"></button>').join('')+'</div>';
   if(c==='expenses')h+=inp('title','Where',d.title,'Store name')+inp('amount','Total'+(cur?' ('+esc(cur)+')':''),d.amount,'0.00',AMT)+dateField('date',d.date,'Date',true)+'<label class="fl">Category</label>'+chips('cat',SPEND.map(a=>[a,a]),d.cat);
   if(c==='upkeep')h+=inp('title','What',d.title,'Service the geyser')+'<label class="fl">Every</label>'+chips('every',[[1,'Month'],[3,'3 months'],[6,'6 months'],[12,'Year']],d.every)+'<input class="ln" name="every" type="number" min="1" step="1" inputmode="numeric" value="'+esc(d.every)+'" aria-label="Every how many months"><label class="fl" for="f-last">Last done</label><input class="ln" id="f-last" type="date" name="last" value="'+esc(d.last)+'">';
+  if(sheet&&sheet.id&&sheet.c===c){if(c==='upkeep')h+=photoBlock(sheet.id);if(c==='chores')h+=swapBtn(sheet.id);if(['chores','bills','upkeep'].includes(c))h+=calBlock(c,sheet.id)}
   return h}
 function drawSheet(){
-  const s=sheet;if(s.c==='scan')return drawScan();if(s.c==='hhname'){$('sheet').innerHTML='<div class="grab"></div><h2>Household <b>name</b></h2><p class="fl" style="margin-top:0">Type your family name. The home screen will say “Welcome to the Smith household”.</p>'+inp('hhn','Name',s.d.hhn,'Smith')+'<div class="err" id="err"></div><div class="acts"><button class="btn">Save '+ARROW+'</button></div>';return}if(s.c==='activity')return drawAct();if(s.c==='review')return drawReview();if(s.c==='checks')return drawChecks();
+  const s=sheet;if(s.c==='scan')return drawScan();if(s.c==='hhname'){$('sheet').innerHTML='<div class="grab"></div><h2>Household <b>name</b></h2><p class="fl" style="margin-top:0">Type your family name. The home screen will say “Welcome to the Smith household”.</p>'+inp('hhn','Name',s.d.hhn,'Smith')+'<div class="err" id="err"></div><div class="acts"><button class="btn">Save '+ARROW+'</button></div>';return}if(s.c==='activity')return drawAct();if(s.c==='review')return drawReview();if(s.c==='swap')return drawSwap();if(s.c==='photo'){$('sheet').innerHTML='<div class="grab"></div><img class="phbig" alt="Upkeep photo" src="'+esc(photoUrls[s.p]||'')+'"><div class="acts"><button type="button" class="del" data-a="photodel">Delete photo</button><button type="button" class="btn" data-a="photoback">Back</button></div>';return}if(s.c==='meter')return drawMeter();if(s.c==='budgets')return drawBudgets();if(s.c==='staples')return drawStaples();if(s.c==='checks')return drawChecks();
   if(s.c==='theme'){const row=(k,l,sub)=>'<div class="crow"><label for="cc-'+k+'">'+l+'<small>'+sub+'</small></label><code id="cx-'+k+'">'+curC(k)+'</code><input type="color" id="cc-'+k+'" data-ck="'+k+'" value="'+curC(k)+'"></div>';
     const dk=modeNow==='dark',ink=inkFor(curC('card')),low=contrast(ink,curC('bg'))<4.5;
     $('sheet').innerHTML='<div class="grab"></div><h2>Your <b>colours</b></h2><div class="prev" aria-hidden="true"><div class="pc"><span class="dotc" style="background:var(--lime);color:var(--lime-ink);margin:0">'+ic('home',16)+'</span><span style="flex:1"><b>Take out bins</b><small>Weekly · preview</small></span><span class="pill today">Today</span></div><div class="tags"><span class="tag k-chores">Chore</span><span class="tag k-bills">Bill</span><span class="tag k-upkeep">Upkeep</span><span class="tag k-late">Overdue</span></div></div>'
@@ -713,6 +862,9 @@ function clean(c,d){const o={...d};o.title=String(o.title||'').trim();
 function submitSheet(){
   if(sheet.c==='scan')return saveScan();
   if(sheet.c==='review')return saveReview();
+  if(sheet.c==='meter')return saveMeter();
+  if(sheet.c==='budgets')return saveBudgets();
+  if(sheet.c==='staples'){const t=String(sheet.d.st||'').trim();if(t){addStaple(t);sheet.d.st='';drawSheet()}return}
   if(sheet.c==='checks')return;
   if(sheet.c==='hhname'){const b=$('sheet').querySelector('.acts .btn');if(b)b.disabled=true;renameHH(sheet.d.hhn).then(er=>{if(er){if(b)b.disabled=false;$('err').textContent=er;return}closeSheet();render();toast('Saved. Welcome to the '+hhShort()+' household',null)});return}
   if(sheet.c==='theme'){saveColors();closeSheet();render();toast('Colours saved',null);return}
@@ -734,7 +886,7 @@ function submitSheet(){
   if(c==='chores'&&id&&o.due>=today())o.done=false;
   if(c==='members'){if(ents('members').some(([i,x])=>i!==id&&String(x.title).toLowerCase()===o.title.toLowerCase())){$('err').textContent='There is already a member called '+o.title+'.';return}
     const old=id&&S.members[id]&&S.members[id].title;if(old&&old!==o.title)for(const[i,x]of ents('chores'))if(x.who===old)save('chores',i,{...x,who:o.title},true)}
-  save(c,nid,o);buzz();closeSheet();toast((id?'Saved':KIND[c]+' added')+pn,id?null:()=>remove(c,nid));
+  save(c,nid,o);buzz();closeSheet();if(c==='expenses')pn+=budgetWarn(SPEND.includes(o.cat)?o.cat:'Other');toast((id?'Saved':KIND[c]+' added')+pn,id?null:()=>remove(c,nid));
 }
 
 /* ---------- shops: the ones you prefer (this phone), the one each item should be bought at (shared) ---------- */
@@ -770,6 +922,8 @@ function actText(c,p,o){
   if(!p)return c==='chores'?(o.ask?'asked '+o.ask.to+' to take '+nm(o):'added the chore '+nm(o)):c==='shopping'?'added '+nm(o)+' to the shopping list':c==='bills'?'added the bill '+nm(o):c==='upkeep'?'added '+nm(o)+' to upkeep':
     c==='expenses'?(o.billId?'':'spent '+money(o.amount)+' at '+nm(o)):c==='members'?(o.uid&&o.uid===ME.id?'joined the household':'added '+nm(o)+' to the household'):'';
   if(c==='chores'&&(o.reviews||[]).length>(p.reviews||[]).length){const r=o.reviews[o.reviews.length-1];return 'rated '+r.who+'’s “'+nm(o)+'” '+r.stars+'★'+(r.tips&&r.tips.length?' with '+r.tips.length+' tip'+(r.tips.length>1?'s':''):'')}
+  if(c==='chores'&&o.swap&&!p.swap)return 'asked '+o.swap.with+' to swap chores';
+  if(c==='chores'&&p.swap&&!o.swap&&o.swapped)return o.swapped==='accepted'?'swapped chores with '+p.swap.by:'declined a chore swap';
   if(c==='chores'&&o.ask&&!p.ask)return 'asked '+o.ask.to+' to take '+nm(o);
   if(c==='chores'&&p.ask&&!o.ask&&o.askDone)return o.askDone+' '+nm(o);
   if(c==='chores'&&((o.lastDone&&o.lastDone!==p.lastDone)||(o.done&&!p.done)))return 'finished '+nm(o);
@@ -1032,7 +1186,7 @@ function saveScan(){
   const id=uid(),ticked=s.tickOff?s.match.filter(i=>S.shopping[i]):[],prev=ticked.map(i=>[i,{...S.shopping[i]}]);
   save('expenses',id,{...o,source:'slip',created:Date.now()});let np=0;for(const[i,pv]of Object.entries(s.prices||{}))if(S.shopping[i]&&recordPrice(S.shopping[i].code,S.shopping[i].title,pv,o.title,o.date))np++;for(const[i,x]of prev)save('shopping',i,{...x,got:true},true);
   spM=String(o.date).slice(0,7);closeSheet();buzz();render();
-  toast('Saved '+money(o.amount)+(ticked.length?' · ticked '+ticked.length:'')+(np?' · '+np+' price'+(np>1?'s':''):''),()=>{remove('expenses',id);for(const[i,x]of prev)save('shopping',i,x)});
+  toast('Saved '+money(o.amount)+(ticked.length?' · ticked '+ticked.length:'')+(np?' · '+np+' price'+(np>1?'s':''):'')+budgetWarn(SPEND.includes(o.cat)?o.cat:'Other'),()=>{remove('expenses',id);for(const[i,x]of prev)save('shopping',i,x)});
 }
 
 
@@ -1088,7 +1242,7 @@ function vMe(){
   h+=installCard();
   h+=notifCard()+storesCard();
   h+='<div class="card"><p class="sub">'+ICON[theme]+'Appearance</p>'+themePicker()+'<p class="sub" style="margin-top:18px">'+svg('<circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.3" fill="currentColor"/><circle cx="12" cy="7.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="10" r="1.3" fill="currentColor"/><path d="M12 21a2.5 2.5 0 0 1 0-5h2a3 3 0 0 0 3-3"/>')+'Colours</p>'+palette()+'<button class="btn lite" type="button" data-a="colors" style="width:100%">'+svg('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>')+'Customise your colours</button>'+(Object.keys(custom).length?'<button class="hintb" type="button" data-a="resetc">Reset to the original colours</button>':'')+'</div>';
-  h+='<div class="card"><p class="sub">'+ic('data')+'Your data</p><p class="empty" style="padding:0">'+(db?(navigator.onLine?'Synced with your household.':'Offline. Changes sync when you reconnect.')+(outbox.length?' '+outbox.length+' waiting.':''):'Saved on this device only.')+' A backup lets you move your lists to another device or app.</p><div class="bk"><button class="btn lite sm" type="button" data-a="backup">Copy backup</button>'+(writable?'<button class="btn lite sm" type="button" data-a="restore">Restore backup</button>':'')+'</div></div>';
+  h+='<div class="card"><p class="sub">'+ic('data')+'Your data</p><p class="empty" style="padding:0">'+(db?(navigator.onLine?'Synced with your household.':'Offline. Changes sync when you reconnect.')+(outbox.length?' '+outbox.length+' waiting.':''):'Saved on this device only.')+' A backup lets you move your lists to another device or app.</p><div class="bk"><button class="btn lite sm" type="button" data-a="backup">Copy backup</button>'+(writable?'<button class="btn lite sm" type="button" data-a="restore">Restore backup</button>':'')+'<button class="btn lite sm" type="button" data-a="icsall">'+svg('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',16)+'Add all to calendar</button></div></div>';
   h+='<label class="cur">Currency symbol <input id="cur" maxlength="4" value="'+esc(cur)+'" placeholder="R"></label>'+'<p class="ver">Version '+APPV+' · <a href="https://github.com/Flaz26/household-tracker/blob/main/CHANGELOG.md" target="_blank" rel="noopener">What’s new</a></p>';
   return h}
 function addMe(n){const ex=ents('members').find(([,o])=>String(o.title).toLowerCase()===n.toLowerCase()&&!o.uid);if(ex){claim(ex[0],true);return ex[1].title}
@@ -1136,6 +1290,29 @@ document.addEventListener('click',e=>{
   else if(a==='torch')torchLive();
   else if(a==='zoom')zoomLive();
   else if(a==='rate')openRate(id);
+  else if(a==='swapask'){sheet={c:'swap',id:sheet.id,d:{}};drawSheet()}
+  else if(a==='swappick'){const mine=sheet.id,o=S.chores[mine],t=S.chores[id];if(o&&t){save('chores',mine,{...o,swap:{with:t.who,theirId:id,by:myName(),at:Date.now()}});closeSheet();toast('Swap request sent to '+t.who,null)}}
+  else if(a==='swapcancel'){const o=S.chores[sheet.id];if(o){const n={...o};delete n.swap;save('chores',sheet.id,n,true);drawSheet()}}
+  else if(a==='swapyes')answerSwap(id,true);
+  else if(a==='swapno')answerSwap(id,false);
+  else if(a==='photoadd')pick('picPhoto');
+  else if(a==='photoview'){const p=b.dataset.v;sheet={c:'photo',p,back:sheet.id,d:{}};drawSheet()}
+  else if(a==='photoback')openSheet('upkeep',sheet.back);
+  else if(a==='photodel')delPhoto(sheet.p);
+  else if(a==='icsone'){const x=calInfo(sheet.c,sheet.id);if(x)dlIcs(String(x.t).replace(/[^\w ]/g,'').trim().slice(0,40)||'event',[[sheet.c+'-'+sheet.id,x]])}
+  else if(a==='icsall')exportAll();
+  else if(a==='mtok'||a==='mread'){sheet={c:'meter',kind:b.dataset.v,type:a==='mtok'?'token':'reading',d:{date:today()}};drawSheet();showSheet()}
+  else if(a==='mdel'){const o=S.meters[id];if(o){remove('meters',id);toast('Deleted',()=>save('meters',id,o))}}
+  else if(a==='mcopy'){const o=S.meters[id];if(o&&o.token){try{navigator.clipboard.writeText(o.token.replace(/\s/g,''));toast('Token copied',null)}catch(e){}}}
+  else if(a==='gometer'){seg='meters';e.preventDefault();location.hash='money';render()}
+  else if(a==='guideoff'){try{localStorage.setItem(guideKey(),'1')}catch(e){}render();toast('Guide hidden',null)}
+  else if(a==='go'){location.hash=b.dataset.v}
+  else if(a==='install')installApp();
+  else if(a==='budgets'){const d={};for(const k of SPEND){const v=budgetOf(k);if(v)d['b_'+k.replace(/\W/g,'')]=String(v)}sheet={c:'budgets',d};drawSheet();showSheet()}
+  else if(a==='staples'){sheet={c:'staples',d:{st:''}};drawSheet();showSheet()}
+  else if(a==='stapleadd'){const t=String(sheet.d.st||'').trim();if(t){addStaple(t);sheet.d.st='';drawSheet();const f=$('f-st');f&&f.focus()}}
+  else if(a==='stapledel'){remove('staples',id);drawSheet()}
+  else if(a==='staple'){const o=S.staples[id];if(o){if(ents('shopping').some(([,x])=>!x.got&&normT(x.title)===normT(o.title)))toast(o.title+' is already on the list',null);else addItem({title:o.title,qty:o.qty,cat:o.cat},'')}}
   else if(a==='gorate'){cseg='reviews';location.hash='chores'}
   else if(a==='star'){sheet.d.stars=Number(b.dataset.v);drawSheet()}
   else if(a==='tipadd'){const t=String(sheet.d.tip||'').trim();if(t){sheet.tips.push(t.slice(0,120));sheet.d.tip='';drawSheet();const f=$('f-tip');f&&f.focus()}}
@@ -1177,7 +1354,7 @@ document.addEventListener('click',e=>{
   else if(a==='cycle')setTheme(theme==='auto'?'light':theme==='light'?'dark':'auto',true);
   else if(a==='clear'){const g=ents('shopping').filter(([,o])=>o.got);g.forEach(([i])=>remove('shopping',i));toast('Cleared '+g.length+' item'+(g.length>1?'s':''),()=>g.forEach(([i,o])=>save('shopping',i,o)))}
 });
-for(const[i,f]of[['camBar',onBarPhoto],['picBar',onBarPhoto],['camSlip',onSlipPhoto],['picSlip',onSlipPhoto]])$(i).addEventListener('change',e=>f(e.target.files&&e.target.files[0]));
+for(const[i,f]of[['picPhoto',addPhoto],['camBar',onBarPhoto],['picBar',onBarPhoto],['camSlip',onSlipPhoto],['picSlip',onSlipPhoto]])$(i).addEventListener('change',e=>f(e.target.files&&e.target.files[0]));
 $('sheet').addEventListener('input',e=>{const ck=e.target.dataset&&e.target.dataset.ck;if(ck&&hexOk(e.target.value)){setColor(ck,e.target.value.toLowerCase());const x=$('cx-'+ck);if(x)x.textContent=e.target.value;return}
   const n=e.target.name;if(sheet&&sheet.d&&n){if(n==='txt'){sheet.d.txt=e.target.value;return}sheet.d[n]=e.target.value;if(n==='price'){const dl=$('deal');if(dl)dl.textContent=dealText()}for(const ch of $('sheet').querySelectorAll('.chip[data-k="'+n+'"]'))ch.classList.toggle('on',ch.dataset.v===String(e.target.value))}});
 $('sheet').addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.ck&&sheet&&sheet.c==='theme')drawSheet()});

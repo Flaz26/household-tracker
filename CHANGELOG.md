@@ -7,6 +7,16 @@ Versions follow MAJOR.MINOR.PATCH:
 
 Every release before this one is kept on GitHub as a `backup/vX.Y.Z` branch, so the app can be rolled back.
 
+## 1.8.0
+- Budgets: set a monthly budget per category; Money shows how much is left and warns when you get close.
+- Staples: one-tap buttons for things you buy often (milk, bread...) to add them to the shopping list fast.
+- Get started guide on Home for new households, with a progress bar (can be hidden).
+- Swipe a row right to complete it, or left to delete it (with Undo).
+- Electricity and water tokens: log meter readings under Money > Utilities; the app estimates how many days are left and warns on Home when it runs low.
+- Chore swap: offer to swap one of your chores for someone else's; they accept or decline on Home.
+- Upkeep photos: add photos (paint codes, model numbers, how it was done) to upkeep items.
+- Add to calendar: put bills, upkeep and chores in Google Calendar or any calendar app (.ics), one at a time or all at once from Your data.
+
 ## 1.7.0
 - Chore reviews: rate each other's finished chores with 1 to 5 stars (for a week after they are done). You cannot rate your own.
 - Improvement tips: each tip becomes a check box on that chore. The person doing it must tick every box before the chore counts as done.
