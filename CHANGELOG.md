@@ -7,6 +7,9 @@ Versions follow MAJOR.MINOR.PATCH:
 
 Every release before this one is kept on GitHub as a `backup/vX.Y.Z` branch, so the app can be rolled back.
 
+## 3.1.1
+- The shadow above the bottom bar is now tighter and softer, so it no longer spreads up the screen.
+
 ## 3.1.0
 - New Account tab (also the round button with your initial at the top right): your profile, "Which one is you?", sign in and sign out, Appearance (language, light or dark, colours), notifications, installing the app, backups and the currency symbol. The People tab now holds only the household: people, invites, your shops and helper mode.
 - The app always opens at the top of the page after a refresh or restart.
