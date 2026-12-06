@@ -1,4 +1,4 @@
-// Sends a push notification to the OTHER members of the caller's household.
+// Sends a push notification to the OTHER full members (not helpers) of the caller's household.
 // The caller must be signed in and a member of that household; only the short message text is sent.
 import webpush from 'npm:web-push@3.6.7';
 import { createClient } from 'npm:@supabase/supabase-js@2';
@@ -25,9 +25,10 @@ Deno.serve(async (req) => {
     const { household_id, body } = await req.json();
     const text = String(body || '').replace(/\s+/g, ' ').trim().slice(0, 180);
     if (!text || !/^[0-9a-f-]{36}$/i.test(String(household_id))) return json({ error: 'input' }, 400);
-    const { data: mem } = await admin.from('household_members').select('user_id').eq('household_id', household_id);
+    const { data: mem } = await admin.from('household_members').select('user_id,role').eq('household_id', household_id);
     if (!mem?.some((m) => m.user_id === user.id)) return json({ error: 'forbidden' }, 403);
-    const others = mem.filter((m) => m.user_id !== user.id).map((m) => m.user_id);
+    // helpers do not get household news: it can mention money and other people's chores
+    const others = mem.filter((m) => m.user_id !== user.id && m.role !== 'helper').map((m) => m.user_id);
     if (!others.length) return json({ sent: 0 });
     const { data: subs } = await admin.from('push_subs').select('endpoint,p256dh,auth').eq('household_id', household_id).in('user_id', others);
     const payload = JSON.stringify({ title: 'Household Tracker', body: text, tag: 'hh-' + household_id });

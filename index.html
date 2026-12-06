@@ -368,6 +368,11 @@ textarea.ingr{min-height:110px;resize:vertical;font:inherit;line-height:1.45}
 .ckl{display:flex;align-items:center;gap:10px;margin:16px 0 0;font-weight:600}.ckl input{width:20px;height:20px;accent-color:var(--lime)}
 body.helper #tabbar,body.helper #bellBtn,body.helper #meBtn{display:none!important}body.helper #view{padding-bottom:40px}
 span.rb{display:block;flex:1;min-width:0}
+.splt{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:4px 0 6px}.splt div{display:flex;flex-direction:column;padding:8px 12px;border-radius:14px;background:var(--p2);font-size:13px}.splt div b{font-size:15px}.splt b{font-variant-numeric:tabular-nums}
+.its{margin:10px 0 0}.its summary{cursor:pointer;font-weight:700;padding:8px 0;color:var(--pk)}.its ul{list-style:none;margin:0;padding:0}.its li{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.its li p{flex:1;margin:0;min-width:0;font-size:14px}.its li small{display:block;color:var(--mute);font-variant-numeric:tabular-nums}.its select{max-width:46%;font:inherit;font-size:13px;padding:8px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:inherit}
+.cat[data-a]{cursor:pointer}.cat.sel{outline:2px solid var(--lime);outline-offset:3px;border-radius:12px}.amt small{display:block;font-size:11px;color:var(--mute);font-weight:500}
+.repl{list-style:none;margin:0;padding:0}.repl li{display:flex;justify-content:space-between;padding:7px 0;border-top:1px solid var(--line)}.repl li:first-child{border-top:0}.repl .up{color:var(--rose)}.repl .dn{color:var(--teal,#12d6b0)}
 </style></head><body>
 <div id="splash" role="status" aria-label="Loading"><div class="sp-in"><div class="sp-logo"><span class="sp-ring"></span><span class="sp-ring r2"></span><svg viewBox="2 2.5 20 20" width="58" height="58" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path class="sp-house" pathLength="1" d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/><path class="sp-door" pathLength="1" d="M9 21v-6h6v6"/></svg></div>
 <p class="sp-name">Household <b>Tracker</b></p><p class="sp-hh" id="sp-hh"></p><div class="sp-dots" aria-hidden="true"><i></i><i></i><i></i></div></div></div>
@@ -391,7 +396,7 @@ span.rb{display:block;flex:1;min-width:0}
 <script>
 {
 /* ---------- updates: version.txt on the site names the newest version; when it differs, offer a refresh ---------- */
-const APPV='2.0.0';let updShown=false;
+const APPV='2.1.0';let updShown=false;
 async function checkUpdate(){if(updShown||location.protocol!=='https:'||!navigator.onLine||window.claude)return;
   try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();
     if(/^[0-9][0-9.\-]{3,30}$/.test(v)&&v!==APPV){updShown=true;$('upd').hidden=false}}catch(e){}}
@@ -418,7 +423,7 @@ const isDate=s=>/^\d{4}-\d{2}-\d{2}$/.test(String(s||''));
 let cur='';try{cur=localStorage.getItem('ht-cur')||''}catch(e){}
 const money=n=>(cur?cur+' ':'')+(Number(n)||0).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
 const AISLES=['Fruit & veg','Dairy & eggs','Meat & fish','Bakery','Pantry','Frozen','Drinks','Household','Personal care','Other'];
-const SPEND=['Groceries','Household','Fuel','Eating out','Health','Bills','Other'];
+const SPEND=['Groceries','Household','Personal care','Health','Baby & kids','Pets','Alcohol','Eating out','Fuel','Clothing','Home & garden','Entertainment','Bills','Other'];
 const KIND={chores:'Chore',shopping:'Item',bills:'Bill',upkeep:'Upkeep',expenses:'Expense',members:'Member'};
 const ROLES=['Adult','Teen','Child','Helper','Other'];
 const SWATCH=[['#aeff03','Lime'],['#7c4dff','Violet'],['#12d6b0','Teal'],['#e8285a','Rose'],['#b9a3ff','Lilac'],['#3a3a3a','Graphite']];
@@ -696,12 +701,14 @@ function vMoney(){
   }else if(seg==='meters'){h+=vMeters()
   }else if(seg==='spending'){
     const L=spent(spM).sort((a,b)=>String(b[1].date).localeCompare(a[1].date)),tot=L.reduce((s,[,o])=>s+(Number(o.amount)||0),0),last=addMonths(spM+'-01',-1).slice(0,7),prev=spent(last).reduce((s,[,o])=>s+(Number(o.amount)||0),0);
-    const by={};for(const[,o]of L){const k=SPEND.includes(o.cat)?o.cat:'Other';by[k]=(by[k]||0)+(Number(o.amount)||0)}
+    const by=catTot(L);
     const top=Math.max(1,...Object.values(by)),chg=prev?Math.round((tot-prev)/prev*100):null,isNow=spM===today().slice(0,7);
     h+='<div class="panel sum"><div class="mon"><button type="button" data-a="mon" data-d="-1" aria-label="Previous month">'+svg('<path d="M15 6l-6 6 6 6"/>')+'</button><p style="color:var(--pk);font-weight:700">'+esc(monthName(spM))+'</p><button type="button" data-a="mon" data-d="1" aria-label="Next month"'+(isNow?' disabled':'')+'>'+svg('<path d="M9 6l6 6-6 6"/>')+'</button></div><p>Spent '+(isNow?'so far':'in total')+'</p><div class="big">'+esc(money(tot))+'</div><p>'+L.length+' entr'+(L.length===1?'y':'ies')+(chg===null?'':' · '+(chg>0?'+':'')+chg+'% vs '+esc(parse(last+'-01').toLocaleDateString(undefined,{month:'long'})))+'</p></div>';
-    if(writable)h+='<div class="scan" style="margin-top:12px"><button class="btn vio" type="button" data-a="scanslip">'+ISLIP+'Scan slip</button><button class="btn lite" type="button" data-a="add" data-c="expenses">'+svg('<path d="M12 5v14M5 12h14"/>')+'Add expense</button></div><p class="hint">Snap a till slip and Claude reads the store, date and total. <button type="button" data-a="pickslip">Use a photo instead</button></p>';
-    h+=budgetCard(by,top,isNow);
-    h+=L.length?'<div class="card"><ul class="rows">'+L.map(([id,o])=>row('expenses',id,o,esc((o.cat||'Other')+' · '+nice(o.date)+(o.source==='slip'?' · scanned':'')),'<span class="amt">'+esc(money(o.amount))+'</span>',false,true)).join('')+'</ul></div>':'<div class="card"><p class="empty">Nothing spent in '+esc(monthName(spM))+' yet. Scan a slip after shopping, or pay a bill, and it shows up here.</p></div>';
+    if(writable)h+='<div class="scan" style="margin-top:12px"><button class="btn vio" type="button" data-a="scanslip">'+ISLIP+'Scan slip</button><button class="btn lite" type="button" data-a="add" data-c="expenses">'+svg('<path d="M12 5v14M5 12h14"/>')+'Add expense</button></div><p class="hint">Snap a till slip: the app reads the shop, date and total, and sorts every item into a category. <button type="button" data-a="pickslip">Use a photo instead</button></p>';
+    h+=budgetCard(by,top,isNow)+reportCard(L,by,spM);if(catF&&!by[catF])catF='';
+    const LF=catF?L.filter(([,o])=>parts(o).some(([k])=>k===catF)):L;
+    if(catF)h+='<p class="hint">Showing '+esc(catF)+' only. <button type="button" data-a="catf" data-v="">Show everything</button></p>';
+    h+=L.length?'<div class="card"><ul class="rows">'+LF.map(([id,o])=>{const P=parts(o),pa=catF?(P.find(([k])=>k===catF)||[,0])[1]:0;return row('expenses',id,o,esc((catF?catF+(P.length>1?' part':''):P.length>1?P.sort((a,b)=>b[1]-a[1])[0][0]+' + '+(P.length-1)+' more':ecat(o))+' · '+nice(o.date)+(o.source==='slip'?' · scanned':'')),'<span class="amt">'+esc(money(catF?pa:o.amount))+(catF&&P.length>1?'<small>of '+esc(money(o.amount))+'</small>':'')+'</span>',false,true)}).join('')+'</ul></div>':'<div class="card"><p class="empty">Nothing spent in '+esc(monthName(spM))+' yet. Scan a slip after shopping, or pay a bill, and it shows up here.</p></div>';
   }
   h+='<label class="cur">Currency symbol <input id="cur" maxlength="4" value="'+esc(cur)+'" placeholder="R"></label>';
   return h;
@@ -710,8 +717,8 @@ function vMoney(){
 const budgetOf=k=>{const b=S.budgets[k];return b&&Number(b.amount)>0?Number(b.amount):0};
 function budgetCard(by,top,isNow){const ks=SPEND.filter(k=>by[k]||budgetOf(k));if(!ks.length)return writable?'<div class="card"><button type="button" class="glink" data-a="budgets">Set a monthly budget per category</button></div>':'';
   return '<div class="card"><div class="grp">By category'+(writable?'<button type="button" class="glink" style="margin-left:auto" data-a="budgets">'+(Object.keys(S.budgets).length?'Budgets':'Set budgets')+'</button>':'')+'</div><div class="cats">'+ks.sort((a,b)=>(by[b]||0)-(by[a]||0)).map(k=>{const v=by[k]||0,bu=budgetOf(k),pc=bu?v/bu:0,over=bu&&pc>=1,near=bu&&pc>=.8&&!over;
-    return '<div class="cat'+(k==='Bills'?' b':'')+(over?' over':near?' near':'')+'"><span>'+esc(k)+'</span><div class="tr"><i style="width:'+Math.min(100,bu?pc*100:v/top*100)+'%"></i></div><span class="amt">'+esc(money(v))+(bu?'<small> of '+esc(money(bu))+'</small>':'')+'</span>'+(isNow&&(over||near)?'<em>'+(over?'Over budget by '+esc(money(v-bu)):Math.round(pc*100)+'% of the budget used')+'</em>':'')+'</div>'}).join('')+'</div></div>'}
-function budgetWarn(cat){const bu=budgetOf(cat);if(!bu)return'';const m=today().slice(0,7),v=spent(m).filter(([,o])=>(SPEND.includes(o.cat)?o.cat:'Other')===cat).reduce((t,[,o])=>t+(Number(o.amount)||0),0);
+    return '<div class="cat'+(k==='Bills'?' b':'')+(over?' over':near?' near':'')+(catF===k?' sel':'')+'" data-a="catf" data-v="'+esc(k)+'" role="button" tabindex="0" aria-pressed="'+(catF===k)+'"><span>'+esc(k)+'</span><div class="tr"><i style="width:'+Math.min(100,bu?pc*100:v/top*100)+'%"></i></div><span class="amt">'+esc(money(v))+(bu?'<small> of '+esc(money(bu))+'</small>':'')+'</span>'+(isNow&&(over||near)?'<em>'+(over?'Over budget by '+esc(money(v-bu)):Math.round(pc*100)+'% of the budget used')+'</em>':'')+'</div>'}).join('')+'</div></div>'}
+function budgetWarn(cat){const bu=budgetOf(cat);if(!bu)return'';const m=today().slice(0,7),v=catTot(spent(m))[cat]||0;
   return v>=bu?' · '+cat+' is over budget':v>=bu*.8?' · '+cat+' is at '+Math.round(v/bu*100)+'% of its budget':''}
 function drawBudgets(){$('sheet').innerHTML='<div class="grab"></div><h2>Monthly <b>budgets</b></h2><p class="fl" style="margin-top:0">Leave a category empty for no budget. You get a warning at 80% and when it is over.</p>'+SPEND.map(k=>inp('b_'+k.replace(/\W/g,''),k+(cur?' ('+esc(cur)+')':''),sheet.d['b_'+k.replace(/\W/g,'')]||'','No budget',' inputmode="decimal"')).join('')+'<div class="acts"><button class="btn">Save budgets '+ARROW+'</button></div>'}
 function saveBudgets(){for(const k of SPEND){const v=toPrice(sheet.d['b_'+k.replace(/\W/g,'')]),had=budgetOf(k);if(v&&v!==had)save('budgets',k,{amount:v},true);else if(!v&&had)remove('budgets',k)}closeSheet();render();toast('Budgets saved',null)}
@@ -786,7 +793,7 @@ const HKEY=()=>'ht-helper'+(typeof NS==='string'?NS:'');
 function helpCfg(){try{return JSON.parse(localStorage.getItem(HKEY())||'null')}catch(e){return null}}
 function setHelp(c){try{c?localStorage.setItem(HKEY(),JSON.stringify(c)):localStorage.removeItem(HKEY())}catch(e){}}
 function helperOn(){const c=helpCfg();if(c&&c.on&&c.who)return{who:c.who,self:false};
-  if(SBMODE&&ME.id&&!ME.isOwner){const m=ents('members').find(([,o])=>o.uid===ME.id);if(m&&m[1].role==='Helper')return{who:m[1].title,self:true}}
+  if(SBMODE&&ME.id&&ME.role==='helper'&&!ME.isOwner){const m=ents('members').find(([,o])=>o.uid===ME.id);return{who:m?m[1].title:(ME.name||'there').split(' ')[0],self:true}}
   return null}
 async function pinHash(salt,pin){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+':'+pin));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 const HOK=new Set(['done','hseg','hunlock','hforgot','chk','chkdone','cancel','cycle','signout']);
@@ -802,8 +809,20 @@ function vHelper(H){const t=today(),who=H.who;
   if(doneT)h+='<div class="card prog allclear"><div><h2>'+doneT+' done today</h2><p>'+(now.length?'Keep going, '+esc(who)+'.':'All done for now. Well done!')+'</p></div></div>';
   h+='<div class="card"><div class="grp">'+ic('chores',18)+'To do now<small>'+now.length+'</small></div>'+(now.length?'<ul class="rows">'+now.map(rw).join('')+'</ul>':'<p class="empty" style="padding:0">Nothing to do right now.</p>')+'</div>';
   if(later.length)h+='<div class="card"><div class="grp">Coming up<small>'+later.length+'</small></div><ul class="rows">'+later.slice(0,10).map(rw).join('')+'</ul></div>';
-  if(H.self)h+='<p class="note" style="text-align:center">Your household set you up as a helper. <button type="button" class="glink" data-a="signout">Sign out</button></p>';
+  if(H.self)h+='<p class="note" style="text-align:center">Your household gave you a helper account: you see your own jobs and the shopping list. <button type="button" class="glink" data-a="signout">Sign out</button></p>';
   return h}
+let ROLEMAP=null;
+function loadRoles(){if(!SBMODE||!SBC||!HH||!ME.isOwner||loadRoles.busy)return;loadRoles.busy=true;SBC.from('household_members').select('user_id,role').eq('household_id',HH.id).then(({data})=>{loadRoles.busy=false;if(data){ROLEMAP={};for(const x of data)ROLEMAP[x.user_id]=x.role;if(tab==='people'&&!sheet)render()}},()=>{loadRoles.busy=false})}
+function memberTools(id,d){if(!SBMODE||!ME.isOwner||!id)return'';const o=S.members[id];if(!o||o.uid===ME.id)return'';
+  if(!o.uid)return '<div class="card" style="margin:16px 0 0;background:var(--p2)"><p class="sub" style="margin-top:0">'+svg('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>')+'Helper account</p><p class="hintp" style="margin:0 0 10px">Give '+esc(o.title)+' their own sign-in that only shows their jobs and the shopping list. They cannot see money, bills or anything else.</p>'+
+    (sheet.hcode?'<div class="invite"><b>'+esc(sheet.hcode)+'</b><small style="color:var(--mute)">for '+esc(o.title)+' only · valid 14 days · works once</small></div><button type="button" class="btn lite sm" data-a="hinvshare">Share the code</button>':'<button type="button" class="btn lite sm" data-a="hinv">Make a helper invite code</button>')+'</div>';
+  const r=ROLEMAP&&ROLEMAP[o.uid];return '<p class="hintp" style="margin-top:12px">'+(r==='helper'?'Has a helper account: only their jobs and the shopping list. Pick another role above to give full access.':'On the app with full access. Pick Helper above to limit them to their jobs and the shopping list.')+'</p>'}
+async function helperInvite(){if(!SBC||!sheet||!sheet.id)return;const {data,error}=await SBC.rpc('new_helper_invite',{h:HH.id,mid:sheet.id});if(error)return toast('Could not make a code. Save the person first, then try again online.',null);sheet.hcode=data;drawSheet()}
+async function shareHelperCode(){const c=sheet&&sheet.hcode,o=sheet&&S.members[sheet.id];if(!c)return;const url=location.origin+location.pathname+'#join='+c,txt=(o?o.title+', here':'Here')+' is your Household Tracker sign-in: '+url+' (code '+c+')';
+  try{if(navigator.share){await navigator.share({title:'Household Tracker',text:txt});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(txt);toast('Copied. Send it to '+(o?o.title:'them'),null)}catch(e){toast('Code: '+c,null)}}
+async function syncRole(o){if(!SBMODE||!SBC||!ME.isOwner||!o||!o.uid||o.uid===ME.id||!ROLEMAP)return;const want=o.role==='Helper'?'helper':'member';if((ROLEMAP[o.uid]||'member')===want)return;
+  const {error}=await SBC.rpc('set_member_role',{h:HH.id,member:o.uid,new_role:want});if(error){toast('Could not change their access. Try again online.',null);return}ROLEMAP[o.uid]=want;toast(want==='helper'?o.title+' now has a helper account':o.title+' now has full access',null)}
 function helperCard(){if(!writable||helperOn())return'';const c=helpCfg(),M=members().filter(([,o])=>o.title!==myName());
   let h='<div class="card"><p class="sub">'+svg('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>')+'Helper mode</p><p class="empty" style="padding:0 0 10px">Handing this phone to a helper or a child? They only see their own jobs and the shopping list. An adult PIN opens the full app again.</p>';
   if(c&&c.who)h+='<div class="hhn"><b><small>Helper on this phone</small>'+esc(c.who)+'</b><button type="button" class="btn lime sm" data-a="hstart">Start</button></div><div class="bk"><button class="btn lite sm" type="button" data-a="hsetup">Change</button><button class="btn lite sm" type="button" data-a="hoff">Turn off</button></div>';
@@ -826,6 +845,80 @@ async function tryUnlock(){const c=helpCfg();if(!c){closeSheet();render();return
   if(await pinHash(c.salt,String(sheet.d.pin||''))===c.hash){setHelp({...c,on:false,fails:0,until:0});closeSheet();tab='home';location.hash='home';render();scrollTo(0,0);toast('Full app unlocked',null);return}
   const f=(c.fails||0)+1;setHelp({...c,fails:f>=5?0:f,until:f>=5?now+60000:0});sheet.d.pin='';drawHUnlock();$('err').textContent=f>=5?'Too many tries. Wait 60 seconds.':'That PIN is not right.'+(f>=3?' '+(5-f)+(5-f===1?' try':' tries')+' left.':'')}
 
+/* ---------- spending categories, split slips, month report ---------- */
+const CATKW=[['Alcohol',/\b(beer|lager|cider|wine|brandy|whisk|vodka|gin\b|rum\b|castle|savanna|hunters|amstel|heineken|black label|klipdrift|merlot|shiraz|sauvignon|chardonnay|pinotage)/i],
+  ['Baby & kids',/\b(nap(py|pies|s)\b|huggies|pampers|baby|formula|purity|nestum|wipes|toy|crayon|stationery|school)/i],
+  ['Pets',/\b(dog|cat\b|cats\b|pet|pedigree|whiskas|bobtail|catmor|litter|husky|montego|eukanuba|hills)/i],
+  ['Bills',/\b(airtime|data bundle|electricity|prepaid|dstv|netflix|showmax|insurance)/i],
+  ['Fuel',/\b(petrol|diesel|unleaded|ulp|fuel|parking|toll|uber|bolt|taxi)/i],
+  ['Household',/\b(dish|sunlight|handy ?andy|jik|domestos|bleach|toilet|loo roll|tissue|serviette|foil|cling|bin bag|refuse|detergent|omo|ariel|skip\b|surf\b|sta-?soft|fabric|sponge|scourer|polish|mr ?min|doom|insect|batter(y|ies)|bulb|candle|matches|dishwasher|windolene|pine gel|handy)/i],
+  ['Personal care',/\b(tooth|colgate|aquafresh|soap|shampoo|conditioner|deo|dove|nivea|lotion|vaseline|razor|gillette|sanitary|pads|tampon|lip|cosmetic|roll ?on|shower gel|body wash|cotton wool)/i],
+  ['Health',/\b(panado|tabs?\b|tablets?|syrup|vitamin|medic|pharm|plaster|disprin|grandpa|myprodol|cough|allergex|capsule)/i],
+  ['Home & garden',/\b(braai|wood\b|charcoal|briquet|gas\b|firelighter|hardware|paint|screw|nails\b|garden|plant|seed|compost|hose|tools?\b|globe)/i],
+  ['Clothing',/\b(shirt|jeans|socks?\b|shoes?\b|dress|jacket|jersey|underwear|pants|trouser)/i]];
+const guessCat=n=>{for(const[c,re]of CATKW)if(re.test(String(n)))return c;return'Groceries'};
+const ecat=o=>SPEND.includes(o.cat)?o.cat:'Other';
+const parts=o=>{if(o.split&&typeof o.split==='object'){const e=Object.entries(o.split).filter(([k,v])=>SPEND.includes(k)&&Number(v)>0).map(([k,v])=>[k,Number(v)]);if(e.length)return e}return[[ecat(o),Number(o.amount)||0]]};
+const catTot=L=>{const by={};for(const[,o]of L)for(const[k,v]of parts(o))by[k]=(by[k]||0)+v;return by};
+const r2=x=>Math.round(x*100)/100;
+function splitOf(it,total){const by={};let s=0;for(const x of it||[]){const p=Number(x.p)||0;if(p<=0)continue;const c=SPEND.includes(x.c)?x.c:'Other';by[c]=(by[c]||0)+p;s+=p}
+  if(!s)return{};if(total>0){const f=total/s;for(const k in by)by[k]=r2(by[k]*f);const d=r2(total-Object.values(by).reduce((a,b)=>a+b,0));if(d){const big=Object.keys(by).sort((a,b)=>by[b]-by[a])[0];by[big]=r2(by[big]+d)}}
+  else for(const k in by)by[k]=r2(by[k]);return by}
+const itemsSum=it=>r2((it||[]).reduce((s,x)=>s+(Number(x.p)>0?Number(x.p):0),0));
+function itemsBlock(d){const it=d.items||[];if(!it.length)return'<label class="fl">Category</label>'+chips('cat',SPEND.map(a=>[a,a]),d.cat);
+  const tot=toPrice(d.amount)||0,sp=splitOf(it,tot),ks=Object.keys(sp).sort((a,b)=>sp[b]-sp[a]),sum=itemsSum(it),gap=tot&&sum?r2(tot-sum):0;
+  let h='<label class="fl">Split by category</label><div class="splt">'+ks.map(k=>'<div><span>'+esc(k)+'</span><b>'+esc(money(sp[k]))+'</b></div>').join('')+'</div>';
+  if(Math.abs(gap)>=0.5)h+='<p class="hintp">The items add up to '+esc(money(sum))+'. The difference of '+esc(money(Math.abs(gap)))+' ('+(gap<0?'discounts':'extra charges')+') is shared across the categories.</p>';
+  h+='<details class="its"'+(d.open?' open':'')+'><summary>'+it.length+' item'+(it.length>1?'s':'')+' · change a category if it is wrong</summary><ul>'+it.map((x,i)=>'<li><p>'+esc(x.n)+'<small>'+(x.p!=null?esc(money(x.p)):'no price')+'</small></p><select data-ii="'+i+'" aria-label="Category for '+esc(x.n)+'">'+SPEND.map(c=>'<option'+(c===x.c?' selected':'')+'>'+esc(c)+'</option>').join('')+'</select></li>').join('')+'</ul><button type="button" class="glink" data-a="itemsone">Put the whole slip under one category</button></details>';
+  return h}
+function cleanItems(o){if(!Array.isArray(o.items)||!o.items.length){delete o.items;delete o.split;return o}
+  o.items=o.items.slice(0,80).map(x=>({n:String(x.n||'').slice(0,80),p:x.p==null||!isFinite(Number(x.p))?null:r2(Number(x.p)),c:SPEND.includes(x.c)?x.c:'Other'})).filter(x=>x.n);
+  const sp=splitOf(o.items,o.amount),ks=Object.keys(sp).sort((a,b)=>sp[b]-sp[a]);if(ks.length)o.cat=ks[0];if(ks.length>1)o.split=sp;else delete o.split;return o}
+let catF='';
+function reportCard(L,by,m){if(!L.length)return'';const tot=L.reduce((s,[,o])=>s+(Number(o.amount)||0),0),isNow=m===today().slice(0,7),days=isNow?parse(today()).getDate():new Date(+m.slice(0,4),+m.slice(5,7),0).getDate();
+  const last=addMonths(m+'-01',-1).slice(0,7),pb=catTot(spent(last)),lm=parse(last+'-01').toLocaleDateString(undefined,{month:'short'});
+  const shops={};for(const[,o]of L){const k=String(o.title||'Other').trim();shops[k]=(shops[k]||0)+(Number(o.amount)||0)}
+  const top=Object.entries(shops).sort((a,b)=>b[1]-a[1]).slice(0,3),ch=Object.keys({...by,...pb}).map(k=>[k,(by[k]||0)-(pb[k]||0)]).filter(([,d])=>Math.abs(d)>=1).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).slice(0,3);
+  let h='<div class="card rep"><div class="grp">'+svg('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',18)+'Month report<small>'+esc(monthName(m))+'</small></div><div class="mst"><span><b>'+esc(money(tot/days))+'</b> a day on average</span><span><b>'+L.length+'</b> slip'+(L.length===1?'':'s')+' and expenses</span></div>';
+  h+='<p class="fl">Where you spent most</p><ul class="repl">'+top.map(([k,v])=>'<li><span>'+esc(k)+'</span><b>'+esc(money(v))+'</b></li>').join('')+'</ul>';
+  if(Object.keys(pb).length&&ch.length)h+='<p class="fl">Compared with '+esc(lm)+(isNow?' (so far)':'')+'</p><ul class="repl">'+ch.map(([k,d])=>'<li><span>'+esc(k)+'</span><b class="'+(d>0?'up':'dn')+'">'+(d>0?'▲ ':'▼ ')+esc(money(Math.abs(d)))+'</b></li>').join('')+'</ul>';
+  return h+'<button type="button" class="btn lite sm" data-a="csv" style="margin-top:12px">'+svg('<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>',16)+'Download for a spreadsheet</button></div>'}
+function exportCsv(m){const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"',rows=[['Date','Shop','Category','Amount','Items'].join(',')];
+  for(const[,o]of spent(m).sort((a,b)=>String(a[1].date).localeCompare(b[1].date)))for(const[k,v]of parts(o))rows.push([q(o.date),q(o.title),q(k),r2(v).toFixed(2),q((o.items||[]).filter(x=>(o.split?x.c===k:true)).map(x=>x.n).join('; '))].join(','));
+  const u=URL.createObjectURL(new Blob(['﻿'+rows.join('\r\n')],{type:'text/csv'})),a=document.createElement('a');a.href=u;a.download='household-spending-'+m+'.csv';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(u);a.remove()},2000);toast('Saved '+(rows.length-1)+' lines for '+monthName(m),null)}
+
+/* ---------- reading a slip: Claude (inside Claude), the household's slip reader (Gemini, signed in), or this phone ---------- */
+let slipCloud=true;
+function shrinkJpeg(im,max){const s=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*s);c.height=Math.round(im.naturalHeight*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.85).split(',')[1]}
+async function cloudSlip(im){const {data,error}=await SBC.functions.invoke('read-slip',{body:{household_id:HH.id,image:shrinkJpeg(im,2000),today:today()}});
+  if(error){let code='failed';try{const j=await error.context.json();code=j.error||code}catch(e){}throw{code}}
+  if(!data||data.readable===false&&!data.total)throw{code:'unreadable'};
+  return{store:data.store,date:data.date,total:data.total,currency:data.currency,discounts:data.discounts,readable:data.readable,items:(data.items||[]).map(x=>({n:x.name,p:x.price,c:x.cat})),src:'cloud'}}
+async function claudeSlip(file,signal){const r=await sample.json('This is a photo of a shop till slip (receipt) for a household budget app. Today is '+today()+'. Read every line carefully. Reply with only JSON: {"store": shop name or null, "date": purchase date "YYYY-MM-DD" or null (slips may print DD/MM/YYYY), "total": the final amount paid as a number (TOTAL, BALANCE DUE or AMOUNT DUE; never VAT, subtotal, cash tendered, change or savings), "currency": symbol or code as printed or null, "items": every purchased line as {"name": short plain words with brand and size, abbreviations written out, "price": amount charged for that line as a number (line total for weighed items), "cat": one of '+JSON.stringify(SPEND)+'}, "discounts": total of discount or savings lines as a positive number or 0, "readable": true if the total is clearly legible}. Put discount lines in "discounts", not items. Categories: Household = cleaning and home consumables; Personal care = toiletries; Home & garden = hardware, braai wood, gas; Bills = airtime, data, prepaid electricity.',{images:[file],signal});
+  return{store:r&&r.store,date:r&&r.date,total:r&&r.total,currency:r&&r.currency,readable:r&&r.readable,items:(Array.isArray(r&&r.items)?r.items:[]).map(x=>({n:x&&x.name,p:x&&x.price,c:x&&x.cat})),src:'claude'}}
+async function onSlipPhoto(file){
+  if(!file)return;let L;try{L=await loadImage(file)}catch(e){toast('That photo could not be opened. Try another.',null);return}
+  const viaClaude=!!(sample&&canImg),viaCloud=!viaClaude&&SBMODE&&SBC&&HH&&navigator.onLine&&slipCloud;
+  sheet={c:'scan',mode:'slip',state:'busy',msg:viaClaude?'Claude is reading your slip…':viaCloud?'Reading your slip…':'Reading your slip on this phone…',img:L.u,d:{title:'',amount:'',date:today(),cat:'Groceries'},match:[],tickOff:true};drawSheet();showSheet();
+  const ctl=new AbortController();sheet.ctl=ctl;let r=null,why='';
+  try{if(viaClaude)r=await claudeSlip(file,ctl.signal);else if(viaCloud)r=await cloudSlip(L.im)}
+  catch(e){if(e&&e.code==='cancelled')return;if(e&&(e.code==='not_granted'||e.code==='images_unavailable'||e.code==='sampling_disabled'))canImg=false;if(e&&e.code==='not_configured')slipCloud=false;
+    why=e&&e.code==='limit'?'You have read a lot of slips today, so this one was read on the phone.':e&&(e.code==='rate_limited'||e.code==='busy')?'The slip reader is busy, so this one was read on the phone.':''}
+  if(!sheet||sheet.ctl!==ctl)return;
+  if(!r||!(Number(r.total)>0)&&!(r.items||[]).length){if(!navigator.onLine&&!window.Tesseract){sheet.state='result';sheet.ctl=null;sheet.note='Reading slips needs a connection the first time. Enter the total yourself.';drawSheet();return}
+    sheet.msg='Reading your slip on this phone…';drawSheet();const o=await ocrSlip(L.im);if(!sheet||sheet.ctl!==ctl)return;r=o?{...o,src:'phone'}:null}
+  if(r)applySlip(r,why);else sheet.note='The slip could not be read. Enter the total yourself, or retake the photo flat and in good light.';
+  sheet.state='result';sheet.ctl=null;drawSheet()}
+function applySlip(r,why){const tot=Number(r.total);
+  const items=(Array.isArray(r.items)?r.items:[]).filter(x=>x&&x.n).slice(0,80).map(x=>({n:String(x.n).slice(0,80),p:x.p!=null&&isFinite(Number(x.p))&&Number(x.p)!==0?r2(Number(x.p)):null,c:SPEND.includes(x.c)?x.c:guessCat(x.n)}));
+  sheet.d={title:String(r.store||'Shop').slice(0,60),amount:isFinite(tot)&&tot>0?String(r2(tot)):'',date:isDate(r.date)&&diff(r.date)<=0&&diff(r.date)>-400?r.date:today(),cat:'Groceries',items};
+  if(items.length){const sp=splitOf(items,tot>0?tot:0),k=Object.keys(sp).sort((a,b)=>sp[b]-sp[a]);if(k[0])sheet.d.cat=k[0]}
+  if(!cur&&r.currency&&String(r.currency).length<=4){cur=String(r.currency);try{localStorage.setItem('ht-cur',cur)}catch(e){}}
+  const names=items.map(x=>x.n.toLowerCase());
+  const hit=(o,it)=>{const t=String(o.title).toLowerCase();const w=t.split(/\s+/).filter(x=>x.length>2);return!!it&&(it.includes(t)||t.includes(it)||w.some(x=>it.includes(x)))};
+  sheet.match=ents('shopping').filter(([,o])=>!o.got&&names.some(it=>hit(o,it))).map(([id])=>id);
+  sheet.prices={};for(const id of sheet.match){const i=names.findIndex(it=>hit(S.shopping[id],it));if(i>=0&&items[i].p>0)sheet.prices[id]=items[i].p}
+  sheet.note=(why?why+' ':'')+(r.src==='phone'?'Read on this phone, which is not perfect. Check the total and the categories.':r.readable===false||!sheet.d.amount?'Part of the slip was hard to read. Check the total.':'Check the details, then save.')}
 /* ---------- prepaid electricity and water: tokens bought, meter readings, and an estimate of how long it lasts ---------- */
 const MK={elec:['Electricity','kWh','#f5a524'],water:['Water','kL','#38bdf8']};
 const mEnts=k=>ents('meters').filter(([,o])=>o.kind===k).sort((a,b)=>String(a[1].date).localeCompare(b[1].date)||(a[1].at||0)-(b[1].at||0));
@@ -944,7 +1037,8 @@ function fields(c,d){let h='';
   if(c==='shopping')h+=inp('title','Item',d.title,'Milk')+inp('qty','How many',d.qty,'2 L')+'<label class="fl">Aisle</label>'+chips('cat',AISLES.map(a=>[a,a]),d.cat)+priceFields(d,sheet&&(sheet.code||(sheet.id&&S.shopping[sheet.id]&&S.shopping[sheet.id].code)))+(storeOpts().length?'<label class="fl">Buy at</label>'+chips('store',[['','Any shop'],...storeOpts().map(x=>[x,x])],d.store||''):'')+(sheet?whereBlock(sheet):'');
   if(c==='bills')h+=inp('title','What',d.title,'Electricity')+inp('amount','Amount'+(cur?' ('+esc(cur)+')':''),d.amount,'0.00',AMT)+'<label class="fl">Repeats</label>'+chips('repeat',[['monthly','Monthly'],['yearly','Yearly'],['once','Once']],d.repeat)+dateField('due',d.due,'Due');
   if(c==='members')h+=inp('title','Name',d.title,'e.g. Sam')+'<label class="fl">Role</label>'+chips('role',ROLES.map(r=>[r,r]),d.role)+'<label class="fl">Colour</label><div class="chips">'+SWATCH.map(([v,n])=>'<button type="button" class="sw'+(v===d.color?' on':'')+'" style="background:'+v+'" data-a="chip" data-k="color" data-v="'+v+'" aria-label="'+n+'"></button>').join('')+'</div>';
-  if(c==='expenses')h+=inp('title','Where',d.title,'Store name')+inp('amount','Total'+(cur?' ('+esc(cur)+')':''),d.amount,'0.00',AMT)+dateField('date',d.date,'Date',true)+'<label class="fl">Category</label>'+chips('cat',SPEND.map(a=>[a,a]),d.cat);
+  if(c==='members')h+=memberTools(sheet&&sheet.c==='members'?sheet.id:null,d);
+  if(c==='expenses')h+=inp('title','Where',d.title,'Store name')+inp('amount','Total'+(cur?' ('+esc(cur)+')':''),d.amount,'0.00',AMT)+dateField('date',d.date,'Date',true)+itemsBlock(d);
   if(c==='upkeep')h+=inp('title','What',d.title,'Service the geyser')+'<label class="fl">Every</label>'+chips('every',[[1,'Month'],[3,'3 months'],[6,'6 months'],[12,'Year']],d.every)+'<input class="ln" name="every" type="number" min="1" step="1" inputmode="numeric" value="'+esc(d.every)+'" aria-label="Every how many months"><label class="fl" for="f-last">Last done</label><input class="ln" id="f-last" type="date" name="last" value="'+esc(d.last)+'">';
   if(sheet&&sheet.id&&sheet.c===c){if(c==='upkeep')h+=photoBlock(sheet.id);if(c==='chores')h+=swapBtn(sheet.id);if(['chores','bills','upkeep'].includes(c))h+=calBlock(c,sheet.id)}
   return h}
@@ -965,6 +1059,7 @@ function drawSheet(){
 }
 function clean(c,d){const o={...d};o.title=String(o.title||'').trim();
   if(c==='bills'||c==='expenses')o.amount=Math.max(0,Math.round((Number(o.amount)||0)*100)/100);
+  if(c==='expenses'){delete o.open;cleanItems(o)}
   if(c==='upkeep')o.every=Math.max(1,Math.round(Number(o.every)||6));
   if(c==='chores'){o.who=String(o.who||'').trim();delete o.myname}
   if(c==='shopping'){delete o.price;delete o.shop;o.store=String(o.store||'').trim().slice(0,40);if(!o.store)delete o.store}
@@ -1000,7 +1095,7 @@ function submitSheet(){
   if(c==='chores'&&id&&o.due>=today())o.done=false;
   if(c==='members'){if(ents('members').some(([i,x])=>i!==id&&String(x.title).toLowerCase()===o.title.toLowerCase())){$('err').textContent='There is already a member called '+o.title+'.';return}
     const old=id&&S.members[id]&&S.members[id].title;if(old&&old!==o.title)for(const[i,x]of ents('chores'))if(x.who===old)save('chores',i,{...x,who:o.title},true)}
-  save(c,nid,o);buzz();closeSheet();if(c==='expenses')pn+=budgetWarn(SPEND.includes(o.cat)?o.cat:'Other');toast((id?'Saved':KIND[c]+' added')+pn,id?null:()=>remove(c,nid));
+  save(c,nid,o);if(c==='members')syncRole(o);buzz();closeSheet();if(c==='expenses')pn+=parts(o).map(([k])=>budgetWarn(k)).join('');toast((id?'Saved':KIND[c]+' added')+pn,id?null:()=>remove(c,nid));
 }
 
 /* ---------- shops: the ones you prefer (this phone), the one each item should be bought at (shared) ---------- */
@@ -1162,32 +1257,6 @@ async function onBarPhoto(file,pre){
   }else sheet.note=sheet.code?'New barcode. Type the name once and it will be remembered for next time.':'The barcode could not be read. Try again closer, in good light, or type the item.';
   if(!sheet)return;sheet.state='result';sheet.ctl=null;drawSheet();if(!sheet.d.title){const t=$('f-title');t&&t.focus()}
 }
-async function onSlipPhoto(file){
-  if(!file)return;let L;try{L=await loadImage(file)}catch(e){toast('That photo could not be opened. Try another.',null);return}
-  sheet={c:'scan',mode:'slip',state:'busy',msg:(sample&&canImg?'Claude is reading your slip…':'Reading your slip…'),img:L.u,d:{title:'',amount:'',date:today(),cat:'Groceries'},match:[],tickOff:true};drawSheet();showSheet();
-  if(!(sample&&canImg)){if(!navigator.onLine&&!window.Tesseract){sheet.state='result';sheet.note='Reading slips needs a connection the first time. Enter the total yourself.';drawSheet();return}
-    sheet.msg='Reading your slip on this phone…';drawSheet();const r=await ocrSlip(file);if(!sheet||sheet.img!==L.u)return;
-    if(r){sheet.d={title:r.store||'Shop',amount:r.total?String(r.total):'',date:r.date||today(),cat:'Groceries'};const low=r.text.toLowerCase();
-      const ws=o=>String(o.title).toLowerCase().split(/\s+/).filter(x=>x.length>3);sheet.match=ents('shopping').filter(([,o])=>!o.got&&ws(o).some(w=>low.includes(w))).map(([id])=>id);
-      sheet.prices={};for(const id of sheet.match){const l=r.lines.find(x=>ws(S.shopping[id]).some(w=>x.toLowerCase().includes(w))&&lineNum(x));if(l)sheet.prices[id]=toPrice(lineNum(l))}
-      sheet.note=r.total?'Check the total, then save. Phone reading is not perfect.':'The total was hard to read. Type it in.'}
-    else sheet.note='The slip could not be read. Enter the total yourself.';
-    sheet.state='result';drawSheet();return}
-  const ctl=new AbortController();sheet.ctl=ctl;
-  try{const r=await sample.json('This is a photo of a shop receipt (till slip). Read it carefully. Today is '+today()+'. Reply with only JSON: {"store": store name or null, "date": purchase date as "YYYY-MM-DD" or null, "total": the final amount paid as a number (after discounts, including tax; ignore change given and cash tendered) or null, "currency": symbol or code as printed or null, "category": one of '+JSON.stringify(SPEND.filter(x=>x!=='Bills'))+', "items": up to 40 purchased items as objects {"name": the item rewritten in plain words (e.g. "Full cream milk"), "price": the price paid for that line as a number or null}, "readable": true if the total is clearly legible}.',{images:[file],signal:ctl.signal});
-    if(!sheet||sheet.ctl!==ctl)return;
-    const tot=Number(r&&r.total);
-    sheet.d={title:String(r&&r.store||'Shop').slice(0,60),amount:isFinite(tot)&&tot>0?String(Math.round(tot*100)/100):'',date:isDate(r&&r.date)&&diff(r.date)<=0?r.date:today(),cat:SPEND.includes(r&&r.category)?r.category:'Groceries'};
-    if(!cur&&r&&r.currency&&String(r.currency).length<=4){cur=String(r.currency);try{localStorage.setItem('ht-cur',cur)}catch(e){}}
-    const raw=Array.isArray(r&&r.items)?r.items.slice(0,60):[],items=raw.map(x=>String(x&&typeof x==='object'?x.name||'':x).toLowerCase());
-    const hit=(o,it)=>{const t=String(o.title).toLowerCase();const w=t.split(/\s+/).filter(x=>x.length>2);return!!it&&(it.includes(t)||t.includes(it)||w.some(x=>it.includes(x)))};
-    sheet.match=ents('shopping').filter(([,o])=>!o.got&&items.some(it=>hit(o,it))).map(([id])=>id);
-    sheet.prices={};for(const id of sheet.match){const i=items.findIndex(it=>hit(S.shopping[id],it)),pv=i>=0&&raw[i]&&typeof raw[i]==='object'?toPrice(raw[i].price):0;if(pv)sheet.prices[id]=pv}
-    sheet.note=r&&r.readable===false||!sheet.d.amount?'Part of the slip was hard to read. Check the total.':'Check the details, then save.';
-  }catch(e){if(e&&e.code==='cancelled')return;if(e&&(e.code==='not_granted'||e.code==='images_unavailable'||e.code==='sampling_disabled'))canImg=false;
-    sheet.note=e&&e.code==='rate_limited'?'Claude is busy right now. Enter the total yourself or try again later.':'The slip could not be read. Enter the total yourself, or retake the photo flat and in good light.'}
-  if(!sheet)return;sheet.state='result';sheet.ctl=null;drawSheet();
-}
 const OFHOSTS=['world.openfoodfacts.org','world.openbeautyfacts.org','world.openproductsfacts.org','world.openpetfoodfacts.org'];
 async function offOne(host,code,signal){const r=await fetch('https://'+host+'/api/v2/product/'+encodeURIComponent(code)+'.json?fields=product_name,product_name_en,generic_name,brands,quantity,categories_tags,stores',{signal});
   const j=await r.json();const p=j&&j.status===1&&j.product;if(!p)throw 0;p.product_name=p.product_name||p.product_name_en||p.generic_name;if(!p.product_name)throw 0;if(host.includes('beauty'))p.categories_tags=['hygiene',...(p.categories_tags||[])];return p}
@@ -1198,15 +1267,34 @@ async function offLookup(code){try{const ctl=new AbortController(),t=setTimeout(
   return{title:[String(p.brands||'').split(',')[0].trim(),p.product_name].filter(Boolean).join(' ').slice(0,80),qty:String(p.quantity||'').slice(0,30),cat,stores:String(p.stores||'').split(',').map(x=>x.trim()).filter(Boolean).slice(0,5)}}catch(e){return null}}
 const lineNum=l=>{const m=String(l).replace(/,(\d{2})\b/g,'.$1').match(/(\d{1,3}(?:[ ,]\d{3})*|\d+)\.\d{2}(?!\d)/g);return m?Number(m[m.length-1].replace(/[ ,]/g,'')):null};
 const TESS='https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/dist/tesseract.min.js';
-async function ocrSlip(file){try{if(!window.Tesseract)await loadScript(TESS);
-  const {data}=await Tesseract.recognize(file,'eng');const text=String(data&&data.text||'');if(!text.trim())return null;
-  const lines=text.split('\n').map(x=>x.trim()).filter(Boolean),num=lineNum;
-  let total=null;for(const l of lines){if(/sub\s*-?total|vat|tax|change|cash|tendered|saving/i.test(l))continue;if(/total|amount\s+due|balance\s+due|to\s+pay|payable/i.test(l)){const n=num(l);if(n)total=n}}
+function slipCanvas(im){const w0=im.naturalWidth,h0=im.naturalHeight,s=Math.min(2.5,Math.max(1,1600/Math.min(w0,h0||w0)),3000/Math.max(w0,h0)),c=document.createElement('canvas');c.width=Math.round(w0*s);c.height=Math.round(h0*s);
+  const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,c.width,c.height);const d=x.getImageData(0,0,c.width,c.height),p=d.data;let lo=255,hi=0;const g=new Uint8ClampedArray(p.length/4);
+  for(let i=0,j=0;i<p.length;i+=4,j++){const v=(p[i]*.3+p[i+1]*.59+p[i+2]*.11)|0;g[j]=v}const hist=new Array(256).fill(0);for(const v of g)hist[v]++;let acc=0,n=g.length;for(let v=0;v<256;v++){acc+=hist[v];if(acc>n*.02){lo=v;break}}acc=0;for(let v=255;v>=0;v--){acc+=hist[v];if(acc>n*.02){hi=v;break}}
+  const k=255/Math.max(1,hi-lo);for(let i=0,j=0;i<p.length;i+=4,j++){const v=Math.max(0,Math.min(255,(g[j]-lo)*k));p[i]=p[i+1]=p[i+2]=v}x.putImageData(d,0,0);return c}
+const SKIP=/sub\s*-?total|\bvat\b|\btax\b|change|cash|tendered|saving|card|visa|master|approved|balance|total|amount\s+due|to\s+pay|payable|rounding|points|loyalty|tel\b|items?\s*\d/i;
+async function ocrSlip(im){try{if(!window.Tesseract)await loadScript(TESS);
+  const {data}=await Tesseract.recognize(slipCanvas(im),'eng');return parseSlipText(String(data&&data.text||''))}catch(e){return null}}
+function parseSlipText(text){if(!text.trim())return null;
+  const lines=text.split('\n').map(x=>x.replace(/(\d)\s+([.,]\d{2})(?!\d)/g,'$1$2').replace(/(\d)[.,]\s+(\d{2})(?!\d)/g,'$1.$2').trim()).filter(Boolean),num=lineNum;
+  let tl=null,pay=null,tend=null,chg=0,disc=0;
+  for(const l of lines){const n=num(l);if(n===null)continue;
+    if(/sub\s*-?total|\bvat\b|\btax\b/i.test(l))continue;
+    if(/saving|discount|promo/i.test(l)&&!/you saved/i.test(l)){disc+=Math.abs(n);continue}
+    if(/change/i.test(l)){chg=n;continue}
+    if(/\b(card|visa|master|debit|credit|eft|snapscan|zapper)\b/i.test(l)&&!/\*{3}|approved/i.test(l)){pay=n;continue}
+    if(/cash|tendered/i.test(l)){tend=n;continue}
+    if(/\btotal|amount\s+due|balance|to\s+pay|payable/i.test(l))tl=n}
+  const PR=/(-?)(\d{1,3}(?:,\d{3})+|\d+)[.,](\d{2})\s*[A-Z*#]?\s*$/;
+  const items=[];for(const l of lines){if(SKIP.test(l))continue;const m=l.match(PR);if(!m||m[1])continue;const p=Number(m[2].replace(/,/g,'')+'.'+m[3]);if(!(p>0)||p>=100000)continue;
+    const n=l.replace(PR,'').replace(/\d+([.,]\d+)?\s*(kg)?\s*@\s*[\d.,]+/i,'').replace(/[^A-Za-z0-9 &'./-]/g,' ').replace(/\s+/g,' ').trim();
+    if(!/[A-Za-z]{3,}/.test(n))continue;items.push({n:n.slice(0,60),p,c:guessCat(n)})}
+  const isum=r2(items.reduce((a,x)=>a+x.p,0)-disc),cands=[tl,pay,tend!==null?r2(tend-chg):null].filter(x=>x&&x>0&&x<100000);
+  let total=null;if(cands.length){total=isum>0?cands.slice().sort((a,b)=>Math.abs(a-isum)-Math.abs(b-isum))[0]:(tl||cands[0]);if(tl&&pay&&Math.abs(tl-pay)<0.01)total=tl}
   if(!total){const all=lines.map(num).filter(n=>n&&n<100000);if(all.length)total=Math.max(...all)}
   const dm=text.match(/(20\d{2})[-\/.](\d{1,2})[-\/.](\d{1,2})|(\d{1,2})[-\/.](\d{1,2})[-\/.](20\d{2})/);let date=null;
   if(dm){const d=dm[1]?dm[1]+'-'+pad(dm[2])+'-'+pad(dm[3]):dm[6]+'-'+pad(dm[5])+'-'+pad(dm[4]);if(isDate(d)&&diff(d)<=0&&diff(d)>-400)date=d}
   const store=(lines.find(l=>/[A-Za-z]{3,}/.test(l)&&!/tax|invoice|receipt|tel|vat|www/i.test(l))||'Shop').replace(/[^A-Za-z0-9 &'.-]/g,'').trim().slice(0,40);
-  return{total:total?Math.round(total*100)/100:null,date,store,text,lines}}catch(e){return null}}
+  return{total:total?r2(total):null,date,store,text,lines,items:items.slice(0,60)}}
 function drawScan(){
   const s=sheet;if(s.mode==='live')return drawLive();const bar=s.mode==='bar';let h='<div class="grab"></div><h2>Scan <b>'+(bar?'barcode':'slip')+'</b></h2>';
   h+='<div class="shot"><img src="'+esc(s.img)+'" alt="Your photo"><div style="flex:1">'+(s.state==='busy'?'<b>'+esc(s.msg)+'</b><small>'+(bar?'Hold on a second.':'This can take up to a minute.')+'</small>':'<b>'+(bar?(s.code?'Barcode <span class="code">'+esc(s.code)+'</span>':'No barcode read'):'Slip read')+'</b><small>'+esc(s.note||'')+'</small>')+'</div>'+(s.state==='busy'?'<span class="spin" aria-hidden="true"></span>':'')+'</div>';
@@ -1302,7 +1390,7 @@ function saveScan(){
   const id=uid(),ticked=s.tickOff?s.match.filter(i=>S.shopping[i]):[],prev=ticked.map(i=>[i,{...S.shopping[i]}]);
   save('expenses',id,{...o,source:'slip',created:Date.now()});let np=0;for(const[i,pv]of Object.entries(s.prices||{}))if(S.shopping[i]&&recordPrice(S.shopping[i].code,S.shopping[i].title,pv,o.title,o.date))np++;for(const[i,x]of prev)save('shopping',i,{...x,got:true},true);
   spM=String(o.date).slice(0,7);closeSheet();buzz();render();
-  toast('Saved '+money(o.amount)+(ticked.length?' · ticked '+ticked.length:'')+(np?' · '+np+' price'+(np>1?'s':''):'')+budgetWarn(SPEND.includes(o.cat)?o.cat:'Other'),()=>{remove('expenses',id);for(const[i,x]of prev)save('shopping',i,x)});
+  toast('Saved '+money(o.amount)+(ticked.length?' · ticked '+ticked.length:'')+(np?' · '+np+' price'+(np>1?'s':''):'')+parts(o).map(([k])=>budgetWarn(k)).join(''),()=>{remove('expenses',id);for(const[i,x]of prev)save('shopping',i,x)});
 }
 
 
@@ -1337,6 +1425,7 @@ function hdr(){const m=myMember(),b=$('meBtn');
   if(ME.id&&ME.avatarUrl)b.innerHTML='<img alt="" src="'+esc(ME.avatarUrl)+'">';
   else{const n=myName();b.innerHTML=n?esc(n[0].toUpperCase()):svg('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',22,2);if(m){b.style.background=m[1].color;b.style.color=inkOn(m[1].color)}}}
 function vMe(){
+  if(SBMODE&&ME.isOwner&&!ROLEMAP)loadRoles();
   if(SBMODE&&ME.isOwner&&!invCode&&SBC&&!vMe.asked){vMe.asked=true;SBC.from('household_invites').select('code,expires_at').eq('household_id',HH.id).gt('expires_at',new Date().toISOString()).limit(1).then(({data})=>{if(data&&data[0]){invCode=data[0].code;if(tab==='people')render()}})}
   const m=myMember(),nm=myName(),mon=today().slice(0,7),M=members(),mg=canManage()&&writable;
   const mine=ents('chores').filter(([,o])=>nm&&o.who===nm),open_=mine.filter(([,o])=>!o.done).length,ticked=mine.filter(([,o])=>String(o.lastDone||'').slice(0,7)===mon).length;
@@ -1391,6 +1480,12 @@ document.addEventListener('click',e=>{
   if(helperOn()&&!HOK.has(a)&&!(a==='chip'&&sheet&&sheet.c==='hunlock'))return;
   if(a==='done')complete(c,id,b);
   else if(a==='sseg'){sseg=b.dataset.s;render()}
+  else if(a==='catf'){catF=catF===b.dataset.v?'':b.dataset.v;render()}
+  else if(a==='csv')exportCsv(spM);
+  else if(a==='itemsone'){if(!sheet||!sheet.d.items)return;const k=sheet.d.cat||'Groceries';sheet.d.items=sheet.d.items.map(x=>({...x,c:k}));sheet.d.open=1;drawSheet()}
+  else if(a==='hinv')helperInvite();
+  else if(a==='hinvshare')shareHelperCode();
+
   else if(a==='mweek'){mW+=Number(b.dataset.v)||0;render()}
   else if(a==='meal')openMeal(b.dataset.v);
   else if(a==='mealrec'){const r=S.recipes[id];if(!r||!sheet)return;if(sheet.d.recipe===id)sheet.d.recipe='';else{sheet.d.recipe=id;sheet.d.title=r.title;sheet.d.ingr=(r.ingr||[]).join('\n')}drawSheet()}
@@ -1491,7 +1586,7 @@ document.addEventListener('click',e=>{
 for(const[i,f]of[['picPhoto',addPhoto],['camBar',onBarPhoto],['picBar',onBarPhoto],['camSlip',onSlipPhoto],['picSlip',onSlipPhoto]])$(i).addEventListener('change',e=>f(e.target.files&&e.target.files[0]));
 $('sheet').addEventListener('input',e=>{const ck=e.target.dataset&&e.target.dataset.ck;if(ck&&hexOk(e.target.value)){setColor(ck,e.target.value.toLowerCase());const x=$('cx-'+ck);if(x)x.textContent=e.target.value;return}
   const n=e.target.name;if(sheet&&sheet.d&&n){if(n==='txt'){sheet.d.txt=e.target.value;return}sheet.d[n]=e.target.type==='checkbox'?(e.target.checked?'1':''):e.target.value;if(n==='price'){const dl=$('deal');if(dl)dl.textContent=dealText()}for(const ch of $('sheet').querySelectorAll('.chip[data-k="'+n+'"]'))ch.classList.toggle('on',ch.dataset.v===String(e.target.value))}});
-$('sheet').addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.ck&&sheet&&sheet.c==='theme')drawSheet()});
+$('sheet').addEventListener('change',e=>{const ii=e.target.dataset&&e.target.dataset.ii;if(ii!=null&&sheet&&sheet.d.items&&sheet.d.items[ii]){const st=$('sheet').scrollTop;sheet.d.items[ii]={...sheet.d.items[ii],c:e.target.value};sheet.d.open=1;drawSheet();$('sheet').scrollTop=st;return}if(e.target.dataset&&e.target.dataset.ck&&sheet&&sheet.c==='theme')drawSheet()});
 $('sheet').addEventListener('submit',e=>{e.preventDefault();submitSheet()});
 document.addEventListener('submit',e=>{if(e.target.id==='askme'){e.preventDefault();const n=e.target.n.value.trim();if(n){addMe(n);toast('Welcome, '+n,null)}return}
   if(e.target.id==='addstore'){e.preventDefault();const v=e.target.st.value.trim().slice(0,40);if(v&&!myStores.some(x=>x.toLowerCase()===v.toLowerCase())){setStores([...myStores,v]);render()}return}
@@ -1596,9 +1691,9 @@ async function startSB(){SBMODE=true;gate(true);drawGate();
   if(gs.recover){gs.step='newpw';drawGate();return}
   await afterLogin(ses.user)}
 async function afterLogin(u){setMe(u);hdr();showSplash();gs.step='loading';gs.err='';drawGate();
-  let r;try{r=await SBC.from('household_members').select('household_id, households(id,name,owner)').eq('user_id',u.id)}catch(e){r={error:e}}
+  let r;try{r=await SBC.from('household_members').select('household_id, role, households(id,name,owner)').eq('user_id',u.id)}catch(e){r={error:e}}
   if(r.error){if(offlineStart())return;gs.step='login';gerr('Could not reach the server. Check your connection and try again.');return}
-  let list=(r.data||[]).map(x=>x.households).filter(Boolean);
+  let list=(r.data||[]).filter(x=>x.households).map(x=>({...x.households,role:x.role||'member'}));
   if(gs.join&&!list.length){const j=await SBC.rpc('join_household',{invite:gs.join});clearJoin();
     if(j.error){gs.step='house';gerr('That invite code did not work. It may have expired. Ask for a new one.');return}
     return afterLogin(u)}
@@ -1608,7 +1703,7 @@ async function afterLogin(u){setMe(u);hdr();showSplash();gs.step='loading';gs.er
   if(!HH){gs.step='house';gs.busy=false;drawGate();return}
   enter()}
 function clearJoin(){gs.join='';try{sessionStorage.removeItem('ht-join')}catch(e){}}
-function enter(){ME.isOwner=HH.owner===ME.id;NS='-'+HH.id;loadOutbox();
+function enter(){ME.isOwner=HH.owner===ME.id;ME.role=HH.role||'member';NS='-'+HH.id;loadOutbox();
   try{localStorage.setItem('ht-hh',HH.id);localStorage.setItem('ht-hhinfo',JSON.stringify(HH))}catch(e){}
   db=sbDb(HH.id);writable=true;gate(false);status('');hdr();render();subscribeAll();
   if(SBC)SBC.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT')location.reload()})}

@@ -7,6 +7,15 @@ Versions follow MAJOR.MINOR.PATCH:
 
 Every release before this one is kept on GitHub as a `backup/vX.Y.Z` branch, so the app can be rolled back.
 
+## 2.1.0
+- Helper accounts: in People, open a person who is not on the app yet and tap "Make a helper invite code". Their sign-in only shows their own jobs (plus jobs for anyone) and the shopping list. The database itself blocks them from money, bills, upkeep, meals, photos, activity and other people's chores, and they can only tick chores off, not change or delete them. Helpers do not get household notifications.
+- To change someone already on the app: set their role to Helper (limited) or anything else (full access) and save.
+- Better slip reading when signed in: slips are read by the household's slip reader (Gemini) instead of only on the phone. Up to 40 slips a day per person.
+- Every item on a slip gets its own category, so one slip can be split, e.g. groceries, cleaning, toiletries, nappies, pet food. Tap the items list to change a category, or put the whole slip under one category.
+- More categories: Personal care, Baby & kids, Pets, Alcohol, Clothing, Home & garden and Entertainment, alongside the existing ones.
+- Spending: tap a category to see only those purchases, a Month report (average a day, where you spent most, changes against last month) and "Download for a spreadsheet" (CSV).
+- Reading on the phone (when the slip reader is not available) is more accurate: the photo is cleaned up first, the total is checked against the card or cash line and the items, and each item is sorted into a category.
+
 ## 2.0.0
 - Meal planner (Shop → Meals): plan dinner for the next 7 days, choose who cooks, and add every missing ingredient to the shopping list in one tap. Items already on the list are skipped, and each one shows which meal it is for.
 - Recipes: save meals you cook often with their ingredients and notes. Pick one when planning a day, or plan it straight from the recipe.
