@@ -7,6 +7,13 @@ Versions follow MAJOR.MINOR.PATCH:
 
 Every release before this one is kept on GitHub as a `backup/vX.Y.Z` branch, so the app can be rolled back.
 
+## 3.0.0
+- Choose your language: People → Appearance → Language, or at the bottom of the sign-in screen. English, Afrikaans, isiZulu, isiXhosa, Português and Français.
+- The whole app switches: buttons, messages, categories, dates and month names. Your own lists, names and notes stay as you typed them.
+- Recipe help and dinner ideas answer in the language you picked.
+- Categories are still saved in English underneath, so budgets, reports and the spreadsheet download keep working when people in one household use different languages.
+- The translations were made by AI and have not yet been checked by fluent speakers. Tell us if a word sounds wrong. A few rare messages may still show in English. More South African languages (Sesotho, Setswana, Sepedi, Xitsonga, Tshivenda, siSwati, isiNdebele) can be added later.
+
 ## 2.2.0
 - Import a recipe (Shop → Meals → Import a recipe): paste a link to a recipe website or social media post, paste the post's text, or add a screenshot. The app lists the ingredients and splits them into "Need to buy", "Already in the house" and "Basics you probably have".
 - Nothing is added to the shopping list until you tick what you will buy and confirm "Yes, add them". You can also save it as a recipe and plan it for a day.

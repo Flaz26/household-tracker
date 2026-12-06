@@ -378,9 +378,11 @@ span.rb{display:block;flex:1;min-width:0}
 .ckb{width:28px;height:28px;flex:none;border-radius:9px;border:2px solid var(--line);background:none;display:grid;place-items:center;color:var(--lime-ink);cursor:pointer}.on>.ckb,.ckb[aria-pressed=true]{background:var(--lime);border-color:var(--lime)}.ckb svg{width:16px;height:16px}
 .stp2{margin:6px 0 0;padding-left:20px}.stp2 li{margin:0 0 6px;line-height:1.45}
 .idea{background:var(--p2);border-radius:18px;padding:14px;margin:0 0 10px}.idea.off{opacity:.5}.ih{display:flex;gap:12px;align-items:flex-start}.ih b{display:block;font-size:16px}.ih small{color:var(--mute)}.idea .need{margin:8px 0;font-size:14px}.idea .btn{margin-top:6px}
+.lng{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px}.lng span{display:flex;align-items:center;gap:8px;font-weight:600}.lng select{font:inherit;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:inherit;max-width:60%}
+.glang{margin-top:18px}.glang .lng{margin:0}
 </style></head><body>
 <div id="splash" role="status" aria-label="Loading"><div class="sp-in"><div class="sp-logo"><span class="sp-ring"></span><span class="sp-ring r2"></span><svg viewBox="2 2.5 20 20" width="58" height="58" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path class="sp-house" pathLength="1" d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/><path class="sp-door" pathLength="1" d="M9 21v-6h6v6"/></svg></div>
-<p class="sp-name">Household <b>Tracker</b></p><p class="sp-hh" id="sp-hh"></p><div class="sp-dots" aria-hidden="true"><i></i><i></i><i></i></div></div></div>
+<p class="sp-name" translate="no">Household <b>Tracker</b></p><p class="sp-hh" id="sp-hh"></p><div class="sp-dots" aria-hidden="true"><i></i><i></i><i></i></div></div></div>
 <script>try{var h=JSON.parse(localStorage.getItem('ht-hhinfo')||'null'),n=((h&&h.name)||localStorage.getItem('ht-hhname')||'').trim().replace(/^the\s+/i,'').replace(/\s+(household|family|home|house)$/i,'');if(n&&!/^(our household|household|my household|our)$/i.test(n))document.getElementById('sp-hh').textContent='The '+n+' household'}catch(e){}</script>
 <div class="app">
   <header class="hd" id="hd"><div class="hrow"><p class="hello" id="hello">Hello</p><div class="hbtns"><button type="button" class="ib bell" id="bellBtn" data-a="activity" aria-label="Household activity"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="bdg" id="bellN" hidden></span></button><button type="button" class="ib" id="modeBtn" data-a="cycle"></button><a class="meb" href="#people" id="meBtn" aria-label="You and your household"></a></div></div><h1 id="hhTitle">Your <b>Household</b></h1></header>
@@ -401,7 +403,7 @@ span.rb{display:block;flex:1;min-width:0}
 <script>
 {
 /* ---------- updates: version.txt on the site names the newest version; when it differs, offer a refresh ---------- */
-const APPV='2.2.0';let updShown=false;
+const APPV='3.0.0';let updShown=false;
 async function checkUpdate(){if(updShown||location.protocol!=='https:'||!navigator.onLine||window.claude)return;
   try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();
     if(/^[0-9][0-9.\-]{3,30}$/.test(v)&&v!==APPV){updShown=true;$('upd').hidden=false}}catch(e){}}
@@ -419,14 +421,14 @@ const addDays=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return fmt(d)};
 const addMonths=(s,n)=>{const d=parse(s),day=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+n);const last=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();d.setDate(Math.min(day,last));return fmt(d)};
 const step=(s,r)=>r==='daily'?addDays(s,1):r==='weekly'?addDays(s,7):r==='monthly'?addMonths(s,1):r==='yearly'?addMonths(s,12):s;
 const diff=s=>Math.round((parse(s)-parse(today()))/864e5);
-const nice=s=>parse(s).toLocaleDateString(undefined,{day:'numeric',month:'short'});
-const monthName=m=>parse(m+'-01').toLocaleDateString(undefined,{month:'long',year:'numeric'});
+const nice=s=>parse(s).toLocaleDateString(LOC,{day:'numeric',month:'short'});
+const monthName=m=>parse(m+'-01').toLocaleDateString(LOC,{month:'long',year:'numeric'});
 const when=s=>{const n=diff(s);if(n<0)return[n===-1?'1 day late':(-n)+' days late','late'];if(n===0)return['Today','today'];if(n===1)return['Tomorrow',''];if(n<7)return['In '+n+' days',''];return[nice(s),'']};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const cap=s=>s?s[0].toUpperCase()+s.slice(1):'';
 const isDate=s=>/^\d{4}-\d{2}-\d{2}$/.test(String(s||''));
 let cur='';try{cur=localStorage.getItem('ht-cur')||''}catch(e){}
-const money=n=>(cur?cur+' ':'')+(Number(n)||0).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+const money=n=>(cur?cur+' ':'')+(Number(n)||0).toLocaleString(LOC,{minimumFractionDigits:2,maximumFractionDigits:2});
 const AISLES=['Fruit & veg','Dairy & eggs','Meat & fish','Bakery','Pantry','Frozen','Drinks','Household','Personal care','Other'];
 const SPEND=['Groceries','Household','Personal care','Health','Baby & kids','Pets','Alcohol','Eating out','Fuel','Clothing','Home & garden','Entertainment','Bills','Other'];
 const KIND={chores:'Chore',shopping:'Item',bills:'Bill',upkeep:'Upkeep',expenses:'Expense',members:'Member'};
@@ -435,6 +437,47 @@ const SWATCH=[['#aeff03','Lime'],['#7c4dff','Violet'],['#12d6b0','Teal'],['#e828
 const inkOn=c=>/^#[0-9a-f]{6}$/i.test(String(c))?(inkFor(String(c))==='#0d0d0d'?'#0d0d0d':'#ffffff'):'#ffffff';
 const ZX='https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js';
 const svg=(p,w=18,sw=2.2)=>'<svg width="'+w+'" height="'+w+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+sw+'" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>';
+/* ---------- languages: the English text on screen is swapped for the chosen language as it appears ---------- */
+const LANGS=[['en','English','English'],['af','Afrikaans','Afrikaans'],['zu','isiZulu','isiZulu'],['xh','isiXhosa','isiXhosa'],['pt','Português','Portuguese'],['fr','Français','French']];
+let LANG=(()=>{try{const l=localStorage.getItem('ht-lang');return LANGS.some(x=>x[0]===l)?l:'en'}catch(e){return'en'}})();
+const LANGNAME=(LANGS.find(x=>x[0]===LANG)||LANGS[0])[2];
+const LOC=LANG==='en'?undefined:LANG==='pt'||LANG==='fr'?LANG:LANG+'-ZA';
+let TRX=null;
+// Some phones have no date names for isiZulu or isiXhosa: then format in English and swap each word from the dictionary.
+if(LOC&&!(Intl.DateTimeFormat.supportedLocalesOf||(()=>[1]))([LOC]).length){const dl=Date.prototype.toLocaleDateString;Date.prototype.toLocaleDateString=function(l,o){if(l!==LOC)return dl.call(this,l,o);return dl.call(this,'en-GB',o).replace(/[A-Za-z]+/g,w=>TRX&&TRX.ex.get('@'+w)||w)}}
+function setDict(d){if(!d||typeof d!=='object'){TRX=null;return}const ex=new Map(),bk={},any=[];
+  for(const[k,v]of Object.entries(d)){if(typeof v!=='string'||!v)continue;if(!/\{\d+\}/.test(k)){ex.set(k,v);continue}
+    const ord=[],src='^'+k.split(/(\{\d+\})/).map(p=>{const m=p.match(/^\{(\d+)\}$/);if(m){ord.push(+m[1]);return'(.+?)'}return p.replace(/[.*+?^$()|[\]\\{}]/g,'\\$&')}).join('')+'$',lit=k.replace(/\{\d+\}/g,'');
+    const t={re:new RegExp(src),ord,v,w:lit.length},h=/^\{\d+\}/.test(k)?'':k.slice(0,3).toLowerCase();(h?(bk[h]=bk[h]||[]):any).push(t)}
+  for(const L of[...Object.values(bk),any])L.sort((a,b)=>b.w-a.w);TRX={ex,bk,any}}
+function tr(s){if(!TRX||!s)return s;const m=String(s).match(/^(\s*)([\s\S]*?)(\s*)$/),t=m[2];if(!t||!/[A-Za-z]/.test(t))return s;
+  let r=TRX.ex.get(t);if(r===undefined){const L=[...(TRX.bk[t.slice(0,3).toLowerCase()]||[]),...TRX.any];for(const x of L){const g=t.match(x.re);if(g){r=x.v.replace(/\{(\d+)\}/g,(_,i)=>{const j=x.ord.indexOf(+i);return j>=0?g[j+1]:''});break}}}
+  return r===undefined?s:m[1]+r+m[3]}
+const TRA=['placeholder','aria-label','title','alt'];
+function trNode(n){if(!TRX||!n)return;if(n.nodeType===3){const p=n.parentElement;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.tagName)||p.closest('[translate=no]'))return;if(n.__tr===n.nodeValue)return;const v=tr(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v;n.__tr=v;return}
+  if(n.nodeType!==1||n.closest&&n.closest('[translate=no]'))return;
+  if(/^H[12]$/.test(n.tagName))trHead(n);
+  for(const a of TRA)if(n.hasAttribute(a)){const o=n.getAttribute(a),k='__tr_'+a;if(n[k]!==o){const v=tr(o);if(v!==o)n.setAttribute(a,v);n[k]=v}}
+  if(/^(SCRIPT|STYLE)$/.test(n.tagName))return;for(const c of n.childNodes)trNode(c)}
+// A heading like "Your <b>Household</b>" is translated as one phrase, so each language can put the words in its own order.
+function trHead(n){const a=n.firstChild,b=a&&a.nextSibling,t=b&&b.firstChild;
+  if(!a||a.nodeType!==3||!b||b.nodeType!==1||b.tagName!=='B'||!t||t.nodeType!==3||b.childNodes.length!==1)return;
+  if(a.__tr===a.nodeValue&&t.__tr===t.nodeValue)return;
+  const k=a.nodeValue.trim()+' <b>'+t.nodeValue.trim()+'</b>',v=tr(k);if(v===k)return;
+  const m=v.match(/^([^<]*)<b>([^<]*)<\/b>([^<]*)$/);if(!m)return;
+  a.nodeValue=m[1];t.nodeValue=m[2];a.__tr=a.nodeValue;t.__tr=t.nodeValue;
+  const nx=b.nextSibling;if(m[3]&&!(nx&&nx.__head)){const x=document.createTextNode(m[3]);x.__tr=m[3];x.__head=1;b.after(x)}}
+let trObs=null;
+function trStart(){if(!TRX)return;document.documentElement.lang=LANG;trNode(document.body);document.title=tr(document.title);if(trObs)return;
+  trObs=new MutationObserver(ms=>{for(const m of ms){if(m.type==='childList'){const h=m.target.nodeType===1&&m.target.closest('h1,h2');if(h)trHead(h);m.addedNodes.forEach(trNode)}else trNode(m.target)}trObs.takeRecords()});
+  trObs.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:TRA})}
+function loadLang(code,cb){fetch('lang/'+code+'.json?v='+APPV).then(r=>r.ok?r.json():Promise.reject()).then(d=>{try{localStorage.setItem('ht-langd-'+code,JSON.stringify({v:APPV,d}))}catch(e){}cb(d)}).catch(()=>cb(null))}
+function setLang(code){if(code===LANG)return;if(code==='en'){try{localStorage.setItem('ht-lang','en')}catch(e){}location.reload();return}
+  toast('Loading…',null);loadLang(code,d=>{if(!d){toast('That language could not be loaded. Check your connection.',null);return}try{localStorage.setItem('ht-lang',code)}catch(e){}location.reload()})}
+const langSelect=id=>'<label class="lng"><span>'+svg('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',18)+'Language</span><select id="'+(id||'langSel')+'" translate="no" aria-label="Language">'+LANGS.map(([c,n])=>'<option value="'+c+'"'+(c===LANG?' selected':'')+'>'+esc(n)+'</option>').join('')+'</select></label>';
+if(LANG!=='en'){let c=null;try{c=JSON.parse(localStorage.getItem('ht-langd-'+LANG)||'null')}catch(e){}if(c&&c.d)setDict(c.d);
+  if(!c||c.v!==APPV)loadLang(LANG,d=>{if(d){setDict(d);trStart()}})}
+if(TRX)trStart();
 const CHECK=svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>',16,3.2),ARROW=svg('<path d="M5 12h14M13 6l6 6-6 6"/>');
 const IBAR=svg('<path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2M8 8v8M11 8v8M14 8v8M17 8v8"/>',22,2);
 const ISLIP=svg('<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/>',22,2);
@@ -558,7 +601,7 @@ function toRate(){const me=myName();if(!me)return[];const lim=addD(today(),-7);
 const starStr=n=>'★★★★★'.slice(0,n)+'☆☆☆☆☆'.slice(0,5-n);
 function vReviews(){const me=myName(),R=toRate();let h='';
   if(!me)return h+'<div class="card"><p class="empty">Tell the app who you are on the Home tab first, then you can rate each other’s chores.</p></div>';
-  h+='<div class="card"><p class="sub">'+ic('reviews',18)+'Rate a finished chore</p>'+(R.length?'<ul class="rows">'+R.map(([id,o])=>'<li class="row"><button class="rb" type="button" data-a="rate" data-id="'+esc(id)+'" style="padding-left:6px"><b>'+esc(o.title)+'</b><small>'+esc(o.lastBy)+' · '+esc(nice(o.lastDone))+'</small></button><button type="button" class="btn lime sm" data-a="rate" data-id="'+esc(id)+'">Rate</button></li>').join('')+'</ul>':'<p class="empty">Nothing to rate. When someone finishes a chore, you can rate it here for a week.</p>')+'</div>';
+  h+='<div class="card"><p class="sub">'+ic('reviews',18)+'Rate a finished chore</p>'+(R.length?'<ul class="rows">'+R.map(([id,o])=>'<li class="row"><button class="rb" type="button" data-a="rate" data-id="'+esc(id)+'" style="padding-left:6px"><b translate="no">'+esc(o.title)+'</b><small>'+esc(o.lastBy)+' · '+esc(nice(o.lastDone))+'</small></button><button type="button" class="btn lime sm" data-a="rate" data-id="'+esc(id)+'">Rate</button></li>').join('')+'</ul>':'<p class="empty">Nothing to rate. When someone finishes a chore, you can rate it here for a week.</p>')+'</div>';
   const all=[];for(const[id,o]of ents('chores'))for(const r of (o.reviews||[]))all.push({...r,title:o.title,id});
   const lim=Date.now()-30*864e5,score={};for(const r of all)if(r.at>lim&&r.who){(score[r.who]=score[r.who]||[]).push(r.stars)}
   const names=Object.keys(score).sort((a,b)=>score[b].reduce((x,y)=>x+y,0)/score[b].length-score[a].reduce((x,y)=>x+y,0)/score[a].length);
@@ -568,7 +611,7 @@ function vReviews(){const me=myName(),R=toRate();let h='';
   return h}
 function openRate(id){const o=S.chores[id];if(!o)return;sheet={c:'review',id,d:{stars:0,tip:''},tips:[]};drawSheet();showSheet()}
 function drawReview(){const s=sheet,o=S.chores[s.id];if(!o){closeSheet();return}
-  let h='<div class="grab"></div><h2>Rate <b>'+esc(o.title)+'</b></h2><p class="fl" style="margin-top:0">'+esc(o.lastBy)+' finished it '+esc(nice(o.lastDone))+'.</p>';
+  let h='<div class="grab"></div><h2>Rate <b translate="no">'+esc(o.title)+'</b></h2><p class="fl" style="margin-top:0">'+esc(o.lastBy)+' finished it '+esc(nice(o.lastDone))+'.</p>';
   h+='<div class="starsel" role="radiogroup" aria-label="Stars">'+[1,2,3,4,5].map(n=>'<button type="button" role="radio" aria-checked="'+(s.d.stars===n)+'" aria-label="'+n+' star'+(n>1?'s':'')+'" class="'+(n<=s.d.stars?'on':'')+'" data-a="star" data-v="'+n+'">★</button>').join('')+'</div>';
   h+='<label class="fl" for="f-tip">What can be better next time? (optional)</label><p class="hintp">Each point becomes a check box '+esc(o.lastBy)+' must tick before this chore counts as done.</p>';
   h+='<div class="tipadd"><input class="ln" id="f-tip" name="tip" maxlength="120" placeholder="e.g. Wipe the counters too" value="'+esc(s.d.tip||'')+'" autocomplete="off"><button type="button" class="btn lite sm" data-a="tipadd">Add</button></div>';
@@ -583,7 +626,7 @@ function saveReview(){const s=sheet,o=S.chores[s.id];if(!o)return closeSheet();
   save('chores',s.id,{...o,reviews:rv,checklist:cl});closeSheet();toast('Thanks for the feedback'+(tips.length?' · '+tips.length+' point'+(tips.length>1?'s':'')+' added':''),null)}
 function openChecks(id){sheet={c:'checks',id,d:{}};drawSheet();showSheet()}
 function drawChecks(){const s=sheet,o=S.chores[s.id];if(!o){closeSheet();return}const tk=o.ticked||[],left=checksLeft(o).length;
-  let h='<div class="grab"></div><h2>Before you tick off <b>'+esc(o.title)+'</b></h2><p class="fl" style="margin-top:0">Your household asked for these. Tick each one when it is done.</p><ul class="chkl big">'+
+  let h='<div class="grab"></div><h2>Before you tick off <b translate="no">'+esc(o.title)+'</b></h2><p class="fl" style="margin-top:0">Your household asked for these. Tick each one when it is done.</p><ul class="chkl big">'+
     (o.checklist||[]).map(x=>{const on=tk.includes(x.id);return '<li><button type="button" class="cbx'+(on?' on':'')+'" role="checkbox" aria-checked="'+on+'" data-a="chk" data-id="'+esc(x.id)+'">'+(on?CHECK:'')+'</button><p>'+esc(x.text)+'<small>from '+esc(x.by||'someone')+'</small></p></li>'}).join('')+'</ul>';
   $('sheet').innerHTML=h+'<div class="acts"><button type="button" class="btn"'+(left?' disabled':'')+' data-a="chkdone">'+(left?left+' still to tick':'Mark chore done '+ARROW)+'</button></div>'}
 function tickCheck(cid){const s=sheet,o=S.chores[s&&s.id];if(!o)return;const tk=new Set(o.ticked||[]);tk.has(cid)?tk.delete(cid):tk.add(cid);save('chores',s.id,{...o,ticked:[...tk]},true);buzz();drawSheet()}
@@ -597,7 +640,7 @@ function fairCheck(name,exceptId){const L=openLoad();if(!(name in L)||Object.key
   const m=L[low];return n>FAIR*(n+m)&&n-m>=2?{n,m,low}:null}
 const fairMsg=(who,f,you)=>(you?'You':who)+' would have '+f.n+' chore'+(f.n>1?'s':'')+' while '+f.low+' has '+f.m+'. That is more than 70:30.';
 function askCard(){const me=myName();if(!me)return'';const L=ents('chores').filter(([,o])=>o.ask&&o.ask.to===me);if(!L.length)return'';
-  return L.map(([id,o])=>'<div class="card askc"><p class="sub">'+ic('chores',18)+'Can you take this one?</p><p class="askt"><b>'+esc(o.ask.by||'Someone')+'</b> asked you to take <b>'+esc(o.title)+'</b>. You already have more than your fair share, so it needs your OK.</p><div class="chips"><button type="button" class="btn lime sm" data-a="askyes" data-id="'+esc(id)+'">Take it</button><button type="button" class="btn lite sm" data-a="askno" data-id="'+esc(id)+'">No, leave it for anyone</button></div></div>').join('')}
+  return L.map(([id,o])=>'<div class="card askc"><p class="sub">'+ic('chores',18)+'Can you take this one?</p><p class="askt"><b>'+esc(o.ask.by||'Someone')+'</b> asked you to take <b translate="no">'+esc(o.title)+'</b>. You already have more than your fair share, so it needs your OK.</p><div class="chips"><button type="button" class="btn lime sm" data-a="askyes" data-id="'+esc(id)+'">Take it</button><button type="button" class="btn lite sm" data-a="askno" data-id="'+esc(id)+'">No, leave it for anyone</button></div></div>').join('')}
 function answerAsk(id,yes){const o=S.chores[id];if(!o||!o.ask)return;const n={...o};const to=o.ask.to;delete n.ask;if(yes)n.who=to;n.askDone=yes?'accepted':'declined';save('chores',id,n);toast(yes?'It is yours. Thank you!':'Left for anyone',null)}
 
 /* ---------- first-run guide: a short checklist on Home until the household is set up ---------- */
@@ -640,26 +683,26 @@ function vToday(only,mine){
   const done=J.filter(j=>doneOn(j.c,j.o)===t).length,left=late.length+J.filter(j=>open(j.c,j.o)&&j.d===t).length,tot=done+left;
   let h='<div class="strip" id="strip">';
   for(let i=-2;i<14;i++){const d=addDays(t,i),dt=parse(d),n=J.filter(j=>open(j.c,j.o)&&j.d===d).length,l=i===0&&late.length;
-    h+='<button class="day'+(d===sel?' on':'')+(i===0?' tod':'')+(l?' late':'')+'" data-a="day" data-d="'+d+'" aria-label="'+esc(dt.toDateString())+'"><span>'+esc(dt.toLocaleDateString(undefined,{weekday:'short'}))+'</span><b>'+dt.getDate()+'</b>'+(n||l?'<i></i>':'')+'</button>'}
+    h+='<button class="day'+(d===sel?' on':'')+(i===0?' tod':'')+(l?' late':'')+'" data-a="day" data-d="'+d+'" aria-label="'+esc(dt.toDateString())+'"><span>'+esc(dt.toLocaleDateString(LOC,{weekday:'short'}))+'</span><b>'+dt.getDate()+'</b>'+(n||l?'<i></i>':'')+'</button>'}
   h+='</div>';
   if(tot&&!left)h+='<div class="card prog allclear"><div><h2>All clear for today</h2><p>'+done+' job'+(done>1?'s':'')+' done. Enjoy the rest of your day.</p></div></div>';
   else if(tot){const p=Math.round(done/tot*100);h+='<div class="card prog"><div><h2>'+done+' of '+tot+' done</h2><p>'+(left===1?'One more to go today':left+' left for today')+'</p></div>'+ring(p)+'<div class="bar"><i style="width:'+p+'%"></i></div></div>'}
   h+='<section class="panel">';
   if(isT&&late.length)h+='<h3 class="late">Overdue <small>'+late.length+'</small></h3><ul class="tl">'+late.map(ev).join('')+'</ul>';
-  const lbl=isT?'Today':diff(sel)===1?'Tomorrow':parse(sel).toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'short'});
+  const lbl=isT?'Today':diff(sel)===1?'Tomorrow':parse(sel).toLocaleDateString(LOC,{weekday:'long',day:'numeric',month:'short'});
   h+='<h3>'+esc(lbl)+' <span class="r"><small>'+on.length+' due</small>'+addBtn('chores')+'</span></h3>';
   h+=on.length?'<ul class="tl">'+on.map(ev).join('')+'</ul>':'<p class="empty">'+(J.length?'Nothing '+(mine?'on you ':'')+'due '+(isT?'today':'on this day')+'.':mine?'No chores for you yet. Tap Add to create one and pick Me.':'Nothing here yet. Tap Add to create your first chore.')+'</p>';
   h+='</section>';
   const shop=ents('shopping').filter(([,o])=>!o.got).length,m=t.slice(0,7),sp=spent(m).reduce((s,[,o])=>s+(Number(o.amount)||0),0);
-  h+='<div class="duo"><a class="card mini" href="#shopping"><small>'+ic('shopping',16)+'Shopping</small><b>'+(shop?shop+' to buy':'All bought')+'</b></a><button class="card mini v" type="button" data-a="spending" style="border:0;text-align:left"><small>'+ic('spending',16)+'Spent in '+esc(parse(t).toLocaleDateString(undefined,{month:'long'}))+'</small><b>'+esc(money(sp))+'</b></button></div>';
+  h+='<div class="duo"><a class="card mini" href="#shopping"><small>'+ic('shopping',16)+'Shopping</small><b>'+(shop?shop+' to buy':'All bought')+'</b></a><button class="card mini v" type="button" data-a="spending" style="border:0;text-align:left"><small>'+ic('spending',16)+'Spent in '+esc(parse(t).toLocaleDateString(LOC,{month:'long'}))+'</small><b>'+esc(money(sp))+'</b></button></div>';
   return h;
 }
 function ring(p){const r=26,C=2*Math.PI*r;return '<svg class="ring" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="'+r+'" fill="none" stroke="currentColor" stroke-opacity=".16" stroke-width="7"/><circle cx="32" cy="32" r="'+r+'" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+(C*(1-p/100))+'" transform="rotate(-90 32 32)"/><text x="32" y="37" text-anchor="middle" font-size="14" font-weight="800" fill="currentColor">'+p+'%</text></svg>'}
 function ev(j){const{c,id,o,d}=j,late=d<today();
   const sub=c==='chores'?(o.who||'Anyone')+' · '+(o.repeat&&o.repeat!=='none'?cap(o.repeat):'Once'):c==='bills'?money(o.amount):'Every '+(o.every||6)+' months';
-  return '<li class="ev'+(late?' late':'')+'"><button class="dot" type="button" data-a="done" data-c="'+c+'" data-id="'+esc(id)+'" aria-label="Mark '+esc(o.title)+' done"'+(writable?'':' disabled')+'></button><button class="evb" type="button" data-a="edit" data-c="'+c+'" data-id="'+esc(id)+'"><b>'+esc(o.title)+'</b><small>'+esc(sub)+(late?' · '+esc(when(d)[0]):'')+'</small></button><span class="tag '+(late?'k-late':'k-'+c)+'">'+KIND[c]+'</span></li>'}
+  return '<li class="ev'+(late?' late':'')+'"><button class="dot" type="button" data-a="done" data-c="'+c+'" data-id="'+esc(id)+'" aria-label="Mark '+esc(o.title)+' done"'+(writable?'':' disabled')+'></button><button class="evb" type="button" data-a="edit" data-c="'+c+'" data-id="'+esc(id)+'"><b translate="no">'+esc(o.title)+'</b><small>'+esc(sub)+(late?' · '+esc(when(d)[0]):'')+'</small></button><span class="tag '+(late?'k-late':'k-'+c)+'">'+KIND[c]+'</span></li>'}
 function row(c,id,o,meta,right,isDone,noTick){
-  return '<li class="row'+(isDone?' done':'')+'">'+(noTick?'':'<button class="tick" type="button" data-a="done" data-c="'+c+'" data-id="'+esc(id)+'" aria-label="Mark done"'+(writable?'':' disabled')+'>'+CHECK+'</button>')+'<button class="rb" type="button" data-a="edit" data-c="'+c+'" data-id="'+esc(id)+'"'+(noTick?' style="padding-left:6px"':'')+'><b>'+esc(o.title)+'</b><small>'+meta+'</small></button>'+right+'</li>'}
+  return '<li class="row'+(isDone?' done':'')+'">'+(noTick?'':'<button class="tick" type="button" data-a="done" data-c="'+c+'" data-id="'+esc(id)+'" aria-label="Mark done"'+(writable?'':' disabled')+'>'+CHECK+'</button>')+'<button class="rb" type="button" data-a="edit" data-c="'+c+'" data-id="'+esc(id)+'"'+(noTick?' style="padding-left:6px"':'')+'><b translate="no">'+esc(o.title)+'</b><small>'+meta+'</small></button>'+right+'</li>'}
 const duePill=d=>{const[w,k]=when(d);return '<span class="pill '+k+'">'+esc(w)+'</span>'};
 
 function vChores(){
@@ -708,7 +751,7 @@ function vMoney(){
     const L=spent(spM).sort((a,b)=>String(b[1].date).localeCompare(a[1].date)),tot=L.reduce((s,[,o])=>s+(Number(o.amount)||0),0),last=addMonths(spM+'-01',-1).slice(0,7),prev=spent(last).reduce((s,[,o])=>s+(Number(o.amount)||0),0);
     const by=catTot(L);
     const top=Math.max(1,...Object.values(by)),chg=prev?Math.round((tot-prev)/prev*100):null,isNow=spM===today().slice(0,7);
-    h+='<div class="panel sum"><div class="mon"><button type="button" data-a="mon" data-d="-1" aria-label="Previous month">'+svg('<path d="M15 6l-6 6 6 6"/>')+'</button><p style="color:var(--pk);font-weight:700">'+esc(monthName(spM))+'</p><button type="button" data-a="mon" data-d="1" aria-label="Next month"'+(isNow?' disabled':'')+'>'+svg('<path d="M9 6l6 6-6 6"/>')+'</button></div><p>Spent '+(isNow?'so far':'in total')+'</p><div class="big">'+esc(money(tot))+'</div><p>'+L.length+' entr'+(L.length===1?'y':'ies')+(chg===null?'':' · '+(chg>0?'+':'')+chg+'% vs '+esc(parse(last+'-01').toLocaleDateString(undefined,{month:'long'})))+'</p></div>';
+    h+='<div class="panel sum"><div class="mon"><button type="button" data-a="mon" data-d="-1" aria-label="Previous month">'+svg('<path d="M15 6l-6 6 6 6"/>')+'</button><p style="color:var(--pk);font-weight:700">'+esc(monthName(spM))+'</p><button type="button" data-a="mon" data-d="1" aria-label="Next month"'+(isNow?' disabled':'')+'>'+svg('<path d="M9 6l6 6-6 6"/>')+'</button></div><p>Spent '+(isNow?'so far':'in total')+'</p><div class="big">'+esc(money(tot))+'</div><p>'+L.length+' entr'+(L.length===1?'y':'ies')+(chg===null?'':' · '+(chg>0?'+':'')+chg+'% vs '+esc(parse(last+'-01').toLocaleDateString(LOC,{month:'long'})))+'</p></div>';
     if(writable)h+='<div class="scan" style="margin-top:12px"><button class="btn vio" type="button" data-a="scanslip">'+ISLIP+'Scan slip</button><button class="btn lite" type="button" data-a="add" data-c="expenses">'+svg('<path d="M12 5v14M5 12h14"/>')+'Add expense</button></div><p class="hint">Snap a till slip: the app reads the shop, date and total, and sorts every item into a category. <button type="button" data-a="pickslip">Use a photo instead</button></p>';
     h+=budgetCard(by,top,isNow)+reportCard(L,by,spM);if(catF&&!by[catF])catF='';
     const LF=catF?L.filter(([,o])=>parts(o).some(([k])=>k===catF)):L;
@@ -742,7 +785,7 @@ function addStaple(txt){const p=parseQuick(txt);if(!p.title)return;if(ents('stap
 let sseg='list',mW=0;
 const IPOT='<path d="M4 11h16v3a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6zM2 11h20M9 4c0 1.5 1 1.5 1 3M13 4c0 1.5 1 1.5 1 3"/>';
 const ingrOf=t=>String(t||'').split(/\n|,\s+|;/).map(x=>x.replace(/^[-•*\s]+/,'').trim()).filter(Boolean).slice(0,40).map(x=>x.slice(0,80));
-const dayName=(d,long)=>parse(d).toLocaleDateString(undefined,long?{weekday:'long',day:'numeric',month:'short'}:{weekday:'short'});
+const dayName=(d,long)=>parse(d).toLocaleDateString(LOC,long?{weekday:'long',day:'numeric',month:'short'}:{weekday:'short'});
 function mealNeed(ds){const onL=new Set(ents('shopping').filter(([,o])=>!o.got).map(([,o])=>normT(o.title))),out=[];
   for(const d of ds){const m=S.meals[d];if(!m)continue;for(const line of m.ingr||[]){const p=parseQuick(line),k=normT(p.title);if(!k||onL.has(k))continue;onL.add(k);out.push({title:p.title,qty:p.qty,meal:m.title})}}
   return out}
@@ -757,7 +800,7 @@ function vMeals(){const t=today(),ws=addDays(t,mW*7),days=[...Array(7)].map((_,i
   else if(planned)h+='<p class="hint">Everything for '+(mW?'these days':'the next 7 days')+' is on the shopping list.</p>';
   const R=ents('recipes').sort((a,b)=>String(a[1].title).localeCompare(b[1].title));
   h+='<div class="card"><div class="grp">'+svg(IPOT,18)+'Recipes<small>'+R.length+'</small>'+(writable?'<button type="button" class="glink" style="margin-left:auto" data-a="recipe">+ New recipe</button>':'')+'</div>'+
-    (R.length?'<ul class="rows">'+R.map(([id,o])=>{const n=(o.ingr||[]).length;return '<li class="row"><button class="rb" type="button" data-a="recipe" data-id="'+esc(id)+'" style="padding-left:6px"'+(writable?'':' disabled')+'><b>'+esc(o.title)+'</b><small>'+n+' ingredient'+(n===1?'':'s')+(o.notes?' · has notes':'')+'</small></button></li>'}).join('')+'</ul>':'<p class="empty" style="padding:0">Save the meals you cook often. Next time, pick one and its ingredients come with it.</p>')+'</div>';
+    (R.length?'<ul class="rows">'+R.map(([id,o])=>{const n=(o.ingr||[]).length;return '<li class="row"><button class="rb" type="button" data-a="recipe" data-id="'+esc(id)+'" style="padding-left:6px"'+(writable?'':' disabled')+'><b translate="no">'+esc(o.title)+'</b><small>'+n+' ingredient'+(n===1?'':'s')+(o.notes?' · has notes':'')+'</small></button></li>'}).join('')+'</ul>':'<p class="empty" style="padding:0">Save the meals you cook often. Next time, pick one and its ingredients come with it.</p>')+'</div>';
   return h}
 function openMeal(d){if(!writable)return;const m=S.meals[d];sheet={c:'meal',date:d,d:m?{title:m.title,ingr:(m.ingr||[]).join('\n'),cook:m.cook||'',recipe:m.recipe&&S.recipes[m.recipe]?m.recipe:'',keep:''}:{title:'',ingr:'',cook:'',recipe:'',keep:''}};drawSheet();showSheet()}
 function drawMeal(){const s=sheet,d=s.d,R=ents('recipes').sort((a,b)=>String(a[1].title).localeCompare(b[1].title)),M=members();
@@ -811,8 +854,8 @@ function vHelper(H){const t=today(),who=H.who;
   h+='<div class="seg" role="tablist">'+[['jobs','My jobs',ic('chores',16),now.length],['shop','Shopping list',ic('shopping',16),shop]].map(([k,l,i,n])=>'<button type="button" data-a="hseg" data-s="'+k+'" class="'+(hseg===k?'on':'')+'">'+i+l+(n?'<span class="segn">'+n+'</span>':'')+'</button>').join('')+'</div>';
   if(hseg==='shop'){const E=ents('shopping').sort((x,y)=>(!!x[1].got-!!y[1].got)||String(x[1].title).localeCompare(y[1].title));
     h+='<form class="quick" id="quick"><input name="q" placeholder="We ran out of… e.g. 2 L Milk" aria-label="Add an item" autocomplete="off"><button class="btn" aria-label="Add item">'+ARROW+'</button></form>';
-    return h+(E.length?'<div class="card"><ul class="rows">'+E.map(([id,o])=>'<li class="row'+(o.got?' done':'')+'"><button class="tick" type="button" data-a="done" data-c="shopping" data-id="'+esc(id)+'" aria-label="Mark bought">'+CHECK+'</button><span class="rb"><b>'+esc(o.title)+'</b><small>'+esc([o.qty,o.store?'@ '+o.store:''].filter(Boolean).join(' · '))+'</small></span></li>').join('')+'</ul></div>':'<div class="card"><p class="empty">The list is empty.</p></div>')}
-  const rw=([id,o])=>{const cl=checksLeft(o).length;return '<li class="row"><button class="tick" type="button" data-a="done" data-c="chores" data-id="'+esc(id)+'" aria-label="Mark '+esc(o.title)+' done">'+CHECK+'</button><span class="rb"><b>'+esc(o.title)+'</b><small>'+esc((o.who?'':'Anyone · ')+(o.repeat&&o.repeat!=='none'?cap(o.repeat):'Once')+(cl?' · ☑ '+cl+' to check':''))+'</small></span>'+(o.due?duePill(o.due):'')+'</li>'};
+    return h+(E.length?'<div class="card"><ul class="rows">'+E.map(([id,o])=>'<li class="row'+(o.got?' done':'')+'"><button class="tick" type="button" data-a="done" data-c="shopping" data-id="'+esc(id)+'" aria-label="Mark bought">'+CHECK+'</button><span class="rb"><b translate="no">'+esc(o.title)+'</b><small>'+esc([o.qty,o.store?'@ '+o.store:''].filter(Boolean).join(' · '))+'</small></span></li>').join('')+'</ul></div>':'<div class="card"><p class="empty">The list is empty.</p></div>')}
+  const rw=([id,o])=>{const cl=checksLeft(o).length;return '<li class="row"><button class="tick" type="button" data-a="done" data-c="chores" data-id="'+esc(id)+'" aria-label="Mark '+esc(o.title)+' done">'+CHECK+'</button><span class="rb"><b translate="no">'+esc(o.title)+'</b><small>'+esc((o.who?'':'Anyone · ')+(o.repeat&&o.repeat!=='none'?cap(o.repeat):'Once')+(cl?' · ☑ '+cl+' to check':''))+'</small></span>'+(o.due?duePill(o.due):'')+'</li>'};
   if(doneT)h+='<div class="card prog allclear"><div><h2>'+doneT+' done today</h2><p>'+(now.length?'Keep going, '+esc(who)+'.':'All done for now. Well done!')+'</p></div></div>';
   h+='<div class="card"><div class="grp">'+ic('chores',18)+'To do now<small>'+now.length+'</small></div>'+(now.length?'<ul class="rows">'+now.map(rw).join('')+'</ul>':'<p class="empty" style="padding:0">Nothing to do right now.</p>')+'</div>';
   if(later.length)h+='<div class="card"><div class="grp">Coming up<small>'+later.length+'</small></div><ul class="rows">'+later.slice(0,10).map(rw).join('')+'</ul></div>';
@@ -876,14 +919,14 @@ function itemsBlock(d){const it=d.items||[];if(!it.length)return'<label class="f
   const tot=toPrice(d.amount)||0,sp=splitOf(it,tot),ks=Object.keys(sp).sort((a,b)=>sp[b]-sp[a]),sum=itemsSum(it),gap=tot&&sum?r2(tot-sum):0;
   let h='<label class="fl">Split by category</label><div class="splt">'+ks.map(k=>'<div><span>'+esc(k)+'</span><b>'+esc(money(sp[k]))+'</b></div>').join('')+'</div>';
   if(Math.abs(gap)>=0.5)h+='<p class="hintp">The items add up to '+esc(money(sum))+'. The difference of '+esc(money(Math.abs(gap)))+' ('+(gap<0?'discounts':'extra charges')+') is shared across the categories.</p>';
-  h+='<details class="its"'+(d.open?' open':'')+'><summary>'+it.length+' item'+(it.length>1?'s':'')+' · change a category if it is wrong</summary><ul>'+it.map((x,i)=>'<li><p>'+esc(x.n)+'<small>'+(x.p!=null?esc(money(x.p)):'no price')+'</small></p><select data-ii="'+i+'" aria-label="Category for '+esc(x.n)+'">'+SPEND.map(c=>'<option'+(c===x.c?' selected':'')+'>'+esc(c)+'</option>').join('')+'</select></li>').join('')+'</ul><button type="button" class="glink" data-a="itemsone">Put the whole slip under one category</button></details>';
+  h+='<details class="its"'+(d.open?' open':'')+'><summary>'+it.length+' item'+(it.length>1?'s':'')+' · change a category if it is wrong</summary><ul>'+it.map((x,i)=>'<li><p>'+esc(x.n)+'<small>'+(x.p!=null?esc(money(x.p)):'no price')+'</small></p><select data-ii="'+i+'" aria-label="Category for '+esc(x.n)+'">'+SPEND.map(c=>'<option value="'+esc(c)+'"'+(c===x.c?' selected':'')+'>'+esc(c)+'</option>').join('')+'</select></li>').join('')+'</ul><button type="button" class="glink" data-a="itemsone">Put the whole slip under one category</button></details>';
   return h}
 function cleanItems(o){if(!Array.isArray(o.items)||!o.items.length){delete o.items;delete o.split;return o}
   o.items=o.items.slice(0,80).map(x=>({n:String(x.n||'').slice(0,80),p:x.p==null||!isFinite(Number(x.p))?null:r2(Number(x.p)),c:SPEND.includes(x.c)?x.c:'Other'})).filter(x=>x.n);
   const sp=splitOf(o.items,o.amount),ks=Object.keys(sp).sort((a,b)=>sp[b]-sp[a]);if(ks.length)o.cat=ks[0];if(ks.length>1)o.split=sp;else delete o.split;return o}
 let catF='';
 function reportCard(L,by,m){if(!L.length)return'';const tot=L.reduce((s,[,o])=>s+(Number(o.amount)||0),0),isNow=m===today().slice(0,7),days=isNow?parse(today()).getDate():new Date(+m.slice(0,4),+m.slice(5,7),0).getDate();
-  const last=addMonths(m+'-01',-1).slice(0,7),pb=catTot(spent(last)),lm=parse(last+'-01').toLocaleDateString(undefined,{month:'short'});
+  const last=addMonths(m+'-01',-1).slice(0,7),pb=catTot(spent(last)),lm=parse(last+'-01').toLocaleDateString(LOC,{month:'short'});
   const shops={};for(const[,o]of L){const k=String(o.title||'Other').trim();shops[k]=(shops[k]||0)+(Number(o.amount)||0)}
   const top=Object.entries(shops).sort((a,b)=>b[1]-a[1]).slice(0,3),ch=Object.keys({...by,...pb}).map(k=>[k,(by[k]||0)-(pb[k]||0)]).filter(([,d])=>Math.abs(d)>=1).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).slice(0,3);
   let h='<div class="card rep"><div class="grp">'+svg('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',18)+'Month report<small>'+esc(monthName(m))+'</small></div><div class="mst"><span><b>'+esc(money(tot/days))+'</b> a day on average</span><span><b>'+L.length+'</b> slip'+(L.length===1?'':'s')+' and expenses</span></div>';
@@ -927,7 +970,6 @@ function applySlip(r,why){const tot=Number(r.total);
   sheet.prices={};for(const id of sheet.match){const i=names.findIndex(it=>hit(S.shopping[id],it));if(i>=0&&items[i].p>0)sheet.prices[id]=items[i].p}
   sheet.note=(why?why+' ':'')+(r.src==='phone'?'Read on this phone, which is not perfect. Check the total and the categories.':r.readable===false||!sheet.d.amount?'Part of the slip was hard to read. Check the total.':'Check the details, then save.')}
 /* ---------- in the house (pantry), recipe import and dinner ideas ---------- */
-let LANGNAME='English';
 const ingLine=x=>(x.qty?x.qty+' ':'')+x.name;
 const inHouse=t=>{const k=normT(t);if(k.length<2)return false;return ents('pantry').some(([,o])=>{const p=normT(o.title);return p===k||(' '+p+' ').includes(' '+k+' ')||(p.length>3&&(' '+k+' ').includes(' '+p+' '))})};
 const onListT=t=>{const k=normT(t);return ents('shopping').some(([,o])=>!o.got&&(normT(o.title)===k||(' '+normT(o.title)+' ').includes(' '+k+' ')))};
@@ -1058,10 +1100,10 @@ function swapBtn(id){const o=S.chores[id],me=myName();if(!o||!me||o.who!==me||o.
   return '<button type="button" class="btn lite" style="margin-top:14px;width:100%" data-a="swapask">'+svg('<path d="M7 7h11l-3-3M17 17H6l3 3"/>',18)+'Ask someone to swap</button>'}
 function drawSwap(){const o=S.chores[sheet.id],me=myName();const L=ents('chores').filter(([,x])=>x.who&&x.who!==me&&!x.done&&!x.swap);
   const by={};for(const[i,x]of L)(by[x.who]=by[x.who]||[]).push([i,x]);
-  $('sheet').innerHTML='<div class="grab"></div><h2>Swap <b>'+esc(o.title)+'</b></h2><p class="fl" style="margin-top:0">Pick the chore you would do instead. They get a request to accept.</p>'+
+  $('sheet').innerHTML='<div class="grab"></div><h2>Swap <b translate="no">'+esc(o.title)+'</b></h2><p class="fl" style="margin-top:0">Pick the chore you would do instead. They get a request to accept.</p>'+
     (L.length?Object.keys(by).map(w=>'<label class="fl">'+esc(w)+'</label><div class="chips">'+by[w].map(([i,x])=>'<button type="button" class="chip" data-a="swappick" data-id="'+esc(i)+'">'+esc(x.title)+'</button>').join('')+'</div>').join(''):'<p class="empty">Nobody else has an open chore to swap with.</p>')+'<div class="acts"><button type="button" class="btn lite" data-a="cancel">Cancel</button></div>'}
 function swapCard(){const me=myName();if(!me)return'';return ents('chores').filter(([,o])=>o.swap&&o.swap.with===me&&S.chores[o.swap.theirId]).map(([id,o])=>{const t=S.chores[o.swap.theirId];
-  return '<div class="card askc"><p class="sub">'+svg('<path d="M7 7h11l-3-3M17 17H6l3 3"/>',18)+'Swap request</p><p class="askt"><b>'+esc(o.swap.by)+'</b> will do your <b>'+esc(t.title)+'</b> if you do their <b>'+esc(o.title)+'</b>.</p><div class="chips"><button type="button" class="btn lime sm" data-a="swapyes" data-id="'+esc(id)+'">Swap</button><button type="button" class="btn lite sm" data-a="swapno" data-id="'+esc(id)+'">No thanks</button></div></div>'}).join('')}
+  return '<div class="card askc"><p class="sub">'+svg('<path d="M7 7h11l-3-3M17 17H6l3 3"/>',18)+'Swap request</p><p class="askt"><b>'+esc(o.swap.by)+'</b> will do your <b>'+esc(t.title)+'</b> if you do their <b translate="no">'+esc(o.title)+'</b>.</p><div class="chips"><button type="button" class="btn lime sm" data-a="swapyes" data-id="'+esc(id)+'">Swap</button><button type="button" class="btn lite sm" data-a="swapno" data-id="'+esc(id)+'">No thanks</button></div></div>'}).join('')}
 function answerSwap(id,yes){const o=S.chores[id];if(!o||!o.swap)return;const sw=o.swap,t=S.chores[sw.theirId];const n={...o};delete n.swap;
   if(yes&&t&&t.who===sw.with&&o.who===sw.by){n.who=sw.with;n.swapped='accepted';save('chores',sw.theirId,{...t,who:sw.by},true);save('chores',id,n);toast('Swapped',null)}
   else{n.swapped='declined';save('chores',id,n);toast(yes?'That swap is no longer possible':'Swap declined',null)}}
@@ -1546,7 +1588,7 @@ function vMe(){
   }else h+='<div class="card"><p class="sub">'+ic('share')+'Get them on their own phone</p>'+[['1','Add them above','so you can give them chores straight away.'],['2','Tap Share in Claude','at the top of this page, type their email and choose Contributor.'],['3','They open the link','sign in to Claude, and tap their name under “Which one is you?”.']].map(([n,b,t])=>'<div class="mi"><span>'+n+'</span><p><b>'+b+'</b> '+t+'</p></div>').join('')+'</div>';
   h+=installCard();
   h+=notifCard()+storesCard()+helperCard();
-  h+='<div class="card"><p class="sub">'+ICON[theme]+'Appearance</p>'+themePicker()+'<p class="sub" style="margin-top:18px">'+svg('<circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.3" fill="currentColor"/><circle cx="12" cy="7.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="10" r="1.3" fill="currentColor"/><path d="M12 21a2.5 2.5 0 0 1 0-5h2a3 3 0 0 0 3-3"/>')+'Colours</p>'+palette()+'<button class="btn lite" type="button" data-a="colors" style="width:100%">'+svg('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>')+'Customise your colours</button>'+(Object.keys(custom).length?'<button class="hintb" type="button" data-a="resetc">Reset to the original colours</button>':'')+'</div>';
+  h+='<div class="card"><p class="sub">'+ICON[theme]+'Appearance</p>'+langSelect()+themePicker()+'<p class="sub" style="margin-top:18px">'+svg('<circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.3" fill="currentColor"/><circle cx="12" cy="7.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="10" r="1.3" fill="currentColor"/><path d="M12 21a2.5 2.5 0 0 1 0-5h2a3 3 0 0 0 3-3"/>')+'Colours</p>'+palette()+'<button class="btn lite" type="button" data-a="colors" style="width:100%">'+svg('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>')+'Customise your colours</button>'+(Object.keys(custom).length?'<button class="hintb" type="button" data-a="resetc">Reset to the original colours</button>':'')+'</div>';
   h+='<div class="card"><p class="sub">'+ic('data')+'Your data</p><p class="empty" style="padding:0">'+(db?(navigator.onLine?'Synced with your household.':'Offline. Changes sync when you reconnect.')+(outbox.length?' '+outbox.length+' waiting.':''):'Saved on this device only.')+' A backup lets you move your lists to another device or app.</p><div class="bk"><button class="btn lite sm" type="button" data-a="backup">Copy backup</button>'+(writable?'<button class="btn lite sm" type="button" data-a="restore">Restore backup</button>':'')+'<button class="btn lite sm" type="button" data-a="icsall">'+svg('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',16)+'Add all to calendar</button></div></div>';
   h+='<label class="cur">Currency symbol <input id="cur" maxlength="4" value="'+esc(cur)+'" placeholder="R"></label>'+'<p class="ver">Version '+APPV+' · <a href="https://github.com/Flaz26/household-tracker/blob/main/CHANGELOG.md" target="_blank" rel="noopener">What’s new</a></p>';
   return h}
@@ -1583,7 +1625,7 @@ document.addEventListener('click',e=>{
   else if(a==='pantry'){if(sheet&&sheet.c==='ideas'){sheet={c:'pantry',d:{}};drawSheet()}else{sheet={c:'pantry',d:{}};drawSheet();showSheet()}}
   else if(a==='pantryadd')pantryAdd(sheet&&sheet.d.pt);
   else if(a==='pantrydel'){const o=S.pantry[id];remove('pantry',id);drawSheet();toast(o.title+' removed',()=>{save('pantry',id,o,true);if(sheet&&sheet.c==='pantry')drawSheet()})}
-  else if(a==='pantryclear'){if(confirm('Clear everything listed in the house?')){bulk=true;try{for(const[i]of ents('pantry'))remove('pantry',i)}finally{bulk=false}drawSheet()}}
+  else if(a==='pantryclear'){if(confirm(tr('Clear everything listed in the house?'))){bulk=true;try{for(const[i]of ents('pantry'))remove('pantry',i)}finally{bulk=false}drawSheet()}}
   else if(a==='rimport')openImport();
   else if(a==='rimg')pick('picRecipe');
   else if(a==='ideas')openIdeas();
@@ -1610,7 +1652,7 @@ document.addEventListener('click',e=>{
   else if(a==='gomeals'){sseg='meals';mW=0;location.hash='shopping'}
   else if(a==='hseg'){hseg=b.dataset.s;render()}
   else if(a==='hunlock'){sheet={c:'hunlock',d:{}};drawSheet();showSheet()}
-  else if(a==='hforgot'){if(confirm('Sign out of the app on this phone? You need the adult’s email to sign in again.')){setHelp(null);closeSheet();signOut()}}
+  else if(a==='hforgot'){if(confirm(tr('Sign out of the app on this phone? You need the adult’s email to sign in again.'))){setHelp(null);closeSheet();signOut()}}
   else if(a==='hsetup'){const c0=helpCfg();sheet={c:'hsetup',d:{who:c0&&c0.who||(members().find(([,o])=>o.role==='Helper')||[,{}])[1].title||''}};drawSheet();showSheet()}
   else if(a==='hstart'){const c0=helpCfg();if(c0){setHelp({...c0,on:true});hseg='jobs';render();scrollTo(0,0);toast('Helper mode is on. Hand the phone to '+c0.who,null)}}
   else if(a==='hoff'){setHelp(null);render();toast('Helper mode turned off',null)}
@@ -1689,7 +1731,7 @@ document.addEventListener('click',e=>{
   else if(a==='install')installApp();
   else if(a==='invlink')copyInvite();
   else if(a==='signout')signOut();
-  else if(a==='leave'){if(confirm('Leave this household? You will lose access to its lists.'))leaveHH()}
+  else if(a==='leave'){if(confirm(tr('Leave this household? You will lose access to its lists.')))leaveHH()}
   else if(a==='preset'){const p=PRESETS[Number(b.dataset.i)],before=JSON.stringify(custom);custom={...custom,accent:p[1],money:p[2],upkeep:p[3]};if(p[0]==='Lime'){delete custom.accent;delete custom.money;delete custom.upkeep}saveColors();applyColors();render();toast(p[0]+' colours',()=>{custom=JSON.parse(before);saveColors();applyColors();render()})}
   else if(a==='colors'){sheet={c:'theme',d:{}};drawSheet();showSheet()}
   else if(a==='resetc'){const before=JSON.stringify(custom);custom={};saveColors();applyColors();if(sheet&&sheet.c==='theme')drawSheet();else render();toast('Original colours back',()=>{custom=JSON.parse(before);saveColors();applyColors();if(sheet&&sheet.c==='theme')drawSheet();else render()})}
@@ -1709,7 +1751,7 @@ document.addEventListener('submit',e=>{if(e.target.id==='askme'){e.preventDefaul
   const m=q.match(/^(\d+[.,]?\d*\s*[a-zA-Z]{0,3})\s+(.+)$/);addItem({title:m?m[2]:q,qty:m?m[1]:'',cat:'Other'});
   setTimeout(()=>{const i=document.querySelector('#quick input');i&&i.focus()},0)});
 document.addEventListener('input',e=>{if(e.target.id==='cur'){cur=e.target.value.trim();try{localStorage.setItem('ht-cur',cur)}catch(x){}}});
-document.addEventListener('change',e=>{if(e.target.id==='cur')render()});
+document.addEventListener('change',e=>{if(e.target.id==='cur')render();if(e.target.id==='langSel'||e.target.id==='langSel2')setLang(e.target.value)});
 $('scrim').onclick=closeSheet;
 addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet)closeSheet()});
 $('tundo').onclick=()=>{if(undo)undo();undo=null;$('toast').classList.remove('on')};
@@ -1725,7 +1767,7 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTheme)
 /* installable Android app when the page is hosted on its own https site (not inside Claude's frame) */
 try{if(window.top===window&&(location.protocol==='https:'||location.hostname==='localhost')){const l=document.createElement('link');l.rel='manifest';l.id='mf';l.href='manifest-'+iconName()+'.webmanifest';document.head.appendChild(l);setAppIcon();
   if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}}catch(e){}
-const hr=new Date().getHours();$('hello').innerHTML='<span>'+(hr<12?'Good morning':hr<18?'Good afternoon':'Good evening')+'</span><small>'+esc(new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'}))+'</small>';
+const hr=new Date().getHours();$('hello').innerHTML='<span>'+(hr<12?'Good morning':hr<18?'Good afternoon':'Good evening')+'</span><small>'+esc(new Date().toLocaleDateString(LOC,{weekday:'long',day:'numeric',month:'long'}))+'</small>';
 route();
 
 function subscribeAll(u){
@@ -1789,6 +1831,7 @@ const g=gs,e='<p class="gerr" role="alert">'+esc(g.err)+'</p>';let h='';
       +'<button class="glink" type="button" data-g="signout">Sign out</button>';
   }
   if(!isApp()&&(g.step==='login'||g.step==='pw'))h+='<button class="glink" type="button" data-g="install" style="display:flex;gap:8px;align-items:center;margin:14px auto 0">'+svg('<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>',18)+'Install the app on this phone</button>';
+  if(g.step==='login'||g.step==='house')h+='<div class="glang">'+langSelect('langSel2')+'</div>';
   $('gbody').innerHTML=h;const f=$('gbody').querySelector('input:not([value]),input[value=""]');if(f&&g.step!=='house')setTimeout(()=>f.focus(),50)}
 function setMe(u){const md=u.user_metadata||{};ME={id:u.id,name:md.name||md.full_name||md.given_name||'',email:u.email||'',avatarUrl:md.avatar_url||md.picture||'',isOwner:false};
   try{localStorage.setItem('ht-sbme',JSON.stringify({id:ME.id,name:ME.name,email:ME.email,avatarUrl:ME.avatarUrl}))}catch(e){}}
