@@ -12,7 +12,7 @@ const json = (o: unknown, status = 200) => new Response(JSON.stringify(o), { sta
 const secret = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') || (() => { try { return Object.values(JSON.parse(Deno.env.get('SUPABASE_SECRET_KEYS') || '{}'))[0] as string; } catch { return ''; } })();
 const admin = createClient(Deno.env.get('SUPABASE_URL')!, secret, { auth: { persistSession: false } });
 const KEY = Deno.env.get('GEMINI_API_KEY') || '';
-const MODEL = Deno.env.get('GEMINI_MODEL') || 'gemini-3.5-flash';
+const MODELS = [Deno.env.get('GEMINI_MODEL') || 'gemini-flash-lite-latest', 'gemini-flash-latest'];
 const DAILY = 40;
 
 // keep in step with SPEND in index.html
@@ -67,14 +67,20 @@ Deno.serve(async (req) => {
     if ((use?.n || 0) >= DAILY) return json({ error: 'limit' }, 429);
     await admin.from('slip_usage').upsert({ user_id: user.id, day, n: (use?.n || 0) + 1 });
     const t = /^\d{4}-\d{2}-\d{2}$/.test(String(today)) ? String(today) : day;
-    const ctl = new AbortController(); const timer = setTimeout(() => ctl.abort(), 75_000);
-    const r = await fetch('https://generativelanguage.googleapis.com/v1beta/openai/chat/completions', {
-      method: 'POST', signal: ctl.signal,
-      headers: { 'content-type': 'application/json', authorization: 'Bearer ' + KEY },
-      body: JSON.stringify({ model: MODEL, response_format: { type: 'json_object' }, messages: [{ role: 'user', content: [
-        { type: 'text', text: prompt(t) }, { type: 'image_url', image_url: { url: 'data:image/jpeg;base64,' + b64 } }] }] }),
-    }).finally(() => clearTimeout(timer));
-    if (r.status === 429) return json({ error: 'busy' }, 503);
+    let r: Response | null = null;
+    for (const model of MODELS) { // the second model is a backup for when the first is busy
+      const ctl = new AbortController(); const timer = setTimeout(() => ctl.abort(), 45_000);
+      try {
+        r = await fetch('https://generativelanguage.googleapis.com/v1beta/openai/chat/completions', {
+          method: 'POST', signal: ctl.signal,
+          headers: { 'content-type': 'application/json', authorization: 'Bearer ' + KEY },
+          body: JSON.stringify({ model, response_format: { type: 'json_object' }, messages: [{ role: 'user', content: [
+            { type: 'text', text: prompt(t) }, { type: 'image_url', image_url: { url: 'data:image/jpeg;base64,' + b64 } }] }] }),
+        });
+      } catch { r = null; } finally { clearTimeout(timer); }
+      if (r && r.ok) break;
+    }
+    if (!r || r.status === 429 || r.status >= 500) return json({ error: 'busy' }, 503);
     if (!r.ok) return json({ error: 'model', status: r.status }, 502);
     const out = await r.json();
     let d: Record<string, unknown> = {};

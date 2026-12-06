@@ -356,3 +356,9 @@ grant execute on function public.new_invite(uuid), public.new_helper_invite(uuid
 create table if not exists public.slip_usage (user_id uuid not null references auth.users(id) on delete cascade, day date not null default current_date, n int not null default 0, primary key (user_id, day));
 alter table public.slip_usage enable row level security;
 revoke all on public.slip_usage from anon, authenticated;
+-- 2026-12-06 (2.2.0): "In the house" list for recipes, and a daily limit for recipe help
+alter table public.items drop constraint if exists items_coll_check;
+alter table public.items add constraint items_coll_check check (coll in ('chores','shopping','bills','upkeep','expenses','barcodes','members','prices','activity','budgets','staples','meters','meals','recipes','pantry'));
+create table if not exists public.ai_usage (user_id uuid not null references auth.users(id) on delete cascade, day date not null default current_date, kind text not null, n int not null default 0, primary key (user_id, day, kind));
+alter table public.ai_usage enable row level security;
+revoke all on public.ai_usage from anon, authenticated;

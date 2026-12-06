@@ -7,6 +7,15 @@ Versions follow MAJOR.MINOR.PATCH:
 
 Every release before this one is kept on GitHub as a `backup/vX.Y.Z` branch, so the app can be rolled back.
 
+## 2.2.0
+- Import a recipe (Shop → Meals → Import a recipe): paste a link to a recipe website or social media post, paste the post's text, or add a screenshot. The app lists the ingredients and splits them into "Need to buy", "Already in the house" and "Basics you probably have".
+- Nothing is added to the shopping list until you tick what you will buy and confirm "Yes, add them". You can also save it as a recipe and plan it for a day.
+- What can I cook?: dinner ideas for tonight or the week ahead, based on what is in the house, with what you would still need to buy. Plan a whole week in one go; the meals go on the empty days.
+- In the house: a list of what you have at home. Things you tick off on the shopping list, and groceries from scanned slips, are added by themselves. Remove things when they are used up.
+- Recipe help needs you to be signed in (or the app opened in Claude). It uses Gemini, up to 30 times a day per person.
+- The greeting and the date at the top are now on separate lines.
+- Slips and recipes now use Gemini's faster Flash-Lite model, with the bigger model as a backup when it is busy.
+
 ## 2.1.0
 - Helper accounts: in People, open a person who is not on the app yet and tap "Make a helper invite code". Their sign-in only shows their own jobs (plus jobs for anyone) and the shopping list. The database itself blocks them from money, bills, upkeep, meals, photos, activity and other people's chores, and they can only tick chores off, not change or delete them. Helpers do not get household notifications.
 - To change someone already on the app: set their role to Helper (limited) or anything else (full access) and save.
