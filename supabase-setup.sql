@@ -24,7 +24,7 @@ create table if not exists public.household_invites (
 );
 create table if not exists public.items (
   household_id uuid not null references public.households(id) on delete cascade,
-  coll text not null check (coll in ('chores','shopping','bills','upkeep','expenses','barcodes','members')),
+  coll text not null check (coll in ('chores','shopping','bills','upkeep','expenses','barcodes','members','prices')),
   id text not null check (char_length(id) between 1 and 190),
   data jsonb not null check (pg_column_size(data) < 20000),
   updated_at timestamptz not null default now(),
@@ -185,3 +185,7 @@ begin
 end $$;
 revoke all on function public.new_invite(uuid) from public, anon;
 grant execute on function public.new_invite(uuid) to authenticated;
+
+-- 2026-12-06: allow the 'prices' list (price memory)
+alter table public.items drop constraint if exists items_coll_check;
+alter table public.items add constraint items_coll_check check (coll in ('chores','shopping','bills','upkeep','expenses','barcodes','members','prices'));

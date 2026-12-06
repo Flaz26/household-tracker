@@ -228,12 +228,20 @@ textarea.ln{min-height:140px;font:13px/1.4 ui-monospace,monospace;border:1.5px s
 .camacts{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin-top:14px}
 .shut{width:74px;height:74px;border-radius:50%;border:5px solid var(--p3);background:var(--lime);color:var(--lime-ink);display:grid;place-items:center;padding:0}
 .shut:active{transform:scale(.94)}
-.rb{width:50px;height:50px;border-radius:50%;border:0;background:var(--p2);color:var(--pk);display:grid;place-items:center;justify-self:start}
-.rb.on{background:var(--lime);color:var(--lime-ink)}.rb+.rb,.camacts>.rb:last-child{justify-self:end}
+.cb{width:50px;height:50px;border-radius:50%;border:0;background:var(--p2);color:var(--pk);display:grid;place-items:center}
+.cb.on{background:var(--lime);color:var(--lime-ink)}
 .camlab{display:block;text-align:center;font-size:12px;font-weight:600;color:var(--pmute);margin-top:6px}
 .where{background:var(--p2);border-radius:20px;padding:14px;margin-top:16px}
 .where b{display:flex;gap:8px;align-items:center;font-size:14px}.where p{margin:6px 0 10px;color:var(--pmute);font-size:13px}
 .where .chips a{text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.prow{display:grid;grid-template-columns:1fr 1.4fr;gap:14px}.prow .ln{min-height:44px;font-size:17px}
+.deal{display:flex;gap:6px;align-items:center;margin:10px 0 0!important;color:var(--pk)!important;font-weight:700;background:var(--lime-t);border-radius:12px;padding:8px 10px}
+.deal:empty{display:none}
+.ph{margin-top:10px}.ph summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--pmute);min-height:32px;display:flex;align-items:center}
+.ph ul{list-style:none;margin:4px 0 0;padding:0}.ph li{display:flex;align-items:center;gap:10px;min-height:40px;border-top:1px solid var(--pline)}
+.ph li span{font-weight:700;min-width:84px}.ph li small{flex:1;color:var(--pmute);font-size:13px}
+.ph li button{border:0;background:none;color:var(--pmute);font-size:20px;width:40px;height:40px}
+.pr{color:var(--lime-d);font-weight:700}.pr.sp{background:var(--lime);color:var(--lime-ink);border-radius:6px;padding:0 5px}
 .spin{width:22px;height:22px;border-radius:50%;border:3px solid var(--p3);border-top-color:var(--lime);animation:sp 1s linear infinite;flex:none}
 @keyframes sp{to{transform:rotate(360deg)}}
 .code{font-variant-numeric:tabular-nums;letter-spacing:.08em}
@@ -295,7 +303,7 @@ button,.tb a,.chip,.day{-webkit-user-select:none;user-select:none;-webkit-touch-
 <input type="file" accept="image/*" class="vh" id="picSlip" tabindex="-1" aria-hidden="true">
 <script>
 {
-const COLS=['chores','shopping','bills','upkeep','expenses','barcodes','members'];
+const COLS=['chores','shopping','bills','upkeep','expenses','barcodes','members','prices'];
 const S={};for(const c of COLS)S[c]={};
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -486,7 +494,7 @@ function vShop(){
     h+='<form class="quick" id="quick"><input name="q" placeholder="Or type an item, e.g. 2 L Milk" aria-label="Add an item" autocomplete="off"><button class="btn" aria-label="Add item">'+ARROW+'</button></form>'}
   if(!E.length)return h+'<div class="card"><p class="empty">The list is empty. Scan a barcode or type what you ran out of, then tick items off in the shop.</p></div>';
   for(const a of AISLES){const g=E.filter(([,o])=>(AISLES.includes(o.cat)?o.cat:'Other')===a).sort((x,y)=>(!!x[1].got-!!y[1].got)||String(x[1].title).localeCompare(y[1].title));
-    if(g.length)h+='<div class="card"><div class="grp">'+esc(a)+'<small>'+g.filter(([,o])=>!o.got).length+'</small></div><ul class="rows">'+g.map(([id,o])=>row('shopping',id,o,esc(o.qty||''),'',o.got)).join('')+'</ul></div>'}
+    if(g.length)h+='<div class="card"><div class="grp">'+esc(a)+'<small>'+g.filter(([,o])=>!o.got).length+'</small></div><ul class="rows">'+g.map(([id,o])=>row('shopping',id,o,[esc(o.qty||''),rowPrice(o)].filter(Boolean).join(' · '),'',o.got)).join('')+'</ul></div>'}
   return h;
 }
 function vMoney(){
@@ -540,7 +548,7 @@ function fields(c,d){let h='';
     if(d.who==='@me')h+=inp('myname','Your name, so the chore can be yours',d.myname||ME.name||'','e.g. Gerhard',' autocomplete="given-name"');
     else h+='<input class="ln" id="f-who" name="who" value="'+esc(known(d.who)?'':d.who)+'" placeholder="Or type another name" aria-label="Someone else">';
     h+='<label class="fl">Repeats</label>'+chips('repeat',[['none','Once'],['daily','Daily'],['weekly','Weekly'],['monthly','Monthly']],d.repeat)+dateField('due',d.due,'Due')}
-  if(c==='shopping')h+=inp('title','Item',d.title,'Milk')+inp('qty','How many',d.qty,'2 L')+'<label class="fl">Aisle</label>'+chips('cat',AISLES.map(a=>[a,a]),d.cat);
+  if(c==='shopping')h+=inp('title','Item',d.title,'Milk')+inp('qty','How many',d.qty,'2 L')+'<label class="fl">Aisle</label>'+chips('cat',AISLES.map(a=>[a,a]),d.cat)+priceFields(d,sheet&&(sheet.code||(sheet.id&&S.shopping[sheet.id]&&S.shopping[sheet.id].code)));
   if(c==='bills')h+=inp('title','What',d.title,'Electricity')+inp('amount','Amount'+(cur?' ('+esc(cur)+')':''),d.amount,'0.00',AMT)+'<label class="fl">Repeats</label>'+chips('repeat',[['monthly','Monthly'],['yearly','Yearly'],['once','Once']],d.repeat)+dateField('due',d.due,'Due');
   if(c==='members')h+=inp('title','Name',d.title,'e.g. Sam')+'<label class="fl">Role</label>'+chips('role',ROLES.map(r=>[r,r]),d.role)+'<label class="fl">Colour</label><div class="chips">'+SWATCH.map(([v,n])=>'<button type="button" class="sw'+(v===d.color?' on':'')+'" style="background:'+v+'" data-a="chip" data-k="color" data-v="'+v+'" aria-label="'+n+'"></button>').join('')+'</div>';
   if(c==='expenses')h+=inp('title','Where',d.title,'Store name')+inp('amount','Total'+(cur?' ('+esc(cur)+')':''),d.amount,'0.00',AMT)+dateField('date',d.date,'Date',true)+'<label class="fl">Category</label>'+chips('cat',SPEND.map(a=>[a,a]),d.cat);
@@ -565,6 +573,7 @@ function clean(c,d){const o={...d};o.title=String(o.title||'').trim();
   if(c==='bills'||c==='expenses')o.amount=Math.max(0,Math.round((Number(o.amount)||0)*100)/100);
   if(c==='upkeep')o.every=Math.max(1,Math.round(Number(o.every)||6));
   if(c==='chores'){o.who=String(o.who||'').trim();delete o.myname}
+  if(c==='shopping'){delete o.price;delete o.shop}
   return o}
 function submitSheet(){
   if(sheet.c==='scan')return saveScan();
@@ -576,12 +585,40 @@ function submitSheet(){
   const{c,id,d}=sheet,o=clean(c,d);
   if(!o.title){$('err').textContent='Give it a name first.';$('f-title').focus();return}
   if(c==='chores'&&o.who==='@me'){const n=String(d.myname||'').trim();if(!n){$('err').textContent='Type your name so this chore can be yours.';$('f-myname').focus();return}o.who=addMe(n)}
+  if(c==='shopping'&&String(d.price||'').trim()&&!toPrice(d.price)){$('err').textContent='That price does not look right.';$('f-price').focus();return}
+  let pn='';if(c==='shopping'&&recordPrice(o.code||(id&&S.shopping[id]&&S.shopping[id].code),o.title,d.price,d.shop))pn=' · price saved';
   const nid=id||uid();if(!id)o.created=Date.now();
   if(c==='chores'&&id&&o.due>=today())o.done=false;
   if(c==='members'){if(ents('members').some(([i,x])=>i!==id&&String(x.title).toLowerCase()===o.title.toLowerCase())){$('err').textContent='There is already a member called '+o.title+'.';return}
     const old=id&&S.members[id]&&S.members[id].title;if(old&&old!==o.title)for(const[i,x]of ents('chores'))if(x.who===old)save('chores',i,{...x,who:o.title},true)}
-  save(c,nid,o);buzz();closeSheet();toast(id?'Saved':KIND[c]+' added',id?null:()=>remove(c,nid));
+  save(c,nid,o);buzz();closeSheet();toast((id?'Saved':KIND[c]+' added')+pn,id?null:()=>remove(c,nid));
 }
+
+/* ---------- price memory: every price the household records, per product (barcode, or name) ---------- */
+const normT=t=>String(t||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const pKey=(code,title)=>code?String(code):'t:'+normT(title).slice(0,120);
+const toPrice=v=>{const n=Number(String(v??'').replace(/[^\d.,]/g,'').replace(',','.'));return n>0&&n<1e6?Math.round(n*100)/100:0};
+function priceList(code,title){const t=normT(title),ks=[code&&String(code),t&&'t:'+t].filter(Boolean);
+  return ents('prices').filter(([,o])=>ks.includes(o.key)||(t&&normT(o.title)===t)).sort((a,b)=>String(b[1].date).localeCompare(String(a[1].date))||(b[1].at||0)-(a[1].at||0))}
+function priceStats(L){const v=L.map(([,o])=>Number(o.price)).filter(n=>n>0);if(!v.length)return null;const srt=[...v].sort((a,b)=>a-b);
+  let low=L[0][1];for(const[,o]of L)if(Number(o.price)>0&&Number(o.price)<Number(low.price))low=o;
+  return{last:L[0][1],low,usual:srt[Math.floor(srt.length/2)],n:v.length}}
+const isSpecial=(p,st)=>!!(st&&st.n>=2&&p>0&&p<=st.usual*.9);
+const priceLine=st=>st?'Last '+money(st.last.price)+(st.last.shop?' at '+st.last.shop:'')+' · '+nice(st.last.date)+(st.n>1&&Number(st.low.price)<Number(st.last.price)?'. Lowest '+money(st.low.price)+(st.low.shop?' at '+st.low.shop:''):''):'';
+function recordPrice(code,title,price,shop,date){const p=toPrice(price);if(!p||!String(title||'').trim())return false;
+  save('prices',uid(),{key:pKey(code,title),code:code||'',title:String(title).trim().slice(0,80),price:p,shop:String(shop||'').trim().slice(0,40),date:isDate(date)?date:today(),at:Date.now(),by:ME.name||''},true);return true}
+function shopNames(){const m=new Map(),add=(x,w)=>{x=String(x||'').trim();if(x&&x!=='Shop')m.set(x,(m.get(x)||0)+w)};for(const[,o]of ents('prices'))add(o.shop,1);for(const[,o]of ents('expenses'))if(o.cat==='Groceries')add(o.title,1);return[...m].sort((a,b)=>b[1]-a[1]).map(x=>x[0]).slice(0,6)}
+const ITAG=svg('<path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/>',18);
+function dealText(){if(!sheet||!sheet.d)return'';const st=priceStats(priceList(sheet.pcode,sheet.d.title)),p=toPrice(sheet.d.price);return isSpecial(p,st)?'★ Lower than usual ('+money(st.usual)+'). Looks like a special.':''}
+function priceFields(d,code){if(sheet)sheet.pcode=code||'';const L=priceList(code,d.title),st=priceStats(L);
+  let h='<div class="where"><b>'+ITAG+'Price</b><p>'+(st?esc(priceLine(st))+'.':'Add the shelf or till price. Next time you will see if it is cheaper, or on special.')+'</p>';
+  h+='<div class="prow"><input class="ln" name="price" id="f-price" inputmode="decimal" placeholder="'+esc((cur?cur+' ':'')+'0.00')+'" value="'+esc(d.price||'')+'" aria-label="Price" autocomplete="off"><input class="ln" name="shop" id="f-shop" placeholder="Shop, e.g. Checkers" value="'+esc(d.shop||'')+'" aria-label="Shop" autocomplete="off"></div>';
+  const sh=shopNames();if(sh.length)h+='<div class="chips" style="margin-top:10px">'+sh.map(x=>'<button type="button" class="chip'+(x===d.shop?' on':'')+'" data-a="chip" data-k="shop" data-v="'+esc(x)+'">'+esc(x)+'</button>').join('')+'</div>';
+  h+='<p class="deal" id="deal" role="status">'+esc(dealText())+'</p>';
+  if(L.length)h+='<details class="ph"'+(sheet&&sheet.phOpen?' open':'')+'><summary>Price history ('+L.length+')</summary><ul>'+L.slice(0,15).map(([id,o])=>'<li><span>'+esc(money(o.price))+'</span><small>'+esc([o.shop,nice(o.date)].filter(Boolean).join(' · '))+'</small>'+(writable?'<button type="button" data-a="delprice" data-id="'+esc(id)+'" aria-label="Delete this price">×</button>':'')+'</li>').join('')+'</ul></details>';
+  return h+'</div>'}
+function rowPrice(o){const st=priceStats(priceList(o.code,o.title));if(!st)return'';const sp=st.n>=2&&Number(st.last.price)<=st.usual*.9;
+  return '<span class="pr'+(sp?' sp':'')+'">'+esc(money(st.last.price))+'</span>'+(st.last.shop?' '+esc(st.last.shop):'')}
 
 /* ---------- scanning: camera photo -> barcode digits (on the device) and/or Claude reading the photo ---------- */
 function pick(id){const i=$(id);i.value='';i.click()}
@@ -596,16 +633,16 @@ async function decode(im){
     for(const [mx,rot] of [[1400,0],[900,0],[1400,1]]){try{const r=await new Z.BrowserMultiFormatReader(H).decodeFromImageUrl(toCanvas(im,mx,rot).toDataURL('image/jpeg',.92));if(r)return r.getText()}catch(e){}}}catch(e){}
   return null}
 const okCode=c=>/^[0-9A-Za-z\-.]{4,48}$/.test(String(c||''));
-function addItem(o,code){const ex=ents('shopping').find(([,x])=>!x.got&&String(x.title).toLowerCase()===String(o.title).toLowerCase());
-  if(ex){toast(o.title+' is already on the list',null);return}
+function addItem(o,code,pr){const ex=ents('shopping').find(([,x])=>!x.got&&String(x.title).toLowerCase()===String(o.title).toLowerCase());
+  if(ex){if(code&&!ex[1].code)save('shopping',ex[0],{...ex[1],code},true);if(pr)render();toast(o.title+' is already on the list'+(pr?' · price saved':''),null);return}
   const id=uid();save('shopping',id,{title:o.title,qty:o.qty||'',cat:AISLES.includes(o.cat)?o.cat:'Other',code:code||'',created:Date.now()});buzz();
-  toast('Added '+o.title,()=>remove('shopping',id))}
+  toast('Added '+o.title+(pr?' · price saved':''),()=>remove('shopping',id))}
 async function onBarPhoto(file,pre){
   if(!file)return;let L;try{L=await loadImage(file)}catch(e){toast('That photo could not be opened. Try another.',null);return}
   sheet={c:'scan',mode:'bar',state:'busy',msg:'Reading the barcode…',img:L.u,d:{title:'',qty:'',cat:'Other'},code:null};drawSheet();showSheet();
   const code=pre||await decode(L.im);if(!sheet||sheet.img!==L.u)return;sheet.code=okCode(code)?code:null;
   const known=sheet.code&&S.barcodes[sheet.code];
-  if(known){const k={title:known.title,qty:known.qty,cat:known.cat};closeSheet();addItem(k,code);return}
+  if(known){sheet.d={title:known.title,qty:known.qty||'',cat:known.cat||'Other'};const st=priceStats(priceList(sheet.code,known.title));sheet.note=st?'Scanned before. Check the price on the shelf.':'Scanned before. Add the price if you like, then add it.';sheet.state='result';drawSheet();return}
   if(sample&&canImg){sheet.msg=sheet.code?'Barcode '+sheet.code+'. Asking Claude what it is…':'Asking Claude to read the label…';drawSheet();
     const ctl=new AbortController();sheet.ctl=ctl;
     try{const r=await sample.json('This photo was taken in a home to add a grocery or household product to a shopping list by its barcode. '+(sheet.code?'The barcode decoded on the device is '+sheet.code+'. ':'The device could not decode the barcode; read the digits printed under it if you can. ')+
@@ -627,18 +664,21 @@ async function onSlipPhoto(file){
   if(!(sample&&canImg)){if(!navigator.onLine&&!window.Tesseract){sheet.state='result';sheet.note='Reading slips needs a connection the first time. Enter the total yourself.';drawSheet();return}
     sheet.msg='Reading your slip on this phone…';drawSheet();const r=await ocrSlip(file);if(!sheet||sheet.img!==L.u)return;
     if(r){sheet.d={title:r.store||'Shop',amount:r.total?String(r.total):'',date:r.date||today(),cat:'Groceries'};const low=r.text.toLowerCase();
-      sheet.match=ents('shopping').filter(([,o])=>!o.got&&String(o.title).toLowerCase().split(/\s+/).filter(x=>x.length>3).some(w=>low.includes(w))).map(([id])=>id);
+      const ws=o=>String(o.title).toLowerCase().split(/\s+/).filter(x=>x.length>3);sheet.match=ents('shopping').filter(([,o])=>!o.got&&ws(o).some(w=>low.includes(w))).map(([id])=>id);
+      sheet.prices={};for(const id of sheet.match){const l=r.lines.find(x=>ws(S.shopping[id]).some(w=>x.toLowerCase().includes(w))&&lineNum(x));if(l)sheet.prices[id]=toPrice(lineNum(l))}
       sheet.note=r.total?'Check the total, then save. Phone reading is not perfect.':'The total was hard to read. Type it in.'}
     else sheet.note='The slip could not be read. Enter the total yourself.';
     sheet.state='result';drawSheet();return}
   const ctl=new AbortController();sheet.ctl=ctl;
-  try{const r=await sample.json('This is a photo of a shop receipt (till slip). Read it carefully. Today is '+today()+'. Reply with only JSON: {"store": store name or null, "date": purchase date as "YYYY-MM-DD" or null, "total": the final amount paid as a number (after discounts, including tax; ignore change given and cash tendered) or null, "currency": symbol or code as printed or null, "category": one of '+JSON.stringify(SPEND.filter(x=>x!=='Bills'))+', "items": up to 40 purchased item names, each rewritten in plain words (e.g. "Full cream milk"), "readable": true if the total is clearly legible}.',{images:[file],signal:ctl.signal});
+  try{const r=await sample.json('This is a photo of a shop receipt (till slip). Read it carefully. Today is '+today()+'. Reply with only JSON: {"store": store name or null, "date": purchase date as "YYYY-MM-DD" or null, "total": the final amount paid as a number (after discounts, including tax; ignore change given and cash tendered) or null, "currency": symbol or code as printed or null, "category": one of '+JSON.stringify(SPEND.filter(x=>x!=='Bills'))+', "items": up to 40 purchased items as objects {"name": the item rewritten in plain words (e.g. "Full cream milk"), "price": the price paid for that line as a number or null}, "readable": true if the total is clearly legible}.',{images:[file],signal:ctl.signal});
     if(!sheet||sheet.ctl!==ctl)return;
     const tot=Number(r&&r.total);
     sheet.d={title:String(r&&r.store||'Shop').slice(0,60),amount:isFinite(tot)&&tot>0?String(Math.round(tot*100)/100):'',date:isDate(r&&r.date)&&diff(r.date)<=0?r.date:today(),cat:SPEND.includes(r&&r.category)?r.category:'Groceries'};
     if(!cur&&r&&r.currency&&String(r.currency).length<=4){cur=String(r.currency);try{localStorage.setItem('ht-cur',cur)}catch(e){}}
-    const items=Array.isArray(r&&r.items)?r.items.map(x=>String(x).toLowerCase()).slice(0,60):[];
-    sheet.match=ents('shopping').filter(([,o])=>!o.got&&items.some(it=>{const t=String(o.title).toLowerCase();const w=t.split(/\s+/).filter(x=>x.length>2);return it.includes(t)||t.includes(it)||w.some(x=>it.includes(x))})).map(([id])=>id);
+    const raw=Array.isArray(r&&r.items)?r.items.slice(0,60):[],items=raw.map(x=>String(x&&typeof x==='object'?x.name||'':x).toLowerCase());
+    const hit=(o,it)=>{const t=String(o.title).toLowerCase();const w=t.split(/\s+/).filter(x=>x.length>2);return!!it&&(it.includes(t)||t.includes(it)||w.some(x=>it.includes(x)))};
+    sheet.match=ents('shopping').filter(([,o])=>!o.got&&items.some(it=>hit(o,it))).map(([id])=>id);
+    sheet.prices={};for(const id of sheet.match){const i=items.findIndex(it=>hit(S.shopping[id],it)),pv=i>=0&&raw[i]&&typeof raw[i]==='object'?toPrice(raw[i].price):0;if(pv)sheet.prices[id]=pv}
     sheet.note=r&&r.readable===false||!sheet.d.amount?'Part of the slip was hard to read. Check the total.':'Check the details, then save.';
   }catch(e){if(e&&e.code==='cancelled')return;if(e&&(e.code==='not_granted'||e.code==='images_unavailable'||e.code==='sampling_disabled'))canImg=false;
     sheet.note=e&&e.code==='rate_limited'?'Claude is busy right now. Enter the total yourself or try again later.':'The slip could not be read. Enter the total yourself, or retake the photo flat and in good light.'}
@@ -649,16 +689,17 @@ async function offLookup(code){try{const ctl=new AbortController(),t=setTimeout(
   const j=await r.json();const p=j&&j.status===1&&j.product;if(!p||!p.product_name)return null;
   const tags=(p.categories_tags||[]).join(' ');const cat=/dair|milk|chees|yogh|egg/.test(tags)?'Dairy & eggs':/frozen/.test(tags)?'Frozen':/beverage|drink|water|juice|coffee|tea/.test(tags)?'Drinks':/meat|fish|seafood|poultry/.test(tags)?'Meat & fish':/bread|bakery|pastr/.test(tags)?'Bakery':/fruit|vegetable/.test(tags)?'Fruit & veg':/hygiene|cosmetic|toothpaste|shampoo|soap/.test(tags)?'Personal care':/cleaning|household|detergent/.test(tags)?'Household':'Pantry';
   return{title:[String(p.brands||'').split(',')[0].trim(),p.product_name].filter(Boolean).join(' ').slice(0,80),qty:String(p.quantity||'').slice(0,30),cat,stores:String(p.stores||'').split(',').map(x=>x.trim()).filter(Boolean).slice(0,5)}}catch(e){return null}}
+const lineNum=l=>{const m=String(l).replace(/,(\d{2})\b/g,'.$1').match(/(\d{1,3}(?:[ ,]\d{3})*|\d+)\.\d{2}(?!\d)/g);return m?Number(m[m.length-1].replace(/[ ,]/g,'')):null};
 const TESS='https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/dist/tesseract.min.js';
 async function ocrSlip(file){try{if(!window.Tesseract)await loadScript(TESS);
   const {data}=await Tesseract.recognize(file,'eng');const text=String(data&&data.text||'');if(!text.trim())return null;
-  const lines=text.split('\n').map(x=>x.trim()).filter(Boolean),num=l=>{const m=l.replace(/,(\d{2})\b/g,'.$1').match(/(\d{1,3}(?:[ ,]\d{3})*|\d+)\.\d{2}(?!\d)/g);return m?Number(m[m.length-1].replace(/[ ,]/g,'')):null};
+  const lines=text.split('\n').map(x=>x.trim()).filter(Boolean),num=lineNum;
   let total=null;for(const l of lines){if(/sub\s*-?total|vat|tax|change|cash|tendered|saving/i.test(l))continue;if(/total|amount\s+due|balance\s+due|to\s+pay|payable/i.test(l)){const n=num(l);if(n)total=n}}
   if(!total){const all=lines.map(num).filter(n=>n&&n<100000);if(all.length)total=Math.max(...all)}
   const dm=text.match(/(20\d{2})[-\/.](\d{1,2})[-\/.](\d{1,2})|(\d{1,2})[-\/.](\d{1,2})[-\/.](20\d{2})/);let date=null;
   if(dm){const d=dm[1]?dm[1]+'-'+pad(dm[2])+'-'+pad(dm[3]):dm[6]+'-'+pad(dm[5])+'-'+pad(dm[4]);if(isDate(d)&&diff(d)<=0&&diff(d)>-400)date=d}
   const store=(lines.find(l=>/[A-Za-z]{3,}/.test(l)&&!/tax|invoice|receipt|tel|vat|www/i.test(l))||'Shop').replace(/[^A-Za-z0-9 &'.-]/g,'').trim().slice(0,40);
-  return{total:total?Math.round(total*100)/100:null,date,store,text}}catch(e){return null}}
+  return{total:total?Math.round(total*100)/100:null,date,store,text,lines}}catch(e){return null}}
 function drawScan(){
   const s=sheet;if(s.mode==='live')return drawLive();const bar=s.mode==='bar';let h='<div class="grab"></div><h2>Scan <b>'+(bar?'barcode':'slip')+'</b></h2>';
   h+='<div class="shot"><img src="'+esc(s.img)+'" alt="Your photo"><div style="flex:1">'+(s.state==='busy'?'<b>'+esc(s.msg)+'</b><small>'+(bar?'Hold on a second.':'This can take up to a minute.')+'</small>':'<b>'+(bar?(s.code?'Barcode <span class="code">'+esc(s.code)+'</span>':'No barcode read'):'Slip read')+'</b><small>'+esc(s.note||'')+'</small>')+'</div>'+(s.state==='busy'?'<span class="spin" aria-hidden="true"></span>':'')+'</div>';
@@ -710,9 +751,9 @@ async function torchLive(){if(!cam||!cam.canTorch)return;cam.torch=!cam.torch;tr
 function drawLive(){
   $('sheet').innerHTML='<div class="grab"></div><h2>Scan <b>barcode</b></h2><div class="cam" id="camw"><video id="camv" playsinline muted autoplay></video><div class="aim" aria-hidden="true"></div></div>'+
     '<p class="camtip" id="camtip" role="status">'+esc(sheet.tip||'')+'</p>'+
-    '<div class="camacts">'+(cam&&cam.canTorch?'<div><button type="button" class="rb'+(cam.torch?' on':'')+'" id="torchb" data-a="torch" aria-pressed="'+!!cam.torch+'" aria-label="Torch">'+svg('<path d="M7 2h10l-2 6H9zM9 8h6v12a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2z"/>',22)+'</button></div>':'<div><button type="button" class="rb" data-a="livepick" aria-label="Pick a photo">'+svg('<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/>',22)+'</button></div>')+
+    '<div class="camacts">'+(cam&&cam.canTorch?'<div><button type="button" class="cb'+(cam.torch?' on':'')+'" id="torchb" data-a="torch" aria-pressed="'+!!cam.torch+'" aria-label="Torch">'+svg('<path d="M7 2h10l-2 6H9zM9 8h6v12a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2z"/>',22)+'</button></div>':'<div><button type="button" class="cb" data-a="livepick" aria-label="Pick a photo">'+svg('<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/>',22)+'</button></div>')+
     '<div><button type="button" class="shut" data-a="snap" aria-label="Take a photo of the barcode">'+svg('<path d="M4 8a2 2 0 0 1 2-2h2l1.5-2h5L16 6h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/>',30,2)+'</button><span class="camlab">Take photo</span></div>'+
-    '<div style="justify-self:end"><button type="button" class="rb" data-a="cancel" aria-label="Close camera">'+svg('<path d="M6 6l12 12M18 6L6 18"/>',22)+'</button></div></div>';
+    '<div style="justify-self:end"><button type="button" class="cb" data-a="cancel" aria-label="Close camera">'+svg('<path d="M6 6l12 12M18 6L6 18"/>',22)+'</button></div></div>';
   if(cam&&cam.stream){const v=$('camv');v.srcObject=cam.stream;v.play().catch(()=>{})}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&cam){closeSheet()}});
 
@@ -720,13 +761,14 @@ function saveScan(){
   const s=sheet;if(s.state==='busy')return;
   if(s.mode==='bar'){const o=clean('shopping',s.d);if(!o.title){$('err').textContent='Give it a name first.';$('f-title').focus();return}
     if(s.code)save('barcodes',s.code.replace(/[^0-9A-Za-z\-.]/g,''),{title:o.title,qty:o.qty||'',cat:o.cat,updated:Date.now()},true);
-    const code=s.code;closeSheet();addItem(o,code);return}
+    if(String(s.d.price||'').trim()&&!toPrice(s.d.price)){$('err').textContent='That price does not look right.';$('f-price').focus();return}
+    const code=s.code,pr=recordPrice(code,o.title,s.d.price,s.d.shop);closeSheet();addItem(o,code,pr);return}
   const o=clean('expenses',s.d);if(!o.title)o.title='Shop';
   if(!o.amount){$('err').textContent='Enter the total first.';$('f-amount').focus();return}
   const id=uid(),ticked=s.tickOff?s.match.filter(i=>S.shopping[i]):[],prev=ticked.map(i=>[i,{...S.shopping[i]}]);
-  save('expenses',id,{...o,source:'slip',created:Date.now()});for(const[i,x]of prev)save('shopping',i,{...x,got:true},true);
+  save('expenses',id,{...o,source:'slip',created:Date.now()});let np=0;for(const[i,pv]of Object.entries(s.prices||{}))if(S.shopping[i]&&recordPrice(S.shopping[i].code,S.shopping[i].title,pv,o.title,o.date))np++;for(const[i,x]of prev)save('shopping',i,{...x,got:true},true);
   spM=String(o.date).slice(0,7);closeSheet();buzz();render();
-  toast('Saved '+money(o.amount)+(ticked.length?' · ticked '+ticked.length:''),()=>{remove('expenses',id);for(const[i,x]of prev)save('shopping',i,x)});
+  toast('Saved '+money(o.amount)+(ticked.length?' · ticked '+ticked.length:'')+(np?' · '+np+' price'+(np>1?'s':''):''),()=>{remove('expenses',id);for(const[i,x]of prev)save('shopping',i,x)});
 }
 
 
@@ -802,6 +844,7 @@ document.addEventListener('click',e=>{
   else if(a==='cancel')closeSheet();
   else if(a==='scanbar'){if(sheet)closeSheet();startLive()}
   else if(a==='snap')snapLive();
+  else if(a==='delprice'){const pid=b.dataset.id,old=S.prices[pid];if(old){remove('prices',pid);if(sheet){sheet.phOpen=true;drawSheet()}toast('Price deleted',()=>save('prices',pid,old))}}
   else if(a==='torch')torchLive();
   else if(a==='livepick'){closeSheet();pick('picBar')}
   else if(a==='pickbar')pick('picBar');
@@ -827,7 +870,7 @@ document.addEventListener('click',e=>{
 });
 for(const[i,f]of[['camBar',onBarPhoto],['picBar',onBarPhoto],['camSlip',onSlipPhoto],['picSlip',onSlipPhoto]])$(i).addEventListener('change',e=>f(e.target.files&&e.target.files[0]));
 $('sheet').addEventListener('input',e=>{const ck=e.target.dataset&&e.target.dataset.ck;if(ck&&hexOk(e.target.value)){setColor(ck,e.target.value.toLowerCase());const x=$('cx-'+ck);if(x)x.textContent=e.target.value;return}
-  const n=e.target.name;if(sheet&&sheet.d&&n){if(n==='txt'){sheet.d.txt=e.target.value;return}sheet.d[n]=e.target.value;for(const ch of $('sheet').querySelectorAll('.chip[data-k="'+n+'"]'))ch.classList.toggle('on',ch.dataset.v===String(e.target.value))}});
+  const n=e.target.name;if(sheet&&sheet.d&&n){if(n==='txt'){sheet.d.txt=e.target.value;return}sheet.d[n]=e.target.value;if(n==='price'){const dl=$('deal');if(dl)dl.textContent=dealText()}for(const ch of $('sheet').querySelectorAll('.chip[data-k="'+n+'"]'))ch.classList.toggle('on',ch.dataset.v===String(e.target.value))}});
 $('sheet').addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.ck&&sheet&&sheet.c==='theme')drawSheet()});
 $('sheet').addEventListener('submit',e=>{e.preventDefault();submitSheet()});
 document.addEventListener('submit',e=>{if(e.target.id==='askme'){e.preventDefault();const n=e.target.n.value.trim();if(n){addMe(n);toast('Welcome, '+n,null)}return}
