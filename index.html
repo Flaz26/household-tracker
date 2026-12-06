@@ -219,12 +219,12 @@ textarea.ln{min-height:140px;font:13px/1.4 ui-monospace,monospace;border:1.5px s
 .hint button{border:0;background:none;color:var(--ink);font-weight:700;text-decoration:underline;padding:6px 2px;font-size:13px}
 @property --ni{syntax:'<number>';inherits:true;initial-value:0}
 .tabbar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,560px);z-index:5;transition:--ni .55s cubic-bezier(.5,0,.15,1)}
-.tb{background:var(--card);border-radius:28px 28px 0 0;height:calc(76px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);display:grid;grid-template-columns:repeat(5,1fr);align-items:center;
--webkit-mask:radial-gradient(circle 40px at calc(var(--ni) * 20% + 10%) 0,#0000 39px,#000 40px);mask:radial-gradient(circle 40px at calc(var(--ni) * 20% + 10%) 0,#0000 39px,#000 40px);box-shadow:0 -8px 30px rgba(0,0,0,.06)}
+.tb{background:var(--card);border-radius:28px 28px 0 0;height:calc(76px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);display:grid;grid-template-columns:repeat(6,1fr);align-items:center;
+-webkit-mask:radial-gradient(circle 38px at calc(var(--ni) * 100% / 6 + 100% / 12) 0,#0000 37px,#000 38px);mask:radial-gradient(circle 38px at calc(var(--ni) * 100% / 6 + 100% / 12) 0,#0000 37px,#000 38px);box-shadow:0 -8px 30px rgba(0,0,0,.06)}
 .tb a{display:grid;justify-items:center;gap:3px;font-size:11px;font-weight:600;color:var(--mute);text-decoration:none;min-height:60px;align-content:end;padding-bottom:6px}
 .tb a svg{transition:opacity .2s,transform .4s cubic-bezier(.3,1.3,.5,1)}
 .tb a.on{color:var(--ink);font-weight:800}.tb a.on svg{opacity:0;transform:translateY(-22px) scale(.5)}
-.bub{position:absolute;top:-25px;left:calc(var(--ni) * 20% + 10%);width:58px;height:58px;margin-left:-29px;border-radius:50%;background:var(--lime);color:var(--lime-ink);display:grid;place-items:center;box-shadow:0 10px 24px color-mix(in srgb,var(--lime) 40%,transparent);pointer-events:none}
+.bub{position:absolute;top:-24px;left:calc(var(--ni) * 100% / 6 + 100% / 12);width:54px;height:54px;margin-left:-27px;border-radius:50%;background:var(--lime);color:var(--lime-ink);display:grid;place-items:center;box-shadow:0 10px 24px color-mix(in srgb,var(--lime) 40%,transparent);pointer-events:none}
 .bub.go{animation:blob .55s cubic-bezier(.5,0,.15,1)}
 @keyframes blob{35%{transform:scale(1.2,.8)}70%{transform:scale(.94,1.07)}}
 .bub svg{animation:morph .5s cubic-bezier(.3,1.5,.5,1) both}
@@ -345,19 +345,19 @@ button,.tb a,.chip,.day{-webkit-user-select:none;user-select:none;-webkit-touch-
 }
 /* large tablets, laptops, desktops: side rail; the lime bubble becomes a pill that slides vertically */
 @media(min-width:1000px),(orientation:landscape) and (max-height:520px) and (min-width:600px){
-  .tabbar{--row:84px}
+  .tabbar{--row:76px}
   .app{max-width:1180px;padding:32px 40px 48px 144px}
   .tabbar{left:0;top:0;bottom:0;transform:none;width:104px}
-  .tb{height:100%;padding:0;border-radius:0 32px 32px 0;grid-template-columns:1fr;grid-template-rows:repeat(5,var(--row));align-content:center;-webkit-mask:none;mask:none;box-shadow:8px 0 30px rgba(0,0,0,.05)}
+  .tb{height:100%;padding:0;border-radius:0 32px 32px 0;grid-template-columns:1fr;grid-template-rows:repeat(6,var(--row));align-content:center;-webkit-mask:none;mask:none;box-shadow:8px 0 30px rgba(0,0,0,.05)}
   .tb a{min-height:var(--row);align-content:center;padding:0;gap:8px;font-size:12px;position:relative;z-index:1}
   .tb a.on svg{opacity:1;transform:none}
-  .bub{left:20px;margin-left:0;top:calc(50% - var(--row) * 2.5 + var(--ni) * var(--row) + var(--row) / 2 - 30px);width:64px;height:36px;border-radius:18px;box-shadow:none;z-index:0}
+  .bub{left:20px;margin-left:0;top:calc(50% - var(--row) * 3 + var(--ni) * var(--row) + var(--row) / 2 - 30px);width:64px;height:36px;border-radius:18px;box-shadow:none;z-index:0}
   .bub svg{display:none}
   .tb a.on{color:var(--lime-ink)}:root .tb a.on{color:var(--ink)}.tb a.on svg{color:var(--lime-ink)}
   
   #toast{bottom:40px;left:calc(50% + 52px)}
 }
-@media(orientation:landscape) and (max-height:520px) and (min-width:600px){.tabbar{--row:max(56px,calc((100dvh - 24px) / 5))}.tb a{gap:4px;font-size:11px}.bub{top:calc(50% - var(--row) * 2.5 + var(--ni) * var(--row) + var(--row) / 2 - 26px)}.app{padding:16px 24px 32px 128px}}
+@media(orientation:landscape) and (max-height:520px) and (min-width:600px){.tabbar{--row:max(48px,calc((100dvh - 24px) / 6))}.tb a{gap:4px;font-size:11px}.bub{top:calc(50% - var(--row) * 3 + var(--ni) * var(--row) + var(--row) / 2 - 26px)}.app{padding:16px 24px 32px 128px}}
 @media(min-width:720px){#view>div>.seg{max-width:520px}.sheet{padding-top:26px}}
 @media(min-width:1400px){.app{max-width:1500px}#view>div{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .wkn{display:flex;align-items:center;gap:10px;margin:0 0 12px}.wkn b{flex:1;text-align:center;font-size:17px}.wkn small{display:block;font-size:12px;font-weight:500;color:var(--mute)}
@@ -380,12 +380,28 @@ span.rb{display:block;flex:1;min-width:0}
 .idea{background:var(--p2);border-radius:18px;padding:14px;margin:0 0 10px}.idea.off{opacity:.5}.ih{display:flex;gap:12px;align-items:flex-start}.ih b{display:block;font-size:16px}.ih small{color:var(--mute)}.idea .need{margin:8px 0;font-size:14px}.idea .btn{margin-top:6px}
 .lng{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px}.lng span{display:flex;align-items:center;gap:8px;font-weight:600}.lng select{font:inherit;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:inherit;max-width:60%}
 .glang{margin-top:18px}.glang .lng{margin:0}
+
+/* 3.1.0: six tabs, labels that never spill, a shadow in the main colour, and buttons whose text wraps instead of overflowing */
+.tb a{font-size:10.5px;padding-left:2px;padding-right:2px}
+.tb a .tl{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tabbar{--navsh:light-dark(color-mix(in srgb,color-mix(in srgb,var(--lime),#000 50%) 60%,transparent),color-mix(in srgb,var(--lime) 45%,transparent));filter:drop-shadow(0 -4px 14px var(--navsh))}
+.tb{box-shadow:none}
+@media(min-width:1000px),(orientation:landscape) and (max-height:520px) and (min-width:600px){.tabbar{filter:drop-shadow(6px 0 20px var(--navsh))}}
+.btn,.seg button,.chip{max-width:100%;overflow-wrap:break-word;hyphens:auto}
+.btn{white-space:normal;text-align:center;line-height:1.15;padding-top:6px;padding-bottom:6px}
+.seg button{white-space:normal;text-align:center;line-height:1.15;padding:4px 8px}
+.chip{white-space:normal;text-align:left;line-height:1.2;padding-top:6px;padding-bottom:6px}
+.pill{white-space:normal;max-width:100%}
+.scan .btn,.cook .scan .btn{white-space:normal;line-height:1.15;padding:8px 10px}
+.thm.wide button{height:auto;min-height:44px;padding:4px 8px;line-height:1.1;text-align:center}
+.rb small{display:block;overflow-wrap:anywhere}
+@media(max-width:375px){.tb a{font-size:9.5px}}
 </style></head><body>
 <div id="splash" role="status" aria-label="Loading"><div class="sp-in"><div class="sp-logo"><span class="sp-ring"></span><span class="sp-ring r2"></span><svg viewBox="2 2.5 20 20" width="58" height="58" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path class="sp-house" pathLength="1" d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/><path class="sp-door" pathLength="1" d="M9 21v-6h6v6"/></svg></div>
 <p class="sp-name" translate="no">Household <b>Tracker</b></p><p class="sp-hh" id="sp-hh"></p><div class="sp-dots" aria-hidden="true"><i></i><i></i><i></i></div></div></div>
 <script>try{var h=JSON.parse(localStorage.getItem('ht-hhinfo')||'null'),n=((h&&h.name)||localStorage.getItem('ht-hhname')||'').trim().replace(/^the\s+/i,'').replace(/\s+(household|family|home|house)$/i,'');if(n&&!/^(our household|household|my household|our)$/i.test(n))document.getElementById('sp-hh').textContent='The '+n+' household'}catch(e){}</script>
 <div class="app">
-  <header class="hd" id="hd"><div class="hrow"><p class="hello" id="hello">Hello</p><div class="hbtns"><button type="button" class="ib bell" id="bellBtn" data-a="activity" aria-label="Household activity"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="bdg" id="bellN" hidden></span></button><button type="button" class="ib" id="modeBtn" data-a="cycle"></button><a class="meb" href="#people" id="meBtn" aria-label="You and your household"></a></div></div><h1 id="hhTitle">Your <b>Household</b></h1></header>
+  <header class="hd" id="hd"><div class="hrow"><p class="hello" id="hello">Hello</p><div class="hbtns"><button type="button" class="ib bell" id="bellBtn" data-a="activity" aria-label="Household activity"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="bdg" id="bellN" hidden></span></button><button type="button" class="ib" id="modeBtn" data-a="cycle"></button><a class="meb" href="#account" id="meBtn" aria-label="Your account"></a></div></div><h1 id="hhTitle">Your <b>Household</b></h1></header>
   <p class="st" id="status">Loading your household…</p><p class="st net" id="net"></p>
   <main id="view"></main>
 </div>
@@ -403,7 +419,8 @@ span.rb{display:block;flex:1;min-width:0}
 <script>
 {
 /* ---------- updates: version.txt on the site names the newest version; when it differs, offer a refresh ---------- */
-const APPV='3.0.0';let updShown=false;
+try{history.scrollRestoration='manual'}catch(e){}
+const APPV='3.1.0';let updShown=false;
 async function checkUpdate(){if(updShown||location.protocol!=='https:'||!navigator.onLine||window.claude)return;
   try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();
     if(/^[0-9][0-9.\-]{3,30}$/.test(v)&&v!==APPV){updShown=true;$('upd').hidden=false}}catch(e){}}
@@ -481,13 +498,13 @@ if(TRX)trStart();
 const CHECK=svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>',16,3.2),ARROW=svg('<path d="M5 12h14M13 6l6 6-6 6"/>');
 const IBAR=svg('<path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2M8 8v8M11 8v8M14 8v8M17 8v8"/>',22,2);
 const ISLIP=svg('<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/>',22,2);
-const P={reviews:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',chores:'<path d="M4 7l2 2 4-4M4 16l2 2 4-4M14 7h6M14 16h6"/>',shopping:'<path d="M5 8h14l-1.2 11a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',money:'<rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10.5h18M16 15h2"/><path d="M6 6l9-3 1.5 3"/>',people:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/>',
+const P={account:'<circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="10" r="3.2"/><path d="M6.3 18.6a6.5 6.5 0 0 1 11.4 0"/>',reviews:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',chores:'<path d="M4 7l2 2 4-4M4 16l2 2 4-4M14 7h6M14 16h6"/>',shopping:'<path d="M5 8h14l-1.2 11a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',money:'<rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10.5h18M16 15h2"/><path d="M6 6l9-3 1.5 3"/>',people:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/>',
   bills:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/>',spending:'<path d="M4 20V11M10 20V5M16 20v-6M22 20H2"/>',upkeep:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L4 16.8V20h3.2l5.3-5.3a4 4 0 0 0 5.2-5.4l-2.5 2.5-2.3-.6-.6-2.3z"/>',
   user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',addp:'<circle cx="10" cy="8" r="4"/><path d="M3 21a7 7 0 0 1 14 0M19 7v6M16 10h6"/>',share:'<path d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/>',data:'<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
   sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',cash:'<circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6v2M12 16v2"/>',link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'};
 const ic=(k,w,sw)=>svg(P[k],w||18,sw||2.1);
-const TABS=[['home','Home'],['chores','Chores'],['shopping','Shop'],['money','Money'],['people','People']];
-document.getElementById('tabs').innerHTML=TABS.map(([k,l])=>'<a href="#'+k+'" data-v="'+k+'">'+svg(P[k],24,1.8)+l+'</a>').join('');
+const TABS=[['home','Home'],['chores','Chores'],['shopping','Shop'],['money','Money'],['people','People'],['account','Account']];
+document.getElementById('tabs').innerHTML=TABS.map(([k,l])=>'<a href="#'+k+'" data-v="'+k+'">'+svg(P[k],24,1.8)+'<span class="tl">'+l+'</span></a>').join('');
 const ICON={auto:svg('<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>'),light:svg('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'),dark:svg('<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>')};
 
 let SBMODE=false,SBC=null,HH=null,invCode='';
@@ -1545,7 +1562,7 @@ const avatar=(name,color,cls)=>'<span class="'+(cls||'dotc')+'" style="backgroun
 /* ---------- loading screen: shown while opening and while signing in, at least ~1.4 s so the animation can play ---------- */
 let spAt=performance.now(),spT=setTimeout(()=>hideSplash(true),9000);
 function hideSplash(now){const e=$('splash');if(!e||e.classList.contains('out'))return;const wait=now?0:Math.max(0,1400-(performance.now()-spAt));
-  clearTimeout(spT);spT=setTimeout(()=>{e.classList.add('out');e.setAttribute('aria-hidden','true')},wait)}
+  clearTimeout(spT);spT=setTimeout(()=>{if(!sheet)scrollTo(0,0);e.classList.add('out');e.setAttribute('aria-hidden','true')},wait)}
 function showSplash(){const e=$('splash');if(!e)return;spAt=performance.now();e.classList.remove('out');e.removeAttribute('aria-hidden');const n=hhShort();$('sp-hh').textContent=n?'The '+n+' household':'';clearTimeout(spT);spT=setTimeout(()=>hideSplash(true),9000)}
 
 /* ---------- the household's name: shared when signed in (the owner sets it), otherwise kept on this phone ---------- */
@@ -1571,27 +1588,34 @@ function vMe(){
   if(SBMODE&&ME.isOwner&&!invCode&&SBC&&!vMe.asked){vMe.asked=true;SBC.from('household_invites').select('code,expires_at').eq('household_id',HH.id).gt('expires_at',new Date().toISOString()).limit(1).then(({data})=>{if(data&&data[0]){invCode=data[0].code;if(tab==='people')render()}})}
   const m=myMember(),nm=myName(),mon=today().slice(0,7),M=members(),mg=canManage()&&writable;
   const mine=ents('chores').filter(([,o])=>nm&&o.who===nm),open_=mine.filter(([,o])=>!o.done).length,ticked=mine.filter(([,o])=>String(o.lastDone||'').slice(0,7)===mon).length;
-  let h='<div class="ttl"><h2>Your <b>people</b></h2>'+(canManage()?addBtn('members'):'')+'</div><section class="panel"><div class="prof">';
-  h+=ME.id&&ME.avatarUrl?'<span class="avl"><img alt="" src="'+esc(ME.avatarUrl)+'"></span>':avatar(nm||'You',m&&m[1].color||(custom.accent||'#aeff03'),'avl');
-  h+='<div><h3>'+esc(nm||'You')+'</h3><p>'+esc(ME.email||(ME.id?'Signed in with Claude':'Not signed in. Lists are saved on this device only.'))+'</p>'+(ME.isOwner?'<span class="badge">Owner</span>':'')+(m?'<span class="badge" style="background:var(--p2);color:var(--pink);margin-left:6px">'+esc(m[1].role||'Member')+'</span>':'')+'</div></div>';
-  h+='<div class="stats"><div><b>'+open_+'</b><small>chores on you</small></div><div><b>'+ticked+'</b><small>ticked this month</small></div></div></section>';
+  let h='<div class="ttl"><h2>Your <b>people</b></h2>'+(canManage()?addBtn('members'):'')+'</div>';
   h+='<div class="card"><div class="grp">'+ic('people',20)+'Household<small>'+M.length+' '+(M.length===1?'person':'people')+'</small></div>';
   h+='<div class="hhn"><b><small>Household name</small>'+(hhShort()?'The '+esc(hhShort())+' household':'Not named yet')+'</b>'+(canRename()?'<button type="button" class="btn lite sm" data-a="hhname">'+(hhShort()?'Rename':'Name it')+'</button>':'')+'</div>';
   h+=M.length?'<ul class="rows">'+M.map(([id,o])=>{const n=ents('chores').filter(([,c])=>c.who===o.title&&!c.done).length,mine=m&&m[0]===id,ed=mg||mine;return '<li class="row">'+avatar(o.title,o.color)+'<button class="rb" type="button"'+(ed?' data-a="edit" data-c="members" data-id="'+esc(id)+'"':' disabled style="color:inherit"')+'><b>'+esc(o.title)+(mine?'<span class="you">You</span>':o.uid?'<span class="app2">On the app</span>':'')+'</b><small>'+esc((o.role||'Member')+' · '+n+' open chore'+(n===1?'':'s'))+'</small></button>'+(ed?'<span style="color:var(--mute)">'+svg('<path d="M9 6l6 6-6 6"/>')+'</span>':'')+'</li>'}).join('')+'</ul>':'<p class="empty">No one yet. Add everyone who shares the chores, including people without a phone.</p>';
   if(mg)h+='<button class="btn lime" type="button" data-a="add" data-c="members" style="margin-top:10px;width:100%">'+ic('addp',20)+'Add a person</button>';
   else h+='<p class="note">Only the household owner can add or remove people. You can change your own name and colour.</p>';
   h+='</div>';
-  if(M.length&&writable)h+='<div class="card"><p class="sub">'+ic('user')+'Which one is you?</p><div class="chips">'+M.filter(([id,o])=>!o.uid||(m&&m[0]===id)).map(([id,o])=>'<button type="button" class="chip'+(m&&m[0]===id?' on':'')+'" data-a="claim" data-id="'+esc(id)+'"><span class="cd" style="background:'+esc(o.color)+';color:'+inkOn(o.color)+'">'+esc(o.title[0].toUpperCase())+'</span>'+esc(o.title)+'</button>').join('')+'</div></div>';
   if(SBMODE){
     if(ME.isOwner)h+='<div class="card"><p class="sub">'+ic('share')+'Invite someone to the app</p><p class="empty" style="padding:0 0 8px">Share this code or link. They sign in, enter the code, then tap their name under “Which one is you?”.</p>'+(invCode?'<div class="invite"><b>'+esc(invCode)+'</b><small style="color:var(--mute)">valid 14 days</small></div><div class="bk"><button class="btn lime sm" type="button" data-a="invlink">'+ic('link',18)+'Copy invite link</button><button class="btn lite sm" type="button" data-a="invnew">New code</button></div>':'<button class="btn lime" type="button" data-a="invnew" style="width:100%">'+ic('share',18)+'Create an invite code</button>')+'<p class="note" style="margin:10px 0 0">Making a new code cancels the old one. Removing a person also takes away their access.</p></div>';
-    h+='<div class="card"><p class="sub">'+ic('user')+'Your account</p><p class="empty" style="padding:0 0 10px">Signed in as '+esc(ME.email||'you')+'. Only you can see your email.</p><div class="bk"><button class="btn lite sm" type="button" data-a="signout">Sign out</button>'+(ME.isOwner?'':'<button class="btn lite sm" type="button" data-a="leave" style="color:var(--rose)">Leave household</button>')+'</div></div>';
   }else h+='<div class="card"><p class="sub">'+ic('share')+'Get them on their own phone</p>'+[['1','Add them above','so you can give them chores straight away.'],['2','Tap Share in Claude','at the top of this page, type their email and choose Contributor.'],['3','They open the link','sign in to Claude, and tap their name under “Which one is you?”.']].map(([n,b,t])=>'<div class="mi"><span>'+n+'</span><p><b>'+b+'</b> '+t+'</p></div>').join('')+'</div>';
-  h+=installCard();
-  h+=notifCard()+storesCard()+helperCard();
+  h+=storesCard()+helperCard();
+  return h}
+function vAccount(){
+  const m=myMember(),nm=myName(),mon=today().slice(0,7),M=members();
+  const mine=ents('chores').filter(([,o])=>nm&&o.who===nm),open_=mine.filter(([,o])=>!o.done).length,ticked=mine.filter(([,o])=>String(o.lastDone||'').slice(0,7)===mon).length;
+  let h='<div class="ttl"><h2>Your <b>account</b></h2></div><section class="panel"><div class="prof">';
+  h+=ME.id&&ME.avatarUrl?'<span class="avl"><img alt="" src="'+esc(ME.avatarUrl)+'"></span>':avatar(nm||'You',m&&m[1].color||(custom.accent||'#aeff03'),'avl');
+  h+='<div><h3>'+esc(nm||'You')+'</h3><p>'+esc(ME.email||(ME.id?'Signed in with Claude':'Not signed in. Lists are saved on this device only.'))+'</p>'+(ME.isOwner?'<span class="badge">Owner</span>':'')+(m?'<span class="badge" style="background:var(--p2);color:var(--pink);margin-left:6px">'+esc(m[1].role||'Member')+'</span>':'')+'</div></div>';
+  h+='<div class="stats"><div><b>'+open_+'</b><small>chores on you</small></div><div><b>'+ticked+'</b><small>ticked this month</small></div></div></section>';
+    if(M.length&&writable)h+='<div class="card"><p class="sub">'+ic('user')+'Which one is you?</p><div class="chips">'+M.filter(([id,o])=>!o.uid||(m&&m[0]===id)).map(([id,o])=>'<button type="button" class="chip'+(m&&m[0]===id?' on':'')+'" data-a="claim" data-id="'+esc(id)+'"><span class="cd" style="background:'+esc(o.color)+';color:'+inkOn(o.color)+'">'+esc(o.title[0].toUpperCase())+'</span>'+esc(o.title)+'</button>').join('')+'</div></div>';
+  if(SBMODE)h+='<div class="card"><p class="sub">'+ic('user')+'Your account</p><p class="empty" style="padding:0 0 10px">Signed in as '+esc(ME.email||'you')+'. Only you can see your email.</p><div class="bk"><button class="btn lite sm" type="button" data-a="signout">Sign out</button>'+(ME.isOwner?'':'<button class="btn lite sm" type="button" data-a="leave" style="color:var(--rose)">Leave household</button>')+'</div></div>';
   h+='<div class="card"><p class="sub">'+ICON[theme]+'Appearance</p>'+langSelect()+themePicker()+'<p class="sub" style="margin-top:18px">'+svg('<circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.3" fill="currentColor"/><circle cx="12" cy="7.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="10" r="1.3" fill="currentColor"/><path d="M12 21a2.5 2.5 0 0 1 0-5h2a3 3 0 0 0 3-3"/>')+'Colours</p>'+palette()+'<button class="btn lite" type="button" data-a="colors" style="width:100%">'+svg('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>')+'Customise your colours</button>'+(Object.keys(custom).length?'<button class="hintb" type="button" data-a="resetc">Reset to the original colours</button>':'')+'</div>';
+  h+=notifCard();
+  h+=installCard();
   h+='<div class="card"><p class="sub">'+ic('data')+'Your data</p><p class="empty" style="padding:0">'+(db?(navigator.onLine?'Synced with your household.':'Offline. Changes sync when you reconnect.')+(outbox.length?' '+outbox.length+' waiting.':''):'Saved on this device only.')+' A backup lets you move your lists to another device or app.</p><div class="bk"><button class="btn lite sm" type="button" data-a="backup">Copy backup</button>'+(writable?'<button class="btn lite sm" type="button" data-a="restore">Restore backup</button>':'')+'<button class="btn lite sm" type="button" data-a="icsall">'+svg('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',16)+'Add all to calendar</button></div></div>';
   h+='<label class="cur">Currency symbol <input id="cur" maxlength="4" value="'+esc(cur)+'" placeholder="R"></label>'+'<p class="ver">Version '+APPV+' · <a href="https://github.com/Flaz26/household-tracker/blob/main/CHANGELOG.md" target="_blank" rel="noopener">What’s new</a></p>';
   return h}
+
 function addMe(n){const ex=ents('members').find(([,o])=>String(o.title).toLowerCase()===n.toLowerCase()&&!o.uid);if(ex){claim(ex[0],true);return ex[1].title}
   const id=uid(),used=ents('members').map(([,o])=>o.color),col=(SWATCH.find(([v])=>!used.includes(v))||SWATCH[0])[0];
   const o={title:n,role:'Adult',color:col,created:Date.now()};if(ME.id)o.uid=ME.id;save('members',id,o,true);if(!ME.id){localMe=id;try{localStorage.setItem('ht-me',id)}catch(e){}}render();return n}
@@ -1611,12 +1635,12 @@ function render(remote){
   const sx=$('strip')?$('strip').scrollLeft:null;
   const HP=helperOn();document.body.classList.toggle('helper',!!HP);
   if(HP){$('view').innerHTML='<div class="view">'+vHelper(HP)+'</div>';$('view').firstChild.classList.toggle('view',!remote);hdr();if(!remote)net();return}
-  $('view').innerHTML='<div class="view">'+(tab==='home'?vHome():tab==='chores'?vChores():tab==='shopping'?vShop():tab==='people'?vMe():vMoney())+'</div>';
+  $('view').innerHTML='<div class="view">'+(tab==='home'?vHome():tab==='chores'?vChores():tab==='shopping'?vShop():tab==='people'?vMe():tab==='account'?vAccount():vMoney())+'</div>';
   $('view').firstChild.classList.toggle('view',!remote);
   hdr();if(!remote)net();
-  const st=$('strip');if(st){if(sx!==null&&remote)st.scrollLeft=sx;else{const on=st.querySelector('.on');on&&on.scrollIntoView({inline:'center',block:'nearest'})}}
+  const st=$('strip');if(st){if(sx!==null&&remote)st.scrollLeft=sx;else{const on=st.querySelector('.on');if(on)st.scrollLeft=on.offsetLeft-(st.clientWidth-on.offsetWidth)/2}}
 }
-function route(){const h={today:'home',me:'people'}[location.hash.slice(1)]||location.hash.slice(1);tab=TABS.some(([k])=>k===h)?h:'home';render();scrollTo(0,0)}
+function route(){const h={today:'home',me:'account'}[location.hash.slice(1)]||location.hash.slice(1);tab=TABS.some(([k])=>k===h)?h:'home';render();scrollTo(0,0)}
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-a]');if(!b)return;const{a,c,id}=b.dataset;
   if(helperOn()&&!HOK.has(a)&&!(a==='chip'&&sheet&&sheet.c==='hunlock'))return;

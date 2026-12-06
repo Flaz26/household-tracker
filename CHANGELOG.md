@@ -7,6 +7,12 @@ Versions follow MAJOR.MINOR.PATCH:
 
 Every release before this one is kept on GitHub as a `backup/vX.Y.Z` branch, so the app can be rolled back.
 
+## 3.1.0
+- New Account tab (also the round button with your initial at the top right): your profile, "Which one is you?", sign in and sign out, Appearance (language, light or dark, colours), notifications, installing the app, backups and the currency symbol. The People tab now holds only the household: people, invites, your shops and helper mode.
+- The app always opens at the top of the page after a refresh or restart.
+- Text on buttons, tabs and chips no longer spills outside the rounded shapes in other languages: long labels wrap onto two lines instead.
+- The bottom bar has a shadow in your main colour: a soft glow in dark mode and a darker shade of the colour in light mode.
+
 ## 3.0.0
 - Choose your language: People → Appearance → Language, or at the bottom of the sign-in screen. English, Afrikaans, isiZulu, isiXhosa, Português and Français.
 - The whole app switches: buttons, messages, categories, dates and month names. Your own lists, names and notes stay as you typed them.
