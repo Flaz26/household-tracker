@@ -827,7 +827,9 @@ function drawGate(){const g=gs,e='<p class="gerr" role="alert">'+esc(g.err)+'</p
   }else if(g.step==='pw'){
     h='<form id="gPw" novalidate><label class="vh" for="g-email">Email address</label><input class="gin" id="g-email" name="email" type="email" inputmode="email" autocomplete="username" placeholder="you@example.com" value="'+esc(g.email)+'"><label class="vh" for="g-pw">Password</label><input class="gin" id="g-pw" name="pw" type="password" autocomplete="'+(g.newAcc?'new-password':'current-password')+'" placeholder="'+(g.newAcc?'Choose a password (8+ characters)':'Password')+'" minlength="8">'+e
       +'<button class="gbtn main"'+(g.busy?' disabled':'')+'>'+(g.busy?'One moment…':g.newAcc?'Create account':'Sign in')+'</button></form>'
-      +'<div style="display:flex;justify-content:space-between;flex-wrap:wrap"><button class="glink" type="button" data-g="newacc">'+(g.newAcc?'I already have an account':'Create an account')+'</button><button class="glink" type="button" data-g="back">Email me a code instead</button></div>';
+      +'<div style="display:flex;justify-content:space-between;flex-wrap:wrap"><button class="glink" type="button" data-g="newacc">'+(g.newAcc?'I already have an account':'Create an account')+'</button>'+(g.newAcc?'':'<button class="glink" type="button" data-g="forgot">Forgot password?</button>')+'<button class="glink" type="button" data-g="back">Email me a code instead</button></div>';
+  }else if(g.step==='newpw'){
+    h='<div class="gcard"><h3>Choose a new password</h3><p>At least 8 characters. You will stay signed in on this phone.</p><form id="gNewPw" novalidate><label class="vh" for="g-npw">New password</label><input class="gin" id="g-npw" name="pw" type="password" autocomplete="new-password" placeholder="New password" minlength="8">'+e+'<button class="gbtn main"'+(g.busy?' disabled':'')+'>Save password</button></form></div>';
   }else if(g.step==='code'){
     h='<div class="gcard"><h3>Check your email</h3><p>We sent a sign-in email to <b>'+esc(g.email)+'</b>. Type the code from it, or tap its link on this phone.</p><form id="gCode" novalidate><label class="vh" for="g-code">Sign-in code</label><input class="gin code" id="g-code" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="······">'+e+'<button class="gbtn main"'+(g.busy?' disabled':'')+'>'+(g.busy?'Checking…':'Sign in')+'</button></form>'
       +'<div style="display:flex;justify-content:space-between;flex-wrap:wrap"><button class="glink" type="button" data-g="resend">Send it again</button><button class="glink" type="button" data-g="back">Use another email</button></div></div>';
@@ -846,10 +848,12 @@ async function startSB(){SBMODE=true;gate(true);drawGate();
   if(jm){gs.join=jm[1].toUpperCase();try{sessionStorage.setItem('ht-join',gs.join)}catch(e){}history.replaceState(null,'',location.pathname+'#people')}else{try{gs.join=sessionStorage.getItem('ht-join')||''}catch(e){}}
   if(!window.supabase){try{await loadScript(SBJS)}catch(e){if(offlineStart())return;gs.step='offline';drawGate();return}}
   SBC=window.supabase.createClient(SBCFG.url,SBCFG.key,{auth:{flowType:'pkce',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+  SBC.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY')gs.recover=true});
   fetch(SBCFG.url+'/auth/v1/settings',{headers:{apikey:SBCFG.key}}).then(r=>r.json()).then(x=>{gs.prov=(x&&x.external)||{};if(gs.step==='login')drawGate()}).catch(()=>{});
   let ses=null;try{ses=(await SBC.auth.getSession()).data.session}catch(e){}
   if(/[?&](code|error)=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);
   if(!ses){if(!navigator.onLine&&offlineStart())return;gs.step='login';drawGate();return}
+  if(gs.recover){gs.step='newpw';drawGate();return}
   await afterLogin(ses.user)}
 async function afterLogin(u){setMe(u);hdr();gs.step='loading';gs.err='';drawGate();
   let r;try{r=await SBC.from('household_members').select('household_id, households(id,name,owner)').eq('user_id',u.id)}catch(e){r={error:e}}
@@ -892,9 +896,14 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-g]')
   else if(g==='pw'){const x=$('g-email');if(x)gs.email=x.value.trim();gs.step='pw';gs.newAcc=false;gerr('')}
   else if(g==='newacc'){const x=$('g-email');if(x)gs.email=x.value.trim();gs.newAcc=!gs.newAcc;gerr('')}
   else if(g==='retry')startSB();
+  else if(g==='forgot'){const x=$('g-email'),em=x?x.value.trim().toLowerCase():gs.email;if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em))return gerr('Type your email first, then tap Forgot password.');gs.email=em;gerr('',true);
+    const {error}=await SBC.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname});gs.busy=false;gerr(error?'Could not send the email. Try again in a minute.':'If that email has an account, a reset link is on its way. Open it on this phone.')}
   else if(g==='signout')signOut()});
-document.addEventListener('submit',async e=>{const f=e.target;if(!['gEmail','gCode','gPw','gJoin','gNew'].includes(f.id))return;e.preventDefault();if(gs.busy)return;
+document.addEventListener('submit',async e=>{const f=e.target;if(!['gEmail','gCode','gPw','gNewPw','gJoin','gNew'].includes(f.id))return;e.preventDefault();if(gs.busy)return;
   if(f.id==='gEmail'){const em=f.email.value.trim().toLowerCase();if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em))return gerr('Enter a valid email address.');sendCode(em);return}
+  if(f.id==='gNewPw'){const pw=f.pw.value;if(pw.length<8)return gerr('Passwords need at least 8 characters.');gerr('',true);
+    const {data,error}=await SBC.auth.updateUser({password:pw});if(error)return gerr(/same/i.test(error.message)?'Choose a password you have not used here before.':'Could not save the password. Try again.');
+    gs.recover=false;toast('Password saved',null);return afterLogin(data.user)}
   if(f.id==='gPw'){const em=f.email.value.trim().toLowerCase(),pw=f.pw.value;gs.email=em;
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em))return gerr('Enter a valid email address.');if(pw.length<8)return gerr('Passwords need at least 8 characters.');gerr('',true);
     if(gs.newAcc){const {data,error}=await SBC.auth.signUp({email:em,password:pw,options:{emailRedirectTo:location.origin+location.pathname}});
