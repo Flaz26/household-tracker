@@ -360,6 +360,14 @@ button,.tb a,.chip,.day{-webkit-user-select:none;user-select:none;-webkit-touch-
 @media(orientation:landscape) and (max-height:520px) and (min-width:600px){.tabbar{--row:max(56px,calc((100dvh - 24px) / 5))}.tb a{gap:4px;font-size:11px}.bub{top:calc(50% - var(--row) * 2.5 + var(--ni) * var(--row) + var(--row) / 2 - 26px)}.app{padding:16px 24px 32px 128px}}
 @media(min-width:720px){#view>div>.seg{max-width:520px}.sheet{padding-top:26px}}
 @media(min-width:1400px){.app{max-width:1500px}#view>div{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.wkn{display:flex;align-items:center;gap:10px;margin:0 0 12px}.wkn b{flex:1;text-align:center;font-size:17px}.wkn small{display:block;font-size:12px;font-weight:500;color:var(--mute)}
+.meals .mday{width:44px;flex:none;text-align:center;line-height:1.1}.meals .mday small{display:block;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--mute)}.meals .mday b{font-size:20px}
+.meals .tday .mday b,.meals .tday .mday small{color:var(--lime-ink)}.meals .tday .mday{background:var(--lime);border-radius:14px;padding:4px 0}
+.meals .done .rb b{opacity:.6;text-decoration:none}.mplan{color:var(--mute);font-weight:600}
+textarea.ingr{min-height:110px;resize:vertical;font:inherit;line-height:1.45}
+.ckl{display:flex;align-items:center;gap:10px;margin:16px 0 0;font-weight:600}.ckl input{width:20px;height:20px;accent-color:var(--lime)}
+body.helper #tabbar,body.helper #bellBtn,body.helper #meBtn{display:none!important}body.helper #view{padding-bottom:40px}
+span.rb{display:block;flex:1;min-width:0}
 </style></head><body>
 <div id="splash" role="status" aria-label="Loading"><div class="sp-in"><div class="sp-logo"><span class="sp-ring"></span><span class="sp-ring r2"></span><svg viewBox="2 2.5 20 20" width="58" height="58" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path class="sp-house" pathLength="1" d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/><path class="sp-door" pathLength="1" d="M9 21v-6h6v6"/></svg></div>
 <p class="sp-name">Household <b>Tracker</b></p><p class="sp-hh" id="sp-hh"></p><div class="sp-dots" aria-hidden="true"><i></i><i></i><i></i></div></div></div>
@@ -383,7 +391,7 @@ button,.tb a,.chip,.day{-webkit-user-select:none;user-select:none;-webkit-touch-
 <script>
 {
 /* ---------- updates: version.txt on the site names the newest version; when it differs, offer a refresh ---------- */
-const APPV='1.8.0';let updShown=false;
+const APPV='2.0.0';let updShown=false;
 async function checkUpdate(){if(updShown||location.protocol!=='https:'||!navigator.onLine||window.claude)return;
   try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();
     if(/^[0-9][0-9.\-]{3,30}$/.test(v)&&v!==APPV){updShown=true;$('upd').hidden=false}}catch(e){}}
@@ -598,7 +606,7 @@ function guideCard(){if(!writable)return'';try{if(localStorage.getItem(guideKey(
   const end=()=>{if(!st)return;const{li,dx,c,id,noTick}=st;st=null;li.style.transition='transform .2s';li.style.transform='';li.classList.remove('swr','swl');
     if(dx>TH&&!noTick&&writable)complete(c,id,li.querySelector('.tick'));
     else if(dx<-TH&&writable){const o=S[c]&&S[c][id];if(o&&c!=='members'){remove(c,id);toast((o.title||'Item')+' deleted',()=>save(c,id,o))}}};
-  document.addEventListener('touchstart',e=>{const li=e.target.closest&&e.target.closest('#view .row');if(!li||e.touches.length>1)return;const eb=li.querySelector('[data-a=edit]');if(!eb)return;
+  document.addEventListener('touchstart',e=>{if(helperOn())return;const li=e.target.closest&&e.target.closest('#view .row');if(!li||e.touches.length>1)return;const eb=li.querySelector('[data-a=edit]');if(!eb)return;
     st={li,x:e.touches[0].clientX,y:e.touches[0].clientY,dx:0,on:false,c:eb.dataset.c,id:eb.dataset.id,noTick:!li.querySelector('.tick')}},{passive:true});
   document.addEventListener('touchmove',e=>{if(!st)return;const dx=e.touches[0].clientX-st.x,dy=e.touches[0].clientY-st.y;
     if(!st.on){if(Math.abs(dy)>12&&Math.abs(dy)>Math.abs(dx)){st=null;return}if(Math.abs(dx)<14)return;st.on=true;st.li.style.transition='none'}
@@ -607,7 +615,7 @@ function guideCard(){if(!writable)return'';try{if(localStorage.getItem(guideKey(
   document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#view .row')&&document.querySelector('#view .row[style*="translateX"]'))e.stopPropagation()},true)})();
 
 function vHome(){
-  const M=members(),me=myName();let h=guideCard()+askCard()+swapCard();for(const k of meterLow()){const e=meterEst(k);h+='<a class="card ratec" href="#money" data-a="gometer">'+svg('<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',20)+'<span><b>'+MK[k][0]+' is running low</b><small>About '+(e.days<1?'less than a day':e.days+' day'+(e.days===1?'':'s'))+' left. Buy a token soon.</small></span>'+ARROW+'</a>'}const tr=toRate().length;if(tr)h+='<button type="button" class="card ratec" data-a="gorate">'+ic('reviews',20)+'<span><b>'+tr+' finished chore'+(tr>1?'s':'')+' to rate</b><small>Give stars and tips so everyone gets better</small></span>'+ARROW+'</button>';
+  const M=members(),me=myName();let h=guideCard()+askCard()+swapCard()+tonightCard();for(const k of meterLow()){const e=meterEst(k);h+='<a class="card ratec" href="#money" data-a="gometer">'+svg('<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',20)+'<span><b>'+MK[k][0]+' is running low</b><small>About '+(e.days<1?'less than a day':e.days+' day'+(e.days===1?'':'s'))+' left. Buy a token soon.</small></span>'+ARROW+'</a>'}const tr=toRate().length;if(tr)h+='<button type="button" class="card ratec" data-a="gorate">'+ic('reviews',20)+'<span><b>'+tr+' finished chore'+(tr>1?'s':'')+' to rate</b><small>Give stars and tips so everyone gets better</small></span>'+ARROW+'</button>';
   h+='<a class="fam" href="#people"><span class="stack">'+(M.length?M.slice(0,4).map(([,o])=>avatar(o.title,o.color)).join('')+(M.length>4?'<span class="dotc more">+'+(M.length-4)+'</span>':''):'<span class="dotc more">'+ic('people',18)+'</span>')+'</span><span class="famt"><b>'+(M.length?M.length+' in your household':'Who lives here?')+'</b><small>'+(M.length?esc(M.map(([,o])=>o.title).join(', ')):'Add the people who share the chores')+'</small></span>'+(canManage()&&writable?'<span class="ib lime" aria-hidden="true">'+ic('addp',20)+'</span>':'<span class="ib">'+ARROW+'</span>')+'</a>';
   if(!me&&writable){const free=M.filter(([,o])=>!o.uid);
     h+='<div class="card"><p class="sub">'+ic('user')+'Which one is you?</p>'+(free.length?'<div class="chips">'+free.map(([id,o])=>'<button type="button" class="chip" data-a="claim" data-id="'+esc(id)+'"><span class="cd" style="background:'+esc(o.color)+';color:'+inkOn(o.color)+'">'+esc(o.title[0].toUpperCase())+'</span>'+esc(o.title)+'</button>').join('')+'</div><p class="note" style="margin:10px 0 0">Not listed? Add yourself:</p>':'<p class="empty" style="padding:0">Add your name so chores can be given to you.</p>')+'<form class="ask" id="askme"><input name="n" placeholder="Your name" aria-label="Your name" autocomplete="given-name" value="'+esc(ME.name||'')+'"><button class="btn lime">Add me</button></form></div>';}
@@ -658,7 +666,9 @@ function vChores(){
 }
 function vShop(){
   const E=ents('shopping'),got=E.filter(([,o])=>o.got).length;
-  let h='<div class="ttl"><h2>Shopping <b>list</b></h2><span class="ttla">'+(got&&writable?'<button class="btn lite sm" type="button" data-a="clear">Clear '+got+' ticked</button>':'')+addBtn('shopping')+'</span></div>';
+  const sg='<div class="seg" role="tablist">'+[['list','List',ic('shopping',16)],['meals','Meals',svg(IPOT,16)]].map(([k,l,i])=>'<button type="button" data-a="sseg" data-s="'+k+'" class="'+(sseg===k?'on':'')+'">'+i+l+'</button>').join('')+'</div>';
+  if(sseg==='meals')return '<div class="ttl"><h2>Meal <b>plan</b></h2></div>'+sg+vMeals();
+  let h='<div class="ttl"><h2>Shopping <b>list</b></h2><span class="ttla">'+(got&&writable?'<button class="btn lite sm" type="button" data-a="clear">Clear '+got+' ticked</button>':'')+addBtn('shopping')+'</span></div>'+sg;
   if(writable){h+='<div class="scan"><button class="btn lime" type="button" data-a="scanbar">'+IBAR+'Scan barcode</button><button class="btn vio" type="button" data-a="scanslip">'+ISLIP+'Scan slip</button></div>';
     h+='<p class="hint">Scans by itself, or tap the camera button. <button type="button" data-a="pickbar">Use a photo instead</button></p>';
     h+='<form class="quick" id="quick"><input name="q" placeholder="Or type an item, e.g. 2 L Milk" aria-label="Add an item" autocomplete="off"><button class="btn" aria-label="Add item">'+ARROW+'</button></form>'}
@@ -669,7 +679,7 @@ function vShop(){
   if(!E.length)return h+'<div class="card"><p class="empty">The list is empty. Scan a barcode or type what you ran out of, then tick items off in the shop.</p></div>';
   const E1=shopF?E0.filter(([,o])=>!o.store||o.store===shopF):E0;if(shopF)h+='<p class="hint">Showing items for '+esc(shopF)+' and items for any shop.</p>';
   for(const a of AISLES){const g=E1.filter(([,o])=>(AISLES.includes(o.cat)?o.cat:'Other')===a).sort((x,y)=>(!!x[1].got-!!y[1].got)||String(x[1].title).localeCompare(y[1].title));
-    if(g.length)h+='<div class="card"><div class="grp">'+esc(a)+'<small>'+g.filter(([,o])=>!o.got).length+'</small></div><ul class="rows">'+g.map(([id,o])=>row('shopping',id,o,[esc(o.qty||''),o.store&&!shopF?'@ '+esc(o.store):'',rowPrice(o)].filter(Boolean).join(' · '),'',o.got)).join('')+'</ul></div>'}
+    if(g.length)h+='<div class="card"><div class="grp">'+esc(a)+'<small>'+g.filter(([,o])=>!o.got).length+'</small></div><ul class="rows">'+g.map(([id,o])=>row('shopping',id,o,[esc(o.qty||''),o.store&&!shopF?'@ '+esc(o.store):'',o.meal?'for '+esc(o.meal):'',rowPrice(o)].filter(Boolean).join(' · '),'',o.got)).join('')+'</ul></div>'}
   return h;
 }
 function vMoney(){
@@ -715,6 +725,106 @@ function drawStaples(){const L=ents('staples').sort((a,b)=>String(a[1].title).lo
   (L.length?'<ul class="chkl">'+L.map(([id,o])=>'<li><span>★</span><p>'+esc(o.title)+(o.qty?'<small>'+esc(o.qty)+'</small>':'')+'</p><button type="button" data-a="stapledel" data-id="'+esc(id)+'" aria-label="Remove '+esc(o.title)+'">×</button></li>').join('')+'</ul>':'<p class="empty">No staples yet.</p>')+'<div class="acts"><button type="button" class="btn" data-a="cancel">Done</button></div>'}
 const parseQuick=q=>{const m=String(q).trim().match(/^(\d+[.,]?\d*\s*[a-zA-Z]{0,3})\s+(.+)$/);return{title:(m?m[2]:String(q)).trim().slice(0,80),qty:m?m[1]:'',cat:'Other'}};
 function addStaple(txt){const p=parseQuick(txt);if(!p.title)return;if(ents('staples').some(([,o])=>normT(o.title)===normT(p.title)))return toast(p.title+' is already a staple',null);save('staples',uid(),{title:p.title,qty:p.qty||'',cat:p.cat||'Other'},true)}
+
+/* ---------- meal planner: a week of dinners, saved recipes, ingredients straight to the shopping list ---------- */
+let sseg='list',mW=0;
+const IPOT='<path d="M4 11h16v3a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6zM2 11h20M9 4c0 1.5 1 1.5 1 3M13 4c0 1.5 1 1.5 1 3"/>';
+const ingrOf=t=>String(t||'').split(/\n|,\s+|;/).map(x=>x.replace(/^[-•*\s]+/,'').trim()).filter(Boolean).slice(0,40).map(x=>x.slice(0,80));
+const dayName=(d,long)=>parse(d).toLocaleDateString(undefined,long?{weekday:'long',day:'numeric',month:'short'}:{weekday:'short'});
+function mealNeed(ds){const onL=new Set(ents('shopping').filter(([,o])=>!o.got).map(([,o])=>normT(o.title))),out=[];
+  for(const d of ds){const m=S.meals[d];if(!m)continue;for(const line of m.ingr||[]){const p=parseQuick(line),k=normT(p.title);if(!k||onL.has(k))continue;onL.add(k);out.push({title:p.title,qty:p.qty,meal:m.title})}}
+  return out}
+function vMeals(){const t=today(),ws=addDays(t,mW*7),days=[...Array(7)].map((_,i)=>addDays(ws,i));
+  const lbl=mW===0?'Next 7 days':mW===1?'The week after':mW===-1?'Past 7 days':mW<0?'Earlier':'Later';
+  let h='<div class="wkn"><button type="button" class="ib" data-a="mweek" data-v="-1" aria-label="Previous week">'+svg('<path d="M15 6l-6 6 6 6"/>')+'</button><b>'+esc(lbl)+'<small>'+esc(nice(ws))+' – '+esc(nice(days[6]))+'</small></b><button type="button" class="ib" data-a="mweek" data-v="1" aria-label="Next week">'+svg('<path d="M9 6l6 6-6 6"/>')+'</button></div>';
+  h+='<div class="card"><ul class="rows meals">'+days.map(d=>{const m=S.meals[d],past=d<t,n=(m&&m.ingr||[]).length;
+    return '<li class="row'+(d===t?' tday':'')+(past?' done':'')+'"><span class="mday"><small>'+esc(dayName(d))+'</small><b>'+parse(d).getDate()+'</b></span><button class="rb" type="button" data-a="meal" data-v="'+d+'"'+(writable?'':' disabled')+'><b>'+(m?esc(m.title):'<span class="mplan">'+(writable?'+ Plan a meal':'Nothing planned')+'</span>')+'</b><small>'+esc(m?[d===t?'Tonight':'',m.cook?m.cook+' cooks':'',n?n+' ingredient'+(n>1?'s':''):''].filter(Boolean).join(' · '):d===t?'Tonight':'')+'</small></button></li>'}).join('')+'</ul></div>';
+  const fut=days.filter(d=>d>=t),need=mealNeed(fut),planned=fut.some(d=>S.meals[d]&&(S.meals[d].ingr||[]).length);
+  if(writable&&need.length)h+='<button class="btn lime" type="button" data-a="mealshop" style="width:100%;margin:0 0 14px">'+ic('shopping',20)+'Add '+need.length+' ingredient'+(need.length>1?'s':'')+' to the shopping list</button>';
+  else if(planned)h+='<p class="hint">Everything for '+(mW?'these days':'the next 7 days')+' is on the shopping list.</p>';
+  const R=ents('recipes').sort((a,b)=>String(a[1].title).localeCompare(b[1].title));
+  h+='<div class="card"><div class="grp">'+svg(IPOT,18)+'Recipes<small>'+R.length+'</small>'+(writable?'<button type="button" class="glink" style="margin-left:auto" data-a="recipe">+ New recipe</button>':'')+'</div>'+
+    (R.length?'<ul class="rows">'+R.map(([id,o])=>{const n=(o.ingr||[]).length;return '<li class="row"><button class="rb" type="button" data-a="recipe" data-id="'+esc(id)+'" style="padding-left:6px"'+(writable?'':' disabled')+'><b>'+esc(o.title)+'</b><small>'+n+' ingredient'+(n===1?'':'s')+(o.notes?' · has notes':'')+'</small></button></li>'}).join('')+'</ul>':'<p class="empty" style="padding:0">Save the meals you cook often. Next time, pick one and its ingredients come with it.</p>')+'</div>';
+  return h}
+function openMeal(d){if(!writable)return;const m=S.meals[d];sheet={c:'meal',date:d,d:m?{title:m.title,ingr:(m.ingr||[]).join('\n'),cook:m.cook||'',recipe:m.recipe&&S.recipes[m.recipe]?m.recipe:'',keep:''}:{title:'',ingr:'',cook:'',recipe:'',keep:''}};drawSheet();showSheet()}
+function drawMeal(){const s=sheet,d=s.d,R=ents('recipes').sort((a,b)=>String(a[1].title).localeCompare(b[1].title)),M=members();
+  let h='<div class="grab"></div><h2>'+esc(dayName(s.date,true))+' <b>meal</b></h2>';
+  if(R.length)h+='<label class="fl">Pick a saved recipe</label><div class="chips">'+R.map(([id,o])=>'<button type="button" class="chip'+(d.recipe===id?' on':'')+'" data-a="mealrec" data-id="'+esc(id)+'">'+esc(o.title)+'</button>').join('')+'</div>';
+  h+=inp('title','What are we eating',d.title,'e.g. Spaghetti bolognese')+'<label class="fl" for="f-ingr">Ingredients, one per line</label><textarea class="ln ingr" id="f-ingr" name="ingr" rows="5" placeholder="500 g Mince&#10;1 Onion&#10;Spaghetti">'+esc(d.ingr)+'</textarea>';
+  if(M.length)h+='<label class="fl">Who cooks</label>'+chips('cook',[['','Not decided'],...M.map(([,o])=>[o.title,o.title])],d.cook);
+  if(!d.recipe)h+='<label class="ckl"><input type="checkbox" name="keep"'+(d.keep?' checked':'')+'> Save it as a recipe to use again</label>';
+  h+='<div class="err" id="err"></div><div class="acts">'+(S.meals[s.date]?'<button type="button" class="del" data-a="mealdel">Remove</button>':'')+'<button class="btn">Save meal '+ARROW+'</button></div>';
+  $('sheet').innerHTML=h}
+function saveMeal(){const s=sheet,d=s.d,title=String(d.title||'').trim().slice(0,80);if(!title){$('err').textContent='Type what you are eating.';$('f-title').focus();return}
+  const ingr=ingrOf(d.ingr);let rid=d.recipe&&S.recipes[d.recipe]?d.recipe:'';
+  if(!rid&&d.keep){if(ents('recipes').some(([,o])=>normT(o.title)===normT(title))){$('err').textContent='You already have a recipe called '+title+'. Pick it above instead.';return}rid=uid();save('recipes',rid,{title,ingr,created:Date.now()},true)}
+  const o={title,ingr,date:s.date,by:myName()||'',at:Date.now()};if(d.cook)o.cook=d.cook;if(rid)o.recipe=rid;
+  save('meals',s.date,o,true);closeSheet();render();const n=s.date>=today()?mealNeed([s.date]).length:0;toast('Meal saved'+(rid&&d.keep?' · recipe saved':'')+(n?' · '+n+' to buy':''),null)}
+function openRecipe(id){if(!writable)return;const r=id&&S.recipes[id];sheet={c:'recipe',id:r?id:null,d:r?{title:r.title,ingr:(r.ingr||[]).join('\n'),notes:r.notes||'',on:''}:{title:'',ingr:'',notes:'',on:''}};drawSheet();showSheet()}
+function drawRecipe(){const s=sheet,d=s.d,t=today(),next=[...Array(7)].map((_,i)=>addDays(t,i));
+  $('sheet').innerHTML='<div class="grab"></div><h2>'+(s.id?'Edit':'New')+' <b>recipe</b></h2>'+inp('title','Name',d.title,'e.g. Chicken curry')+
+    '<label class="fl" for="f-ingr">Ingredients, one per line</label><textarea class="ln ingr" id="f-ingr" name="ingr" rows="6" placeholder="1 kg Chicken&#10;2 Onions&#10;Curry powder">'+esc(d.ingr)+'</textarea>'+
+    '<label class="fl" for="f-notes">Method or notes (optional)</label><textarea class="ln ingr" id="f-notes" name="notes" rows="4" placeholder="Brown the chicken, add onions…">'+esc(d.notes)+'</textarea>'+
+    '<label class="fl">Cook it on</label>'+chips('on',[['','Not now'],...next.map(x=>[x,x===t?'Tonight':x===addDays(t,1)?'Tomorrow':dayName(x)])],d.on)+
+    '<div class="err" id="err"></div><div class="acts">'+(s.id?'<button type="button" class="del" data-a="recdel">Delete</button>':'')+'<button class="btn">Save recipe '+ARROW+'</button></div>'}
+function saveRecipe(){const s=sheet,d=s.d,title=String(d.title||'').trim().slice(0,80);if(!title){$('err').textContent='Give the recipe a name.';$('f-title').focus();return}
+  if(ents('recipes').some(([id,o])=>id!==s.id&&normT(o.title)===normT(title))){$('err').textContent='You already have a recipe with that name.';return}
+  const id=s.id||uid(),ingr=ingrOf(d.ingr),prev=s.id?S.recipes[s.id]:{};save('recipes',id,{...prev,title,ingr,notes:String(d.notes||'').trim().slice(0,2000),created:prev.created||Date.now()},true);
+  let msg='Recipe saved';if(d.on&&isDate(d.on)){const ex=S.meals[d.on];save('meals',d.on,{title,ingr,recipe:id,date:d.on,by:myName()||'',at:Date.now(),...(ex&&ex.cook?{cook:ex.cook}:{})},true);msg+=' · planned for '+(d.on===today()?'tonight':dayName(d.on,true))}
+  closeSheet();render();toast(msg,null)}
+function addMealItems(){const t=today(),ws=addDays(t,mW*7),ds=[...Array(7)].map((_,i)=>addDays(ws,i)).filter(d=>d>=t),need=mealNeed(ds);if(!need.length)return;
+  const ids=[];bulk=true;try{for(const p of need){const id=uid();ids.push(id);save('shopping',id,{title:p.title,qty:p.qty||'',cat:'Other',meal:p.meal,created:Date.now()},true)}}finally{bulk=false}
+  actQ.push('added '+need.length+' meal ingredient'+(need.length>1?'s':'')+' to the shopping list');clearTimeout(actT);actT=setTimeout(flushAct,1500);
+  render();buzz();toast('Added '+need.length+' item'+(need.length>1?'s':'')+' to the list',()=>{bulk=true;try{for(const id of ids)if(S.shopping[id])remove('shopping',id)}finally{bulk=false}render()})}
+function tonightCard(){const m=S.meals[today()];if(!m)return'';const n=(m.ingr||[]).length;
+  return '<button type="button" class="card ratec" data-a="gomeals">'+svg(IPOT,20)+'<span><b>Tonight: '+esc(m.title)+'</b><small>'+esc([m.cook?m.cook+' cooks':'Nobody picked to cook yet',n?n+' ingredient'+(n>1?'s':''):''].filter(Boolean).join(' · '))+'</small></span>'+ARROW+'</button>'}
+
+/* ---------- helper mode: a locked view on a shared phone (or for someone whose role is Helper) ----------
+   It only changes what this screen shows. It is not a separate account. */
+let hseg='jobs';
+const HKEY=()=>'ht-helper'+(typeof NS==='string'?NS:'');
+function helpCfg(){try{return JSON.parse(localStorage.getItem(HKEY())||'null')}catch(e){return null}}
+function setHelp(c){try{c?localStorage.setItem(HKEY(),JSON.stringify(c)):localStorage.removeItem(HKEY())}catch(e){}}
+function helperOn(){const c=helpCfg();if(c&&c.on&&c.who)return{who:c.who,self:false};
+  if(SBMODE&&ME.id&&!ME.isOwner){const m=ents('members').find(([,o])=>o.uid===ME.id);if(m&&m[1].role==='Helper')return{who:m[1].title,self:true}}
+  return null}
+async function pinHash(salt,pin){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+':'+pin));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+const HOK=new Set(['done','hseg','hunlock','hforgot','chk','chkdone','cancel','cycle','signout']);
+function vHelper(H){const t=today(),who=H.who;
+  const J=ents('chores').filter(([,o])=>!o.done&&(o.who===who||!o.who)).sort((a,b)=>String(a[1].due).localeCompare(b[1].due)),now=J.filter(([,o])=>!o.due||o.due<=t),later=J.filter(([,o])=>o.due&&o.due>t),doneT=ents('chores').filter(([,o])=>o.lastDone===t&&o.lastBy===who).length;
+  const shop=ents('shopping').filter(([,o])=>!o.got).length;
+  let h='<div class="ttl"><h2>Hi <b>'+esc(who)+'</b></h2>'+(H.self?'':'<button class="btn lite sm" type="button" data-a="hunlock">'+svg('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',16)+'Adults</button>')+'</div>';
+  h+='<div class="seg" role="tablist">'+[['jobs','My jobs',ic('chores',16),now.length],['shop','Shopping list',ic('shopping',16),shop]].map(([k,l,i,n])=>'<button type="button" data-a="hseg" data-s="'+k+'" class="'+(hseg===k?'on':'')+'">'+i+l+(n?'<span class="segn">'+n+'</span>':'')+'</button>').join('')+'</div>';
+  if(hseg==='shop'){const E=ents('shopping').sort((x,y)=>(!!x[1].got-!!y[1].got)||String(x[1].title).localeCompare(y[1].title));
+    h+='<form class="quick" id="quick"><input name="q" placeholder="We ran out of… e.g. 2 L Milk" aria-label="Add an item" autocomplete="off"><button class="btn" aria-label="Add item">'+ARROW+'</button></form>';
+    return h+(E.length?'<div class="card"><ul class="rows">'+E.map(([id,o])=>'<li class="row'+(o.got?' done':'')+'"><button class="tick" type="button" data-a="done" data-c="shopping" data-id="'+esc(id)+'" aria-label="Mark bought">'+CHECK+'</button><span class="rb"><b>'+esc(o.title)+'</b><small>'+esc([o.qty,o.store?'@ '+o.store:''].filter(Boolean).join(' · '))+'</small></span></li>').join('')+'</ul></div>':'<div class="card"><p class="empty">The list is empty.</p></div>')}
+  const rw=([id,o])=>{const cl=checksLeft(o).length;return '<li class="row"><button class="tick" type="button" data-a="done" data-c="chores" data-id="'+esc(id)+'" aria-label="Mark '+esc(o.title)+' done">'+CHECK+'</button><span class="rb"><b>'+esc(o.title)+'</b><small>'+esc((o.who?'':'Anyone · ')+(o.repeat&&o.repeat!=='none'?cap(o.repeat):'Once')+(cl?' · ☑ '+cl+' to check':''))+'</small></span>'+(o.due?duePill(o.due):'')+'</li>'};
+  if(doneT)h+='<div class="card prog allclear"><div><h2>'+doneT+' done today</h2><p>'+(now.length?'Keep going, '+esc(who)+'.':'All done for now. Well done!')+'</p></div></div>';
+  h+='<div class="card"><div class="grp">'+ic('chores',18)+'To do now<small>'+now.length+'</small></div>'+(now.length?'<ul class="rows">'+now.map(rw).join('')+'</ul>':'<p class="empty" style="padding:0">Nothing to do right now.</p>')+'</div>';
+  if(later.length)h+='<div class="card"><div class="grp">Coming up<small>'+later.length+'</small></div><ul class="rows">'+later.slice(0,10).map(rw).join('')+'</ul></div>';
+  if(H.self)h+='<p class="note" style="text-align:center">Your household set you up as a helper. <button type="button" class="glink" data-a="signout">Sign out</button></p>';
+  return h}
+function helperCard(){if(!writable||helperOn())return'';const c=helpCfg(),M=members().filter(([,o])=>o.title!==myName());
+  let h='<div class="card"><p class="sub">'+svg('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>')+'Helper mode</p><p class="empty" style="padding:0 0 10px">Handing this phone to a helper or a child? They only see their own jobs and the shopping list. An adult PIN opens the full app again.</p>';
+  if(c&&c.who)h+='<div class="hhn"><b><small>Helper on this phone</small>'+esc(c.who)+'</b><button type="button" class="btn lime sm" data-a="hstart">Start</button></div><div class="bk"><button class="btn lite sm" type="button" data-a="hsetup">Change</button><button class="btn lite sm" type="button" data-a="hoff">Turn off</button></div>';
+  else h+=M.length?'<button class="btn lite" type="button" data-a="hsetup" style="width:100%">Set up helper mode</button>':'<p class="note" style="margin:0">Add the helper under Household first.</p>';
+  if(SBMODE&&ME.isOwner)h+='<p class="note" style="margin:10px 0 0">Helper on their own phone? Invite them, then set their role to Helper. They will only see their jobs and the shopping list.</p>';
+  return h+'</div>'}
+function drawHSetup(){const d=sheet.d,M=members().filter(([,o])=>o.title!==myName()).sort((a,b)=>(b[1].role==='Helper')-(a[1].role==='Helper'));
+  $('sheet').innerHTML='<div class="grab"></div><h2>Helper <b>mode</b></h2><label class="fl">Who uses this phone</label>'+chips('who',M.map(([,o])=>[o.title,o.title+(o.role&&o.role!=='Adult'?' · '+o.role:'')]),d.who)+
+    inp('pin','Adult PIN (4 to 8 numbers)',d.pin,'••••',' type="password" inputmode="numeric" maxlength="8" autocomplete="new-password"')+inp('pin2','Type the PIN again',d.pin2,'••••',' type="password" inputmode="numeric" maxlength="8" autocomplete="new-password"')+
+    '<p class="hintp">Remember the PIN. '+(SBMODE?'If you forget it, you can sign out from the locked screen and sign in again with your email.':'If you forget it, the only way back is to clear this app’s data in the browser, which deletes what is saved on this phone.')+' This locks the screen only; it is not a separate account.</p><div class="err" id="err"></div><div class="acts"><button class="btn">Save and start '+ARROW+'</button></div>'}
+async function saveHSetup(){const d=sheet.d,pin=String(d.pin||'');if(!d.who){$('err').textContent='Pick who uses this phone.';return}
+  if(!/^\d{4,8}$/.test(pin)){$('err').textContent='The PIN must be 4 to 8 numbers.';return}if(pin!==String(d.pin2||'')){$('err').textContent='The two PINs are not the same.';return}
+  const salt=uid()+uid();setHelp({who:d.who,salt,hash:await pinHash(salt,pin),on:true});closeSheet();hseg='jobs';render();scrollTo(0,0);toast('Helper mode is on. Hand the phone to '+d.who,null)}
+function drawHUnlock(){const c=helpCfg()||{},wait=Math.ceil(((c.until||0)-Date.now())/1000);
+  $('sheet').innerHTML='<div class="grab"></div><h2>Adult <b>PIN</b></h2>'+inp('pin','Enter the PIN to open the full app',sheet.d.pin||'','••••',' type="password" inputmode="numeric" maxlength="8" autocomplete="off"')+'<div class="err" id="err">'+(wait>0?'Too many tries. Wait '+wait+' seconds.':'')+'</div>'+
+    (SBMODE?'<p class="hintp">Forgot it? <button type="button" class="glink" data-a="hforgot">Sign out</button> and sign in again with the adult’s email.</p>':'')+'<div class="acts"><button type="button" class="del" data-a="cancel" style="color:var(--mute)">Cancel</button><button class="btn">Unlock '+ARROW+'</button></div>';
+  setTimeout(()=>{const i=$('f-pin');i&&i.focus()},330)}
+async function tryUnlock(){const c=helpCfg();if(!c){closeSheet();render();return}const now=Date.now();
+  if((c.until||0)>now){drawHUnlock();return}
+  if(await pinHash(c.salt,String(sheet.d.pin||''))===c.hash){setHelp({...c,on:false,fails:0,until:0});closeSheet();tab='home';location.hash='home';render();scrollTo(0,0);toast('Full app unlocked',null);return}
+  const f=(c.fails||0)+1;setHelp({...c,fails:f>=5?0:f,until:f>=5?now+60000:0});sheet.d.pin='';drawHUnlock();$('err').textContent=f>=5?'Too many tries. Wait 60 seconds.':'That PIN is not right.'+(f>=3?' '+(5-f)+(5-f===1?' try':' tries')+' left.':'')}
 
 /* ---------- prepaid electricity and water: tokens bought, meter readings, and an estimate of how long it lasts ---------- */
 const MK={elec:['Electricity','kWh','#f5a524'],water:['Water','kL','#38bdf8']};
@@ -839,7 +949,7 @@ function fields(c,d){let h='';
   if(sheet&&sheet.id&&sheet.c===c){if(c==='upkeep')h+=photoBlock(sheet.id);if(c==='chores')h+=swapBtn(sheet.id);if(['chores','bills','upkeep'].includes(c))h+=calBlock(c,sheet.id)}
   return h}
 function drawSheet(){
-  const s=sheet;if(s.c==='scan')return drawScan();if(s.c==='hhname'){$('sheet').innerHTML='<div class="grab"></div><h2>Household <b>name</b></h2><p class="fl" style="margin-top:0">Type your family name. The home screen will say “Welcome to the Smith household”.</p>'+inp('hhn','Name',s.d.hhn,'Smith')+'<div class="err" id="err"></div><div class="acts"><button class="btn">Save '+ARROW+'</button></div>';return}if(s.c==='activity')return drawAct();if(s.c==='review')return drawReview();if(s.c==='swap')return drawSwap();if(s.c==='photo'){$('sheet').innerHTML='<div class="grab"></div><img class="phbig" alt="Upkeep photo" src="'+esc(photoUrls[s.p]||'')+'"><div class="acts"><button type="button" class="del" data-a="photodel">Delete photo</button><button type="button" class="btn" data-a="photoback">Back</button></div>';return}if(s.c==='meter')return drawMeter();if(s.c==='budgets')return drawBudgets();if(s.c==='staples')return drawStaples();if(s.c==='checks')return drawChecks();
+  const s=sheet;if(s.c==='scan')return drawScan();if(s.c==='hhname'){$('sheet').innerHTML='<div class="grab"></div><h2>Household <b>name</b></h2><p class="fl" style="margin-top:0">Type your family name. The home screen will say “Welcome to the Smith household”.</p>'+inp('hhn','Name',s.d.hhn,'Smith')+'<div class="err" id="err"></div><div class="acts"><button class="btn">Save '+ARROW+'</button></div>';return}if(s.c==='activity')return drawAct();if(s.c==='review')return drawReview();if(s.c==='swap')return drawSwap();if(s.c==='photo'){$('sheet').innerHTML='<div class="grab"></div><img class="phbig" alt="Upkeep photo" src="'+esc(photoUrls[s.p]||'')+'"><div class="acts"><button type="button" class="del" data-a="photodel">Delete photo</button><button type="button" class="btn" data-a="photoback">Back</button></div>';return}if(s.c==='meter')return drawMeter();if(s.c==='budgets')return drawBudgets();if(s.c==='staples')return drawStaples();if(s.c==='checks')return drawChecks();if(s.c==='meal')return drawMeal();if(s.c==='recipe')return drawRecipe();if(s.c==='hsetup')return drawHSetup();if(s.c==='hunlock')return drawHUnlock();
   if(s.c==='theme'){const row=(k,l,sub)=>'<div class="crow"><label for="cc-'+k+'">'+l+'<small>'+sub+'</small></label><code id="cx-'+k+'">'+curC(k)+'</code><input type="color" id="cc-'+k+'" data-ck="'+k+'" value="'+curC(k)+'"></div>';
     const dk=modeNow==='dark',ink=inkFor(curC('card')),low=contrast(ink,curC('bg'))<4.5;
     $('sheet').innerHTML='<div class="grab"></div><h2>Your <b>colours</b></h2><div class="prev" aria-hidden="true"><div class="pc"><span class="dotc" style="background:var(--lime);color:var(--lime-ink);margin:0">'+ic('home',16)+'</span><span style="flex:1"><b>Take out bins</b><small>Weekly · preview</small></span><span class="pill today">Today</span></div><div class="tags"><span class="tag k-chores">Chore</span><span class="tag k-bills">Bill</span><span class="tag k-upkeep">Upkeep</span><span class="tag k-late">Overdue</span></div></div>'
@@ -866,6 +976,10 @@ function submitSheet(){
   if(sheet.c==='budgets')return saveBudgets();
   if(sheet.c==='staples'){const t=String(sheet.d.st||'').trim();if(t){addStaple(t);sheet.d.st='';drawSheet()}return}
   if(sheet.c==='checks')return;
+  if(sheet.c==='meal')return saveMeal();
+  if(sheet.c==='recipe')return saveRecipe();
+  if(sheet.c==='hsetup')return saveHSetup();
+  if(sheet.c==='hunlock')return tryUnlock();
   if(sheet.c==='hhname'){const b=$('sheet').querySelector('.acts .btn');if(b)b.disabled=true;renameHH(sheet.d.hhn).then(er=>{if(er){if(b)b.disabled=false;$('err').textContent=er;return}closeSheet();render();toast('Saved. Welcome to the '+hhShort()+' household',null)});return}
   if(sheet.c==='theme'){saveColors();closeSheet();render();toast('Colours saved',null);return}
   if(sheet.c==='restore'){if(sheet.show)return closeSheet();let d;try{d=JSON.parse(sheet.d.txt||'').data}catch(e){}
@@ -918,6 +1032,8 @@ const QUIET=new Set(['barcodes','prices','activity']);let bulk=false,actQ=[],act
 const nm=o=>String(o&&o.title||'').slice(0,60);
 const mineAct=o=>ME.id?o.uid===ME.id:!!o.who&&o.who===myName();
 function actText(c,p,o){
+  if(c==='meals')return o?(!p||p.title!==o.title?'planned '+nm(o)+' for '+(o.date===today()?'tonight':dayName(o.date||today(),true)):''):p?'took '+nm(p)+' off the meal plan':'';
+  if(c==='recipes')return o&&!p?'saved the recipe '+nm(o):'';
   if(!o)return p&&!['expenses','members'].includes(c)?'removed '+nm(p):'';
   if(!p)return c==='chores'?(o.ask?'asked '+o.ask.to+' to take '+nm(o):'added the chore '+nm(o)):c==='shopping'?'added '+nm(o)+' to the shopping list':c==='bills'?'added the bill '+nm(o):c==='upkeep'?'added '+nm(o)+' to upkeep':
     c==='expenses'?(o.billId?'':'spent '+money(o.amount)+' at '+nm(o)):c==='members'?(o.uid&&o.uid===ME.id?'joined the household':'added '+nm(o)+' to the household'):'';
@@ -1193,7 +1309,7 @@ function saveScan(){
 /* ---------- me & household ---------- */
 let localMe='';try{localMe=localStorage.getItem('ht-me')||''}catch(e){}
 const myMember=()=>ents('members').find(([id,o])=>ME.id?o.uid===ME.id:id===localMe);
-const myName=()=>{const m=myMember();return(m&&m[1].title)||ME.name||''};
+const myName=()=>{const hc=helpCfg();if(hc&&hc.on&&hc.who)return hc.who;const m=myMember();return(m&&m[1].title)||ME.name||''};
 const memberBy=name=>ents('members').find(([,o])=>o.title===name);
 const avatar=(name,color,cls)=>'<span class="'+(cls||'dotc')+'" style="background:'+esc(color||'#3a3a3a')+';color:'+inkOn(color||'#3a3a3a')+'">'+esc((name||'?')[0].toUpperCase())+'</span>';
 /* ---------- loading screen: shown while opening and while signing in, at least ~1.4 s so the animation can play ---------- */
@@ -1240,7 +1356,7 @@ function vMe(){
     h+='<div class="card"><p class="sub">'+ic('user')+'Your account</p><p class="empty" style="padding:0 0 10px">Signed in as '+esc(ME.email||'you')+'. Only you can see your email.</p><div class="bk"><button class="btn lite sm" type="button" data-a="signout">Sign out</button>'+(ME.isOwner?'':'<button class="btn lite sm" type="button" data-a="leave" style="color:var(--rose)">Leave household</button>')+'</div></div>';
   }else h+='<div class="card"><p class="sub">'+ic('share')+'Get them on their own phone</p>'+[['1','Add them above','so you can give them chores straight away.'],['2','Tap Share in Claude','at the top of this page, type their email and choose Contributor.'],['3','They open the link','sign in to Claude, and tap their name under “Which one is you?”.']].map(([n,b,t])=>'<div class="mi"><span>'+n+'</span><p><b>'+b+'</b> '+t+'</p></div>').join('')+'</div>';
   h+=installCard();
-  h+=notifCard()+storesCard();
+  h+=notifCard()+storesCard()+helperCard();
   h+='<div class="card"><p class="sub">'+ICON[theme]+'Appearance</p>'+themePicker()+'<p class="sub" style="margin-top:18px">'+svg('<circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.3" fill="currentColor"/><circle cx="12" cy="7.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="10" r="1.3" fill="currentColor"/><path d="M12 21a2.5 2.5 0 0 1 0-5h2a3 3 0 0 0 3-3"/>')+'Colours</p>'+palette()+'<button class="btn lite" type="button" data-a="colors" style="width:100%">'+svg('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>')+'Customise your colours</button>'+(Object.keys(custom).length?'<button class="hintb" type="button" data-a="resetc">Reset to the original colours</button>':'')+'</div>';
   h+='<div class="card"><p class="sub">'+ic('data')+'Your data</p><p class="empty" style="padding:0">'+(db?(navigator.onLine?'Synced with your household.':'Offline. Changes sync when you reconnect.')+(outbox.length?' '+outbox.length+' waiting.':''):'Saved on this device only.')+' A backup lets you move your lists to another device or app.</p><div class="bk"><button class="btn lite sm" type="button" data-a="backup">Copy backup</button>'+(writable?'<button class="btn lite sm" type="button" data-a="restore">Restore backup</button>':'')+'<button class="btn lite sm" type="button" data-a="icsall">'+svg('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',16)+'Add all to calendar</button></div></div>';
   h+='<label class="cur">Currency symbol <input id="cur" maxlength="4" value="'+esc(cur)+'" placeholder="R"></label>'+'<p class="ver">Version '+APPV+' · <a href="https://github.com/Flaz26/household-tracker/blob/main/CHANGELOG.md" target="_blank" rel="noopener">What’s new</a></p>';
@@ -1262,6 +1378,8 @@ function render(remote){
   if(tab!==lastTab){const i=TABS.findIndex(([k])=>k===tab),b=$('bub');$('tabbar').style.setProperty('--ni',i);b.innerHTML=svg(P[tab],24,2.2);if(lastTab){b.classList.remove('go');void b.offsetWidth;b.classList.add('go')}lastTab=tab}
   if(remote&&document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#quick,.cur'))return;
   const sx=$('strip')?$('strip').scrollLeft:null;
+  const HP=helperOn();document.body.classList.toggle('helper',!!HP);
+  if(HP){$('view').innerHTML='<div class="view">'+vHelper(HP)+'</div>';$('view').firstChild.classList.toggle('view',!remote);hdr();if(!remote)net();return}
   $('view').innerHTML='<div class="view">'+(tab==='home'?vHome():tab==='chores'?vChores():tab==='shopping'?vShop():tab==='people'?vMe():vMoney())+'</div>';
   $('view').firstChild.classList.toggle('view',!remote);
   hdr();if(!remote)net();
@@ -1270,7 +1388,23 @@ function render(remote){
 function route(){const h={today:'home',me:'people'}[location.hash.slice(1)]||location.hash.slice(1);tab=TABS.some(([k])=>k===h)?h:'home';render();scrollTo(0,0)}
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-a]');if(!b)return;const{a,c,id}=b.dataset;
+  if(helperOn()&&!HOK.has(a)&&!(a==='chip'&&sheet&&sheet.c==='hunlock'))return;
   if(a==='done')complete(c,id,b);
+  else if(a==='sseg'){sseg=b.dataset.s;render()}
+  else if(a==='mweek'){mW+=Number(b.dataset.v)||0;render()}
+  else if(a==='meal')openMeal(b.dataset.v);
+  else if(a==='mealrec'){const r=S.recipes[id];if(!r||!sheet)return;if(sheet.d.recipe===id)sheet.d.recipe='';else{sheet.d.recipe=id;sheet.d.title=r.title;sheet.d.ingr=(r.ingr||[]).join('\n')}drawSheet()}
+  else if(a==='mealdel'){const d=sheet.date,o=S.meals[d];remove('meals',d);closeSheet();toast('Meal removed',()=>save('meals',d,o))}
+  else if(a==='mealshop')addMealItems();
+  else if(a==='recipe')openRecipe(id);
+  else if(a==='recdel'){const rid=sheet.id,o=S.recipes[rid];remove('recipes',rid);closeSheet();toast(o.title+' deleted',()=>save('recipes',rid,o))}
+  else if(a==='gomeals'){sseg='meals';mW=0;location.hash='shopping'}
+  else if(a==='hseg'){hseg=b.dataset.s;render()}
+  else if(a==='hunlock'){sheet={c:'hunlock',d:{}};drawSheet();showSheet()}
+  else if(a==='hforgot'){if(confirm('Sign out of the app on this phone? You need the adult’s email to sign in again.')){setHelp(null);closeSheet();signOut()}}
+  else if(a==='hsetup'){const c0=helpCfg();sheet={c:'hsetup',d:{who:c0&&c0.who||(members().find(([,o])=>o.role==='Helper')||[,{}])[1].title||''}};drawSheet();showSheet()}
+  else if(a==='hstart'){const c0=helpCfg();if(c0){setHelp({...c0,on:true});hseg='jobs';render();scrollTo(0,0);toast('Helper mode is on. Hand the phone to '+c0.who,null)}}
+  else if(a==='hoff'){setHelp(null);render();toast('Helper mode turned off',null)}
   else if(a==='edit')openSheet(c,id);
   else if(a==='add')openSheet(c);
   else if(a==='day'){sel=b.dataset.d;render()}
@@ -1356,7 +1490,7 @@ document.addEventListener('click',e=>{
 });
 for(const[i,f]of[['picPhoto',addPhoto],['camBar',onBarPhoto],['picBar',onBarPhoto],['camSlip',onSlipPhoto],['picSlip',onSlipPhoto]])$(i).addEventListener('change',e=>f(e.target.files&&e.target.files[0]));
 $('sheet').addEventListener('input',e=>{const ck=e.target.dataset&&e.target.dataset.ck;if(ck&&hexOk(e.target.value)){setColor(ck,e.target.value.toLowerCase());const x=$('cx-'+ck);if(x)x.textContent=e.target.value;return}
-  const n=e.target.name;if(sheet&&sheet.d&&n){if(n==='txt'){sheet.d.txt=e.target.value;return}sheet.d[n]=e.target.value;if(n==='price'){const dl=$('deal');if(dl)dl.textContent=dealText()}for(const ch of $('sheet').querySelectorAll('.chip[data-k="'+n+'"]'))ch.classList.toggle('on',ch.dataset.v===String(e.target.value))}});
+  const n=e.target.name;if(sheet&&sheet.d&&n){if(n==='txt'){sheet.d.txt=e.target.value;return}sheet.d[n]=e.target.type==='checkbox'?(e.target.checked?'1':''):e.target.value;if(n==='price'){const dl=$('deal');if(dl)dl.textContent=dealText()}for(const ch of $('sheet').querySelectorAll('.chip[data-k="'+n+'"]'))ch.classList.toggle('on',ch.dataset.v===String(e.target.value))}});
 $('sheet').addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.ck&&sheet&&sheet.c==='theme')drawSheet()});
 $('sheet').addEventListener('submit',e=>{e.preventDefault();submitSheet()});
 document.addEventListener('submit',e=>{if(e.target.id==='askme'){e.preventDefault();const n=e.target.n.value.trim();if(n){addMe(n);toast('Welcome, '+n,null)}return}

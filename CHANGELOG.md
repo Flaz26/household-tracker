@@ -7,6 +7,14 @@ Versions follow MAJOR.MINOR.PATCH:
 
 Every release before this one is kept on GitHub as a `backup/vX.Y.Z` branch, so the app can be rolled back.
 
+## 2.0.0
+- Meal planner (Shop → Meals): plan dinner for the next 7 days, choose who cooks, and add every missing ingredient to the shopping list in one tap. Items already on the list are skipped, and each one shows which meal it is for.
+- Recipes: save meals you cook often with their ingredients and notes. Pick one when planning a day, or plan it straight from the recipe.
+- Home shows tonight's meal and who is cooking.
+- Helper mode (People → Helper mode): hand a shared phone to a helper or a child. They only see their own jobs (plus jobs for anyone) and the shopping list. An adult PIN (4 to 8 numbers) opens the full app again; after 5 wrong tries it waits 60 seconds.
+- Someone whose role is set to Helper on their own account sees the same simple view.
+- Note: helper mode limits what the screen shows. It is not a separate account with its own permissions.
+
 ## 1.8.0
 - Budgets: set a monthly budget per category; Money shows how much is left and warns when you get close.
 - Staples: one-tap buttons for things you buy often (milk, bread...) to add them to the shopping list fast.
