@@ -244,7 +244,7 @@ textarea.ln{min-height:140px;font:13px/1.4 ui-monospace,monospace;border:1.5px s
 .chip.on{background:var(--lime);border-color:var(--lime);color:var(--lime-ink)}
 .acts{display:flex;gap:10px;margin-top:24px;align-items:center}
 .acts .btn{background:var(--lime);color:var(--lime-ink);flex:1;min-height:54px}
-.del{border:0;background:none;color:var(--pbad);font-weight:700;min-height:48px;padding:0 10px}
+.del{border:0;background:none;color:var(--pbad);font-weight:700;min-height:48px;padding:0 10px;display:inline-flex;align-items:center;gap:6px}.acts.three{flex-wrap:wrap;justify-content:space-between}.acts.three .btn{flex:1 1 100%}.del.big{border:1.5px solid currentColor;border-radius:999px;min-height:44px;padding:0 16px}.xdel{border:0;background:none;color:var(--mute);width:40px;height:40px;margin-right:-6px;border-radius:50%;display:grid;place-items:center;flex:none}.xdel:hover,.xdel:focus-visible{color:var(--pbad);background:color-mix(in srgb,var(--pbad) 12%,transparent)}
 .err{color:var(--pbad);font-size:13px;min-height:18px;margin-top:6px}
 .shot{display:flex;gap:14px;align-items:center;background:var(--p2);border-radius:20px;padding:10px;margin-bottom:6px}
 .shot img{width:72px;height:72px;object-fit:cover;border-radius:14px;flex:none;background:#000}
@@ -420,7 +420,7 @@ span.rb{display:block;flex:1;min-width:0}
 {
 /* ---------- updates: version.txt on the site names the newest version; when it differs, offer a refresh ---------- */
 try{history.scrollRestoration='manual'}catch(e){}
-const APPV='3.1.1';let updShown=false;
+const APPV='3.1.2';let updShown=false;
 async function checkUpdate(){if(updShown||location.protocol!=='https:'||!navigator.onLine||window.claude)return;
   try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();
     if(/^[0-9][0-9.\-]{3,30}$/.test(v)&&v!==APPV){updShown=true;$('upd').hidden=false}}catch(e){}}
@@ -498,7 +498,7 @@ if(TRX)trStart();
 const CHECK=svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>',16,3.2),ARROW=svg('<path d="M5 12h14M13 6l6 6-6 6"/>');
 const IBAR=svg('<path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2M8 8v8M11 8v8M14 8v8M17 8v8"/>',22,2);
 const ISLIP=svg('<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/>',22,2);
-const P={account:'<circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="10" r="3.2"/><path d="M6.3 18.6a6.5 6.5 0 0 1 11.4 0"/>',reviews:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',chores:'<path d="M4 7l2 2 4-4M4 16l2 2 4-4M14 7h6M14 16h6"/>',shopping:'<path d="M5 8h14l-1.2 11a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',money:'<rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10.5h18M16 15h2"/><path d="M6 6l9-3 1.5 3"/>',people:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/>',
+const P={trash:'<path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5"/>',account:'<circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="10" r="3.2"/><path d="M6.3 18.6a6.5 6.5 0 0 1 11.4 0"/>',reviews:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',chores:'<path d="M4 7l2 2 4-4M4 16l2 2 4-4M14 7h6M14 16h6"/>',shopping:'<path d="M5 8h14l-1.2 11a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',money:'<rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10.5h18M16 15h2"/><path d="M6 6l9-3 1.5 3"/>',people:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/>',
   bills:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/>',spending:'<path d="M4 20V11M10 20V5M16 20v-6M22 20H2"/>',upkeep:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L4 16.8V20h3.2l5.3-5.3a4 4 0 0 0 5.2-5.4l-2.5 2.5-2.3-.6-.6-2.3z"/>',
   user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',addp:'<circle cx="10" cy="8" r="4"/><path d="M3 21a7 7 0 0 1 14 0M19 7v6M16 10h6"/>',share:'<path d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/>',data:'<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
   sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',cash:'<circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6v2M12 16v2"/>',link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'};
@@ -773,7 +773,7 @@ function vMoney(){
     h+=budgetCard(by,top,isNow)+reportCard(L,by,spM);if(catF&&!by[catF])catF='';
     const LF=catF?L.filter(([,o])=>parts(o).some(([k])=>k===catF)):L;
     if(catF)h+='<p class="hint">Showing '+esc(catF)+' only. <button type="button" data-a="catf" data-v="">Show everything</button></p>';
-    h+=L.length?'<div class="card"><ul class="rows">'+LF.map(([id,o])=>{const P=parts(o),pa=catF?(P.find(([k])=>k===catF)||[,0])[1]:0;return row('expenses',id,o,esc((catF?catF+(P.length>1?' part':''):P.length>1?P.sort((a,b)=>b[1]-a[1])[0][0]+' + '+(P.length-1)+' more':ecat(o))+' · '+nice(o.date)+(o.source==='slip'?' · scanned':'')),'<span class="amt">'+esc(money(catF?pa:o.amount))+(catF&&P.length>1?'<small>of '+esc(money(o.amount))+'</small>':'')+'</span>',false,true)}).join('')+'</ul></div>':'<div class="card"><p class="empty">Nothing spent in '+esc(monthName(spM))+' yet. Scan a slip after shopping, or pay a bill, and it shows up here.</p></div>';
+    h+=L.length?'<div class="card"><ul class="rows">'+LF.map(([id,o])=>{const P=parts(o),pa=catF?(P.find(([k])=>k===catF)||[,0])[1]:0;return row('expenses',id,o,esc((catF?catF+(P.length>1?' part':''):P.length>1?P.sort((a,b)=>b[1]-a[1])[0][0]+' + '+(P.length-1)+' more':ecat(o))+' · '+nice(o.date)+(o.source==='slip'?' · scanned':'')),'<span class="amt">'+esc(money(catF?pa:o.amount))+(catF&&P.length>1?'<small>of '+esc(money(o.amount))+'</small>':'')+'</span>'+(writable?'<button type="button" class="xdel" data-a="xdel" data-c="expenses" data-id="'+esc(id)+'" aria-label="Delete" title="Delete">'+ic('trash',18)+'</button>':''),false,true)}).join('')+'</ul></div>':'<div class="card"><p class="empty">Nothing spent in '+esc(monthName(spM))+' yet. Scan a slip after shopping, or pay a bill, and it shows up here.</p></div>';
   }
   h+='<label class="cur">Currency symbol <input id="cur" maxlength="4" value="'+esc(cur)+'" placeholder="R"></label>';
   return h;
@@ -1209,7 +1209,7 @@ function drawSheet(){
   if(s.c==='restore'){$('sheet').innerHTML='<div class="grab"></div><h2>'+(s.show?'Your <b>backup</b>':'Restore <b>backup</b>')+'</h2><p class="fl">'+(s.show?'Copying was blocked here. Select all of this text and copy it.':'Paste a backup you copied earlier. Items with the same id are replaced; nothing is deleted.')+'</p><textarea class="ln" name="txt" aria-label="Backup text"'+(s.show?' readonly':'')+'>'+esc(s.d.txt||'')+'</textarea><div class="err" id="err"></div><div class="acts">'+(s.show?'<button type="button" class="btn" data-a="cancel">Done</button>':'<button class="btn">Restore '+ARROW+'</button>')+'</div>';return}
   const{c,id,d}=s;let h='<div class="grab"></div><h2>'+(id?'Edit':'New')+' <b>'+KIND[c].toLowerCase()+'</b></h2>';
   if(!id&&c!=='expenses'&&c!=='members')h+='<div class="seg">'+['chores','shopping','bills','upkeep'].map(k=>'<button type="button" data-a="type" data-c="'+k+'" class="'+(k===c?'on':'')+'">'+ic(k,15)+(k==='shopping'?'Shop':KIND[k])+'</button>').join('')+'</div>';
-  h+=fields(c,d)+'<div class="err" id="err"></div><div class="acts">'+(id&&(c!=='members'||canManage())?'<button type="button" class="del" data-a="del">'+(c==='members'?'Remove':'Delete')+'</button>':'')+'<button class="btn">'+(id?'Save changes':'Add '+KIND[c].toLowerCase())+' '+ARROW+'</button></div>';
+  h+=fields(c,d)+'<div class="err" id="err"></div><div class="acts">'+(id&&(c!=='members'||canManage())?'<button type="button" class="del big" data-a="del">'+ic('trash',17)+(c==='members'?'Remove':'Delete')+'</button>':'')+'<button class="btn">'+(id?'Save changes':'Add '+KIND[c].toLowerCase())+' '+ARROW+'</button></div>';
   $('sheet').innerHTML=h;
 }
 function clean(c,d){const o={...d};o.title=String(o.title||'').trim();
@@ -1461,7 +1461,7 @@ function drawScan(){
   if(bar){h+=fields('shopping',s.d)}
   else{h+=fields('expenses',s.d);
     if(s.match.length)h+='<label class="fl">On your shopping list</label><button type="button" class="chip'+(s.tickOff?' on':'')+'" data-a="tickoff">'+(s.tickOff?'Tick off ':'Leave ')+s.match.length+' item'+(s.match.length>1?'s':'')+': '+esc(s.match.map(i=>S.shopping[i]&&S.shopping[i].title).filter(Boolean).slice(0,4).join(', '))+(s.match.length>4?'…':'')+'</button>'}
-  h+='<div class="err" id="err"></div><div class="acts"><button type="button" class="del" style="color:var(--pink)" data-a="'+(bar?'scanbar':'scanslip')+'">Retake</button><button class="btn">'+(bar?'Add to list':'Save to spending')+' '+ARROW+'</button></div>';
+  h+='<div class="err" id="err"></div><div class="acts'+(bar?'':' three')+'">'+(bar?'':'<button type="button" class="del" data-a="cancel">'+ic('trash',17)+'Discard</button>')+'<button type="button" class="del" style="color:var(--pink)" data-a="'+(bar?'scanbar':'scanslip')+'">Retake</button><button class="btn">'+(bar?'Add to list':'Save to spending')+' '+ARROW+'</button></div>';
   $('sheet').innerHTML=h;
 }
 
@@ -1746,6 +1746,7 @@ document.addEventListener('click',e=>{
   else if(a==='pickbar')pick('picBar');
   else if(a==='scanslip'){if(sheet)closeSheet();pick('camSlip')}
   else if(a==='pickslip')pick('picSlip');
+  else if(a==='xdel'){const xc=b.dataset.c,xi=b.dataset.id,o=S[xc]&&S[xc][xi];if(o){buzz();remove(xc,xi);toast('Deleted “'+(o.title||'item')+'”',()=>save(xc,xi,o))}}
   else if(a==='del'){const{c:sc,id:sid}=sheet,o=S[sc][sid];closeSheet();const un=sc==='members'?ents('chores').filter(([,x])=>x.who===o.title):[];
     for(const[i,x]of un)save('chores',i,{...x,who:''},true);remove(sc,sid);
     if(SBMODE&&sc==='members'&&o&&o.uid&&o.uid!==ME.id&&SBC)SBC.from('household_members').delete().match({household_id:HH.id,user_id:o.uid}).then(({error})=>{if(error)status('Could not remove their access. Try again online.')});

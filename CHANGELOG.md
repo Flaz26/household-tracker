@@ -7,6 +7,12 @@ Versions follow MAJOR.MINOR.PATCH:
 
 Every release before this one is kept on GitHub as a `backup/vX.Y.Z` branch, so the app can be rolled back.
 
+## 3.1.2
+- Each entry in Spending now has a bin button, so you can delete a slip or amount with one tap. Tap Undo on the message if you deleted the wrong one.
+- The Delete button in the edit form is now a clear outlined button with a bin icon.
+- After scanning a slip you can now tap Discard to throw the result away without saving it.
+- The "Deleted …" message is now translated.
+
 ## 3.1.1
 - The shadow above the bottom bar is now tighter and softer, so it no longer spreads up the screen.
 
