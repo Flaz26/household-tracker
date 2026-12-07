@@ -7,6 +7,11 @@ Versions follow MAJOR.MINOR.PATCH:
 
 Every release before this one is kept on GitHub as a `backup/vX.Y.Z` branch, so the app can be rolled back.
 
+## 3.2.0
+- Chores can now have a time of day. Pick Morning, Afternoon or Evening, or set an exact time. Any time is still the default.
+- The time shows next to the chore on Home and in Chores, and each day's list is in time order.
+- Adding a chore with a time to your calendar now creates a one-hour event at that time, not an all-day event.
+
 ## 3.1.2
 - Each entry in Spending now has a bin button, so you can delete a slip or amount with one tap. Tap Undo on the message if you deleted the wrong one.
 - The Delete button in the edit form is now a clear outlined button with a bin icon.

@@ -420,7 +420,7 @@ span.rb{display:block;flex:1;min-width:0}
 {
 /* ---------- updates: version.txt on the site names the newest version; when it differs, offer a refresh ---------- */
 try{history.scrollRestoration='manual'}catch(e){}
-const APPV='3.1.2';let updShown=false;
+const APPV='3.2.0';let updShown=false;
 async function checkUpdate(){if(updShown||location.protocol!=='https:'||!navigator.onLine||window.claude)return;
   try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();
     if(/^[0-9][0-9.\-]{3,30}$/.test(v)&&v!==APPV){updShown=true;$('upd').hidden=false}}catch(e){}}
@@ -564,6 +564,7 @@ const dueOf=(c,o)=>c==='upkeep'?addMonths(o.last||today(),Number(o.every)||6):o.
 const open=(c,o)=>c==='chores'?!o.done:c==='bills'?!o.paid:c==='upkeep';
 const doneOn=(c,o)=>c==='chores'?o.lastDone:c==='bills'?o.paidOn:c==='upkeep'?o.doneOn:null;
 const ents=c=>Object.entries(S[c]);
+const TIME_OK=t=>/^([01]\d|2[0-3]):[0-5]\d$/.test(String(t||'')),tOf=o=>TIME_OK(o.time)?o.time:'',byTime=(a,b)=>(tOf(a)||'99').localeCompare(tOf(b)||'99');
 const jobs=()=>['chores','bills','upkeep'].flatMap(c=>ents(c).map(([id,o])=>({c,id,o,d:dueOf(c,o)})));
 const spent=m=>ents('expenses').filter(([,o])=>String(o.date).slice(0,7)===m);
 
@@ -696,7 +697,7 @@ function vHome(){
 function vToday(only,mine){
   const t=today(),J=jobs().filter(j=>!only||only(j)),isT=sel===t;
   const late=J.filter(j=>open(j.c,j.o)&&j.d<t).sort((a,b)=>a.d.localeCompare(b.d));
-  const on=J.filter(j=>open(j.c,j.o)&&j.d===sel);
+  const on=J.filter(j=>open(j.c,j.o)&&j.d===sel).sort((a,b)=>byTime(a.o,b.o));
   const done=J.filter(j=>doneOn(j.c,j.o)===t).length,left=late.length+J.filter(j=>open(j.c,j.o)&&j.d===t).length,tot=done+left;
   let h='<div class="strip" id="strip">';
   for(let i=-2;i<14;i++){const d=addDays(t,i),dt=parse(d),n=J.filter(j=>open(j.c,j.o)&&j.d===d).length,l=i===0&&late.length;
@@ -716,7 +717,7 @@ function vToday(only,mine){
 }
 function ring(p){const r=26,C=2*Math.PI*r;return '<svg class="ring" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="'+r+'" fill="none" stroke="currentColor" stroke-opacity=".16" stroke-width="7"/><circle cx="32" cy="32" r="'+r+'" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+(C*(1-p/100))+'" transform="rotate(-90 32 32)"/><text x="32" y="37" text-anchor="middle" font-size="14" font-weight="800" fill="currentColor">'+p+'%</text></svg>'}
 function ev(j){const{c,id,o,d}=j,late=d<today();
-  const sub=c==='chores'?(o.who||'Anyone')+' · '+(o.repeat&&o.repeat!=='none'?cap(o.repeat):'Once'):c==='bills'?money(o.amount):'Every '+(o.every||6)+' months';
+  const sub=c==='chores'?(tOf(o)?tOf(o)+' · ':'')+(o.who||'Anyone')+' · '+(o.repeat&&o.repeat!=='none'?cap(o.repeat):'Once'):c==='bills'?money(o.amount):'Every '+(o.every||6)+' months';
   return '<li class="ev'+(late?' late':'')+'"><button class="dot" type="button" data-a="done" data-c="'+c+'" data-id="'+esc(id)+'" aria-label="Mark '+esc(o.title)+' done"'+(writable?'':' disabled')+'></button><button class="evb" type="button" data-a="edit" data-c="'+c+'" data-id="'+esc(id)+'"><b translate="no">'+esc(o.title)+'</b><small>'+esc(sub)+(late?' · '+esc(when(d)[0]):'')+'</small></button><span class="tag '+(late?'k-late':'k-'+c)+'">'+KIND[c]+'</span></li>'}
 function row(c,id,o,meta,right,isDone,noTick){
   return '<li class="row'+(isDone?' done':'')+'">'+(noTick?'':'<button class="tick" type="button" data-a="done" data-c="'+c+'" data-id="'+esc(id)+'" aria-label="Mark done"'+(writable?'':' disabled')+'>'+CHECK+'</button>')+'<button class="rb" type="button" data-a="edit" data-c="'+c+'" data-id="'+esc(id)+'"'+(noTick?' style="padding-left:6px"':'')+'><b translate="no">'+esc(o.title)+'</b><small>'+meta+'</small></button>'+right+'</li>'}
@@ -730,8 +731,8 @@ function vChores(){
   if(!E.length)return h+'<div class="card"><p class="empty">No chores yet. Add the jobs that keep coming round, like bins, laundry or watering, and give each one a person.</p><button class="btn lime" data-a="add" data-c="chores" type="button">Add a chore '+ARROW+'</button></div>';
   const by={};for(const[id,o]of E)(by[o.who||'Anyone']=by[o.who||'Anyone']||[]).push([id,o]);
   for(const who of Object.keys(by).sort((a,b)=>a==='Anyone'?1:b==='Anyone'?-1:a.localeCompare(b))){
-    const L=by[who].sort((a,b)=>(!!a[1].done-!!b[1].done)||String(a[1].due).localeCompare(b[1].due)),n=L.filter(([,o])=>!o.done).length;
-    const mb=memberBy(who);h+='<div class="card"><div class="grp">'+(mb?avatar(who,mb[1].color):who==='Anyone'?'<span class="ini">'+ic('people',16)+'</span>':'<span class="ini">'+esc(who[0].toUpperCase())+'</span>')+esc(who)+(who===myName()?'<span class="you">You</span>':'')+'<small>'+n+' to do</small></div><ul class="rows">'+L.map(([id,o])=>row('chores',id,o,esc((o.repeat&&o.repeat!=='none'?cap(o.repeat):'Once')+(o.lastDone?' · last done '+nice(o.lastDone):'')+(o.ask?' · waiting for '+o.ask.to+' to OK':'')+((o.checklist||[]).length?' · ☑ '+o.checklist.length+' to check':'')+(avgStars(o)?' · ★ '+avgStars(o):'')),o.done?'':duePill(o.due),o.done)).join('')+'</ul></div>'}
+    const L=by[who].sort((a,b)=>(!!a[1].done-!!b[1].done)||String(a[1].due).localeCompare(b[1].due)||byTime(a[1],b[1])),n=L.filter(([,o])=>!o.done).length;
+    const mb=memberBy(who);h+='<div class="card"><div class="grp">'+(mb?avatar(who,mb[1].color):who==='Anyone'?'<span class="ini">'+ic('people',16)+'</span>':'<span class="ini">'+esc(who[0].toUpperCase())+'</span>')+esc(who)+(who===myName()?'<span class="you">You</span>':'')+'<small>'+n+' to do</small></div><ul class="rows">'+L.map(([id,o])=>row('chores',id,o,esc((tOf(o)?tOf(o)+' · ':'')+(o.repeat&&o.repeat!=='none'?cap(o.repeat):'Once')+(o.lastDone?' · last done '+nice(o.lastDone):'')+(o.ask?' · waiting for '+o.ask.to+' to OK':'')+((o.checklist||[]).length?' · ☑ '+o.checklist.length+' to check':'')+(avgStars(o)?' · ★ '+avgStars(o):'')),o.done?'':duePill(o.due),o.done)).join('')+'</ul></div>'}
   return h;
 }
 function vShop(){
@@ -1148,13 +1149,14 @@ async function delPhoto(p){const id=sheet&&sheet.back,o=id&&S.upkeep[id];if(!o)r
 /* ---------- calendar: Google Calendar link per item, or a calendar file for any other calendar ---------- */
 const ymd=x=>String(x).replace(/-/g,'');
 function calInfo(c,id){const o=S[c][id];if(!o)return null;
-  if(c==='chores'){if(!o.due)return null;const rr={daily:'DAILY',weekly:'WEEKLY',monthly:'MONTHLY'}[o.repeat];return{t:(o.who?o.who+': ':'')+o.title,d:o.due,rr,det:'Chore in Household Tracker'}}
+  if(c==='chores'){if(!o.due)return null;const rr={daily:'DAILY',weekly:'WEEKLY',monthly:'MONTHLY'}[o.repeat];return{t:(o.who?o.who+': ':'')+o.title,d:o.due,tm:tOf(o),rr,det:'Chore in Household Tracker'}}
   if(c==='bills'){if(!o.due)return null;const rr={monthly:'MONTHLY',yearly:'YEARLY'}[o.repeat];return{t:'Pay '+o.title+(Number(o.amount)?' ('+money(o.amount)+')':''),d:o.due,rr,det:'Bill in Household Tracker'}}
   if(c==='upkeep'){const ev=Math.max(1,Number(o.every)||6),d=o.last?addMonths(o.last,ev):today();return{t:o.title,d,rr:'MONTHLY;INTERVAL='+ev,det:'Home upkeep in Household Tracker'}}}
-function gcalUrl(x){const end=fmt(new Date(parse(x.d).getTime()+864e5));return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(x.t)+'&dates='+ymd(x.d)+'/'+ymd(end)+'&details='+encodeURIComponent(x.det)+(x.rr?'&recur='+encodeURIComponent('RRULE:FREQ='+x.rr):'')}
+const tEnd=x=>{const[h,m]=x.tm.split(':').map(Number),e=new Date(parse(x.d).getTime());e.setHours(h+1,m);return ymd(fmt(e))+'T'+String(e.getHours()).padStart(2,'0')+String(e.getMinutes()).padStart(2,'0')+'00'},tStart=x=>ymd(x.d)+'T'+x.tm.replace(':','')+'00';
+function gcalUrl(x){const end=fmt(new Date(parse(x.d).getTime()+864e5));return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(x.t)+'&dates='+(x.tm?tStart(x)+'/'+tEnd(x):ymd(x.d)+'/'+ymd(end))+'&details='+encodeURIComponent(x.det)+(x.rr?'&recur='+encodeURIComponent('RRULE:FREQ='+x.rr):'')}
 const icsEsc=t=>String(t).replace(/[\;,]/g,m=>'\\'+m).replace(/\n/g,'\\n');
 function icsFor(list){const st=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
-  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Household Tracker//EN','CALSCALE:GREGORIAN',...list.flatMap(([k,x])=>['BEGIN:VEVENT','UID:'+k+'@household-tracker','DTSTAMP:'+st,'DTSTART;VALUE=DATE:'+ymd(x.d),'DTEND;VALUE=DATE:'+ymd(fmt(new Date(parse(x.d).getTime()+864e5))),'SUMMARY:'+icsEsc(x.t),'DESCRIPTION:'+icsEsc(x.det),...(x.rr?['RRULE:FREQ='+x.rr]:[]),'END:VEVENT']),'END:VCALENDAR'].join('\r\n')}
+  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Household Tracker//EN','CALSCALE:GREGORIAN',...list.flatMap(([k,x])=>['BEGIN:VEVENT','UID:'+k+'@household-tracker','DTSTAMP:'+st,...(x.tm?['DTSTART:'+tStart(x),'DTEND:'+tEnd(x)]:['DTSTART;VALUE=DATE:'+ymd(x.d),'DTEND;VALUE=DATE:'+ymd(fmt(new Date(parse(x.d).getTime()+864e5)))]),'SUMMARY:'+icsEsc(x.t),'DESCRIPTION:'+icsEsc(x.det),...(x.rr?['RRULE:FREQ='+x.rr]:[]),'END:VEVENT']),'END:VCALENDAR'].join('\r\n')}
 function dlIcs(name,list){const u=URL.createObjectURL(new Blob([icsFor(list)],{type:'text/calendar'})),a=document.createElement('a');a.href=u;a.download=name+'.ics';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(u);a.remove()},2000)}
 function calBlock(c,id){const x=calInfo(c,id);if(!x)return'';return '<div class="calb"><span>'+svg('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',18)+'Add to calendar</span><a class="chip sm" target="_blank" rel="noopener noreferrer" href="'+esc(gcalUrl(x))+'">Google</a><button type="button" class="chip sm" data-a="icsone">Other (file)</button></div>'}
 function exportAll(){const me=myName(),L=[];for(const c of['bills','upkeep','chores'])for(const[id]of ents(c)){const o=S[c][id];if(c==='chores'&&(o.done||(me&&o.who&&o.who!==me)))continue;if(c==='bills'&&o.paid)continue;const x=calInfo(c,id);if(x)L.push([c+'-'+id,x])}
@@ -1187,7 +1189,7 @@ function fields(c,d){let h='';
     h+=inp('title','What',d.title,'Take out the bins')+'<label class="fl" for="f-who">Who does it</label><div class="chips">'+(me?wc(me,dot(me)+'Me'):wc('@me','<span class="cd" style="background:var(--lime);color:var(--lime-ink)">'+ic('user',13,2.6)+'</span>Me'))+ppl.map(p=>wc(p,dot(p)+esc(p))).join('')+wc('','<span class="cd any"></span>Anyone')+'</div>';
     if(d.who==='@me')h+=inp('myname','Your name, so the chore can be yours',d.myname||ME.name||'','e.g. Gerhard',' autocomplete="given-name"');
     else h+='<input class="ln" id="f-who" name="who" value="'+esc(known(d.who)?'':d.who)+'" placeholder="Or type another name" aria-label="Someone else">';
-    h+='<label class="fl">Repeats</label>'+chips('repeat',[['none','Once'],['daily','Daily'],['weekly','Weekly'],['monthly','Monthly']],d.repeat)+dateField('due',d.due,'Due');
+    h+='<label class="fl">Repeats</label>'+chips('repeat',[['none','Once'],['daily','Daily'],['weekly','Weekly'],['monthly','Monthly']],d.repeat)+dateField('due',d.due,'Due')+'<label class="fl">Time</label>'+chips('time',[['','Any time'],['07:00','Morning'],['13:00','Afternoon'],['18:00','Evening']],d.time||'')+'<input class="ln" type="time" name="time" value="'+esc(d.time||'')+'" aria-label="Time of day">';
     const cl=sheet&&sheet.id&&S.chores[sheet.id]&&S.chores[sheet.id].checklist||[];if(cl.length)h+='<label class="fl">Improvement points (ticked off each time before it counts as done)</label><ul class="chkl">'+cl.map(x=>'<li><span>☑</span><p>'+esc(x.text)+'<small>from '+esc(x.by||'someone')+'</small></p>'+(canDropTip(x)?'<button type="button" data-a="tipdel" data-id="'+esc(x.id)+'" aria-label="Remove this point">×</button>':'')+'</li>').join('')+'</ul>'}
   if(c==='shopping')h+=inp('title','Item',d.title,'Milk')+inp('qty','How many',d.qty,'2 L')+'<label class="fl">Aisle</label>'+chips('cat',AISLES.map(a=>[a,a]),d.cat)+priceFields(d,sheet&&(sheet.code||(sheet.id&&S.shopping[sheet.id]&&S.shopping[sheet.id].code)))+(storeOpts().length?'<label class="fl">Buy at</label>'+chips('store',[['','Any shop'],...storeOpts().map(x=>[x,x])],d.store||''):'')+(sheet?whereBlock(sheet):'');
   if(c==='bills')h+=inp('title','What',d.title,'Electricity')+inp('amount','Amount'+(cur?' ('+esc(cur)+')':''),d.amount,'0.00',AMT)+'<label class="fl">Repeats</label>'+chips('repeat',[['monthly','Monthly'],['yearly','Yearly'],['once','Once']],d.repeat)+dateField('due',d.due,'Due');
@@ -1216,7 +1218,7 @@ function clean(c,d){const o={...d};o.title=String(o.title||'').trim();
   if(c==='bills'||c==='expenses')o.amount=Math.max(0,Math.round((Number(o.amount)||0)*100)/100);
   if(c==='expenses'){delete o.open;cleanItems(o)}
   if(c==='upkeep')o.every=Math.max(1,Math.round(Number(o.every)||6));
-  if(c==='chores'){o.who=String(o.who||'').trim();delete o.myname}
+  if(c==='chores'){o.who=String(o.who||'').trim();delete o.myname;if(!TIME_OK(o.time))delete o.time}
   if(c==='shopping'){delete o.price;delete o.shop;o.store=String(o.store||'').trim().slice(0,40);if(!o.store)delete o.store}
   return o}
 function submitSheet(){
