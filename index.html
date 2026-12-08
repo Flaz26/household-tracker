@@ -425,7 +425,7 @@ span.rb{display:block;flex:1;min-width:0}
 {
 /* ---------- updates: version.txt on the site names the newest version; when it differs, offer a refresh ---------- */
 try{history.scrollRestoration='manual'}catch(e){}
-const APPV='3.7.0';let updShown=false;
+const APPV='3.7.1';let updShown=false;
 async function checkUpdate(){if(updShown||location.protocol!=='https:'||!navigator.onLine||window.claude)return;
   try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();
     if(/^[0-9][0-9.\-]{3,30}$/.test(v)&&v!==APPV){updShown=true;$('upd').hidden=false}}catch(e){}}
@@ -1275,7 +1275,7 @@ function vUpkeep(){let h='';{
 
 /* ---------- sheet (add / edit) ---------- */
 const DEF=c=>c==='chores'?{title:'',who:'',repeat:'weekly',due:sel>=today()?sel:today()}:c==='shopping'?{title:'',qty:'',cat:'Pantry'}:c==='bills'?{title:'',amount:'',repeat:'monthly',due:today()}:c==='expenses'?{title:'',amount:'',date:today(),cat:'Groceries'}:c==='members'?{title:'',role:'Adult',color:SWATCH[ents('members').length%SWATCH.length][0]}:{title:'',every:6,last:today()};
-let sheetHist=false;const USECW=typeof CloseWatcher==='function';
+let sheetHist=false;let USECW=typeof CloseWatcher==='function';
 function showSheet(){$('sheet').classList.remove('full');$('sfull').classList.remove('on');$('sheet').classList.add('on');$('scrim').classList.add('on');if(!USECW&&!sheetHist){try{history.pushState({sheet:1},'');sheetHist=true}catch(e){}}}
 function openSheet(c,id){if(!writable)return;if(c==='members'&&!id&&!canManage()){toast('Only the household owner can add people',null);return}sheet={c,id:id||null,d:id?{...S[c][id]}:DEF(c)};drawSheet();showSheet();setTimeout(()=>{const t=$('sheet').querySelector('[name=title]');t&&!id&&t.focus()},330)}
 function closeSheet(fromBack){stopCook();if(sheetHist&&fromBack!==true){sheetHist=false;try{history.back()}catch(e){}}else if(fromBack===true)sheetHist=false;stopCam();if(sheet&&sheet.ctl)sheet.ctl.abort();if(sheet&&sheet.img)URL.revokeObjectURL(sheet.img);sheet=null;$('sheet').classList.remove('on','full');$('sheet').style.transform='';$('sfull').classList.remove('on');$('scrim').classList.remove('on');}
@@ -1931,10 +1931,11 @@ let cw=null;
 function onBack(){if($('sheet').classList.contains('on')){closeSheet(true);armBack();return}
   if(tab!=='home'&&$('gate').hidden){goTab('home');armBack();return}
   exitAsk()} // nothing armed now: one more back closes the app
-function armBack(){if(!USECW||cw||exitOpen())return;try{cw=new CloseWatcher();cw.onclose=()=>{cw=null;onBack()}}catch(e){cw=null}}
+function armBack(){if(!USECW||cw||exitOpen())return;try{cw=new CloseWatcher();cw.onclose=()=>{cw=null;onBack()}}catch(e){cw=null;USECW=false;addGuard()}} // can't make one: use history guards instead
 const gDepth=()=>history.state&&history.state.htg?history.state.d||1:0;
 let curD=gDepth(),jumping=false;
-function addGuard(){if(USECW){armBack();return}if(history.state&&history.state.sheet||exitOpen()||curD>=2)return;try{history.pushState({htg:1,d:curD+1},'');curD++}catch(e){}}
+/* a CloseWatcher is re-made on a tap so the back button treats it as user-made */
+function addGuard(){if(USECW){if(cw&&navigator.userActivation&&navigator.userActivation.isActive&&!exitOpen()){try{cw.destroy()}catch(e){}cw=null}armBack();return}if(history.state&&history.state.sheet||exitOpen()||curD>=2)return;try{history.pushState({htg:1,d:curD+1},'');curD++}catch(e){}}
 const tapGuard=()=>setTimeout(addGuard,0); // after the tap's own handlers, so a sheet opened by the tap gets its entry first
 addEventListener('click',tapGuard);addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')tapGuard()});
 function exitOpen(){return !$('exitq').hidden}
