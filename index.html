@@ -422,7 +422,7 @@ span.rb{display:block;flex:1;min-width:0}
 {
 /* ---------- updates: version.txt on the site names the newest version; when it differs, offer a refresh ---------- */
 try{history.scrollRestoration='manual'}catch(e){}
-const APPV='3.6.1';let updShown=false;
+const APPV='3.6.2';let updShown=false;
 async function checkUpdate(){if(updShown||location.protocol!=='https:'||!navigator.onLine||window.claude)return;
   try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();
     if(/^[0-9][0-9.\-]{3,30}$/.test(v)&&v!==APPV){updShown=true;$('upd').hidden=false}}catch(e){}}
@@ -1269,8 +1269,8 @@ function vUpkeep(){let h='';{
 
 /* ---------- sheet (add / edit) ---------- */
 const DEF=c=>c==='chores'?{title:'',who:'',repeat:'weekly',due:sel>=today()?sel:today()}:c==='shopping'?{title:'',qty:'',cat:'Pantry'}:c==='bills'?{title:'',amount:'',repeat:'monthly',due:today()}:c==='expenses'?{title:'',amount:'',date:today(),cat:'Groceries'}:c==='members'?{title:'',role:'Adult',color:SWATCH[ents('members').length%SWATCH.length][0]}:{title:'',every:6,last:today()};
-let sheetHist=false;
-function showSheet(){$('sheet').classList.add('on');$('scrim').classList.add('on');if(!sheetHist){try{history.pushState({sheet:1},'');sheetHist=true}catch(e){}}}
+let sheetHist=false;const USECW=typeof CloseWatcher==='function';
+function showSheet(){$('sheet').classList.add('on');$('scrim').classList.add('on');if(!USECW&&!sheetHist){try{history.pushState({sheet:1},'');sheetHist=true}catch(e){}}}
 function openSheet(c,id){if(!writable)return;if(c==='members'&&!id&&!canManage()){toast('Only the household owner can add people',null);return}sheet={c,id:id||null,d:id?{...S[c][id]}:DEF(c)};drawSheet();showSheet();setTimeout(()=>{const t=$('sheet').querySelector('[name=title]');t&&!id&&t.focus()},330)}
 function closeSheet(fromBack){stopCook();if(sheetHist&&fromBack!==true){sheetHist=false;try{history.back()}catch(e){}}else if(fromBack===true)sheetHist=false;stopCam();if(sheet&&sheet.ctl)sheet.ctl.abort();if(sheet&&sheet.img)URL.revokeObjectURL(sheet.img);sheet=null;$('sheet').classList.remove('on');$('scrim').classList.remove('on');}
 const chips=(k,opts,v)=>'<div class="chips">'+opts.map(([a,b])=>'<button type="button" class="chip'+(String(a)===String(v)?' on':'')+'" data-a="chip" data-k="'+k+'" data-v="'+esc(a)+'">'+esc(b)+'</button>').join('')+'</div>';
@@ -1892,7 +1892,7 @@ document.addEventListener('submit',e=>{if(e.target.id==='askme'){e.preventDefaul
 document.addEventListener('input',e=>{if(e.target.id==='cur'){cur=e.target.value.trim();try{localStorage.setItem('ht-cur',cur)}catch(x){}}});
 document.addEventListener('change',e=>{if(e.target.id==='cur')render();if(e.target.id==='langSel'||e.target.id==='langSel2')setLang(e.target.value)});
 $('scrim').onclick=closeSheet;
-addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet)closeSheet()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet&&!cw)closeSheet()});
 $('tundo').onclick=()=>{if(undo)undo();undo=null;$('toast').classList.remove('on')};
 addEventListener('hashchange',route);
 const homeIcon=()=>'<div class="hsi"><img src="icons/'+iconName()+'-192.png" alt="" width="52" height="52"><div><b>Home-screen icon</b><small>Takes on your main colour.</small></div></div><details class="hsd"><summary>Change it on your phone</summary><p><b>Android</b><br>Open the app from your home screen. Chrome notices the new colour and offers to update the icon: tap Update when it asks. If it has not changed after a day, remove the app from your home screen, open the site in Chrome and install it again from the Account tab.</p><p><b>iPhone</b><br>The icon stays the way it was when you added it. To change it, remove the app from your home screen, open the site in Safari, tap Share, then Add to Home Screen.</p></details>';
@@ -1903,29 +1903,36 @@ async function installApp(){if(installEvt){installEvt.prompt();try{await install
   const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);toast(ios?'Tap Share, then Add to Home Screen':'In Chrome tap ⋮ (top right), then Install app or Add to Home screen',null)}
 const installCard=()=>SBMODE&&!isApp()?'<div class="card"><p class="sub">'+svg('<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>')+'Install on this phone</p><p class="empty" style="padding:0 0 10px">Opens from your home screen like a normal app and works without signal.</p><button class="btn lime" type="button" data-a="install" style="width:100%">'+svg('<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>',20)+'Install the app</button></div>':'';
 /* Phone back button: switching tabs adds no history, so back never steps through old screens.
-   Back goes to Home; the next back asks "Close the app?"; back again (or Yes) closes it.
-   History is [base, guard 1, guard 2] (+ a sheet entry while a sheet is open). Chrome on Android skips history entries a
-   page adds without a tap, so a guard is only added straight after a tap (one per tap, until there are two). */
+   Back goes to Home (or closes an open sheet); on Home back asks "Close the app?"; back again (or Yes) closes it.
+   Where the phone's Chrome has CloseWatcher, the back button is caught without adding history, which keeps
+   window.close() allowed for Yes. Otherwise history is [base, guard 1, guard 2] (+ a sheet entry while a sheet is open);
+   Chrome skips entries a page adds without a tap, so a guard is only added straight after a tap. */
 function goTab(h){try{history.replaceState(history.state,'',location.pathname+location.search+'#'+h)}catch(e){location.hash=h;return}route()}
 document.addEventListener('click',e=>{if(e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey)return;const a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;const h=a.getAttribute('href').slice(1);if(!h||h.includes('='))return;e.preventDefault();goTab(h)},true);
+let cw=null;
+function onBack(){if($('sheet').classList.contains('on')){closeSheet(true);armBack();return}
+  if(tab!=='home'&&$('gate').hidden){goTab('home');armBack();return}
+  exitAsk()} // nothing armed now: one more back closes the app
+function armBack(){if(!USECW||cw||exitOpen())return;try{cw=new CloseWatcher();cw.onclose=()=>{cw=null;onBack()}}catch(e){cw=null}}
 const gDepth=()=>history.state&&history.state.htg?history.state.d||1:0;
 let curD=gDepth(),jumping=false;
-function addGuard(){if(history.state&&history.state.sheet||exitOpen()||curD>=2)return;try{history.pushState({htg:1,d:curD+1},'');curD++}catch(e){}}
+function addGuard(){if(USECW){armBack();return}if(history.state&&history.state.sheet||exitOpen()||curD>=2)return;try{history.pushState({htg:1,d:curD+1},'');curD++}catch(e){}}
 const tapGuard=()=>setTimeout(addGuard,0); // after the tap's own handlers, so a sheet opened by the tap gets its entry first
 addEventListener('click',tapGuard);addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')tapGuard()});
 function exitOpen(){return !$('exitq').hidden}
 function exitAsk(){$('exitq').hidden=false;setTimeout(()=>$('exitno').focus(),50)}
 function exitStay(){$('exitq').hidden=true;addGuard()}
 function exitApp(){$('exitq').hidden=true;try{window.close()}catch(e){}
-  // If the phone won't let the page close itself, there is no guard left, so the next back press closes it.
+  // If the phone won't let the page close itself, nothing is armed, so the next back press closes it.
   setTimeout(()=>{if(document.visibilityState==='visible')toast('Press back once more to close',null)},300)}
-addEventListener('popstate',()=>{
+addEventListener('popstate',()=>{if(USECW)return;
   if(sheetHist&&$('sheet').classList.contains('on')){closeSheet(true);return}
   const d=gDepth();if(jumping){jumping=false;curD=d;return}
   if(d>=curD){curD=d;return} // a closed sheet popped back onto its guard
   curD=d;
   if(d===0){goTab('home');exitAsk();return} // nothing left behind: one more back closes the app
   goTab('home');if(d>1){jumping=true;history.go(-(d-1))}}); // keep one guard, so the next back asks
+armBack();
 $('exityes').onclick=e=>{e.stopPropagation();exitApp()};$('exitno').onclick=e=>{e.stopPropagation();exitStay()};$('exitq').onclick=e=>{if(e.target===e.currentTarget){e.stopPropagation();exitStay()}};
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTheme);
 /* installable Android app when the page is hosted on its own https site (not inside Claude's frame) */

@@ -7,6 +7,9 @@ Versions follow MAJOR.MINOR.PATCH:
 
 Every release before this one is kept on GitHub as a `backup/vX.Y.Z` branch, so the app can be rolled back.
 
+## 3.6.2
+- Fixed: tapping "Yes, close" did not close the app. On up-to-date Android phones it now closes. On older phones, if it can't, the app tells you to press back once more.
+
 ## 3.6.1
 - Fixed: on Android one press of the back button closed the app straight away. Now back first goes to Home, the next back asks "Close the app?", and one more back (or Yes) closes it.
 
