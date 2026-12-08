@@ -7,6 +7,11 @@ Versions follow MAJOR.MINOR.PATCH:
 
 Every release before this one is kept on GitHub as a `backup/vX.Y.Z` branch, so the app can be rolled back.
 
+## 3.7.0
+- Tapping a saved recipe now opens an easy-to-read page: the ingredients as a list, then the method as numbered steps. Recipes saved from social media no longer show as one long line. Tap Edit to change a recipe.
+- Swipe down on any open page (recipe, chore, shopping and so on) to close it. It follows your finger and closes when you let go.
+- Scroll down in an open page and it opens to full screen, with a back button at the top left to close it.
+
 ## 3.6.2
 - Fixed: tapping "Yes, close" did not close the app. On up-to-date Android phones it now closes. On older phones, if it can't, the app tells you to press back once more.
 
