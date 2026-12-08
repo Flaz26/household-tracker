@@ -7,6 +7,10 @@ Versions follow MAJOR.MINOR.PATCH:
 
 Every release before this one is kept on GitHub as a `backup/vX.Y.Z` branch, so the app can be rolled back.
 
+## 3.11.0
+- New Today card on Home: chores to do, things to buy and bills due this week, each one tap away from its list.
+- The shopping list now shows who added an item and who bought it, with a small coloured initial (when more than one person is in the household).
+
 ## 3.10.0
 - The last tab is now called Household (it holds your people, invite code and shops).
 - Clear, Sign out and Leave household now ask in the app itself, and say what you lose. Clearing the house list is in red.
