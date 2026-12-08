@@ -422,7 +422,7 @@ span.rb{display:block;flex:1;min-width:0}
 {
 /* ---------- updates: version.txt on the site names the newest version; when it differs, offer a refresh ---------- */
 try{history.scrollRestoration='manual'}catch(e){}
-const APPV='3.6.0';let updShown=false;
+const APPV='3.6.1';let updShown=false;
 async function checkUpdate(){if(updShown||location.protocol!=='https:'||!navigator.onLine||window.claude)return;
   try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();
     if(/^[0-9][0-9.\-]{3,30}$/.test(v)&&v!==APPV){updShown=true;$('upd').hidden=false}}catch(e){}}
@@ -1903,26 +1903,30 @@ async function installApp(){if(installEvt){installEvt.prompt();try{await install
   const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);toast(ios?'Tap Share, then Add to Home Screen':'In Chrome tap ⋮ (top right), then Install app or Add to Home screen',null)}
 const installCard=()=>SBMODE&&!isApp()?'<div class="card"><p class="sub">'+svg('<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>')+'Install on this phone</p><p class="empty" style="padding:0 0 10px">Opens from your home screen like a normal app and works without signal.</p><button class="btn lime" type="button" data-a="install" style="width:100%">'+svg('<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>',20)+'Install the app</button></div>':'';
 /* Phone back button: switching tabs adds no history, so back never steps through old screens.
-   Back goes to Home; back on Home asks to close the app; back again (or Yes) closes it.
-   History is [base, guard] (+ a sheet entry while a sheet is open); a back press that lands on base is caught here. */
+   Back goes to Home; the next back asks "Close the app?"; back again (or Yes) closes it.
+   History is [base, guard 1, guard 2] (+ a sheet entry while a sheet is open). Chrome on Android skips history entries a
+   page adds without a tap, so a guard is only added straight after a tap (one per tap, until there are two). */
 function goTab(h){try{history.replaceState(history.state,'',location.pathname+location.search+'#'+h)}catch(e){location.hash=h;return}route()}
 document.addEventListener('click',e=>{if(e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey)return;const a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;const h=a.getAttribute('href').slice(1);if(!h||h.includes('='))return;e.preventDefault();goTab(h)},true);
-const isGuard=()=>!!(history.state&&history.state.htg);
-function pushGuard(){if(!isGuard()){try{history.pushState({htg:1},'')}catch(e){}}}
+const gDepth=()=>history.state&&history.state.htg?history.state.d||1:0;
+let curD=gDepth(),jumping=false;
+function addGuard(){if(history.state&&history.state.sheet||exitOpen()||curD>=2)return;try{history.pushState({htg:1,d:curD+1},'');curD++}catch(e){}}
+const tapGuard=()=>setTimeout(addGuard,0); // after the tap's own handlers, so a sheet opened by the tap gets its entry first
+addEventListener('click',tapGuard);addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')tapGuard()});
 function exitOpen(){return !$('exitq').hidden}
 function exitAsk(){$('exitq').hidden=false;setTimeout(()=>$('exitno').focus(),50)}
-function exitStay(){$('exitq').hidden=true;pushGuard()}
+function exitStay(){$('exitq').hidden=true;addGuard()}
 function exitApp(){$('exitq').hidden=true;try{window.close()}catch(e){}
   // If the phone won't let the page close itself, there is no guard left, so the next back press closes it.
-  setTimeout(()=>{if(document.visibilityState==='visible'){toast('Press back once more to close',null)}},300)}
+  setTimeout(()=>{if(document.visibilityState==='visible')toast('Press back once more to close',null)},300)}
 addEventListener('popstate',()=>{
   if(sheetHist&&$('sheet').classList.contains('on')){closeSheet(true);return}
-  if(isGuard())return; // a closed sheet popped back onto the guard
-  if(exitOpen()){exitApp();return}
-  if(!$('gate').hidden||tab==='home'){exitAsk();return} // no guard pushed: one more back closes the app
-  goTab('home');pushGuard()});
-$('exityes').onclick=exitApp;$('exitno').onclick=exitStay;$('exitq').onclick=e=>{if(e.target===e.currentTarget)exitStay()};
-pushGuard();
+  const d=gDepth();if(jumping){jumping=false;curD=d;return}
+  if(d>=curD){curD=d;return} // a closed sheet popped back onto its guard
+  curD=d;
+  if(d===0){goTab('home');exitAsk();return} // nothing left behind: one more back closes the app
+  goTab('home');if(d>1){jumping=true;history.go(-(d-1))}}); // keep one guard, so the next back asks
+$('exityes').onclick=e=>{e.stopPropagation();exitApp()};$('exitno').onclick=e=>{e.stopPropagation();exitStay()};$('exitq').onclick=e=>{if(e.target===e.currentTarget){e.stopPropagation();exitStay()}};
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTheme);
 /* installable Android app when the page is hosted on its own https site (not inside Claude's frame) */
 try{if(window.top===window&&(location.protocol==='https:'||location.hostname==='localhost')){const l=document.createElement('link');l.rel='manifest';l.id='mf';setAppIcon();l.href=MF;document.head.appendChild(l);

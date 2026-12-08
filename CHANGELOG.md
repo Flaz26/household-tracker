@@ -7,6 +7,9 @@ Versions follow MAJOR.MINOR.PATCH:
 
 Every release before this one is kept on GitHub as a `backup/vX.Y.Z` branch, so the app can be rolled back.
 
+## 3.6.1
+- Fixed: on Android one press of the back button closed the app straight away. Now back first goes to Home, the next back asks "Close the app?", and one more back (or Yes) closes it.
+
 ## 3.6.0
 - The phone's back button no longer steps back through every screen you visited. Back now takes you straight to Home.
 - Press back on Home (or twice quickly anywhere) and the app asks "Close the app?". Tap Yes, or press back once more, to close it. No keeps you in.
