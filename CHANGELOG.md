@@ -7,6 +7,10 @@ Versions follow MAJOR.MINOR.PATCH:
 
 Every release before this one is kept on GitHub as a `backup/vX.Y.Z` branch, so the app can be rolled back.
 
+## 3.3.0
+- The home-screen icon now follows your main colour much more closely: there are 42 icon colours instead of 6, so a custom colour gets a matching icon instead of the nearest preset.
+- Account → Appearance shows your home-screen icon in its current colour, with steps for changing it on Android and iPhone.
+
 ## 3.2.0
 - Chores can now have a time of day. Pick Morning, Afternoon or Evening, or set an exact time. Any time is still the default.
 - The time shows next to the chore on Home and in Chores, and each day's list is in time order.
