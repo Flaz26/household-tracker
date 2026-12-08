@@ -7,6 +7,9 @@ Versions follow MAJOR.MINOR.PATCH:
 
 Every release before this one is kept on GitHub as a `backup/vX.Y.Z` branch, so the app can be rolled back.
 
+## 3.3.1
+- Fixed: an installed app's home-screen icon stayed lime after changing the main colour. The app now always gives the phone the same manifest address (the one it was installed with) with the icon for your current colour, so Android can update the icon.
+
 ## 3.3.0
 - The home-screen icon now follows your main colour much more closely: there are 42 icon colours instead of 6, so a custom colour gets a matching icon instead of the nearest preset.
 - Account → Appearance shows your home-screen icon in its current colour, with steps for changing it on Android and iPhone.
