@@ -588,8 +588,6 @@
 "Pick n Pay near me": "Pick n Pay près de chez moi",
 "Pick the chore you would do instead. They get a request to accept.": "Choisissez la tâche que vous feriez à la place. L’autre personne reçoit une demande à accepter.",
 "Pick the shops you like": "Choisissez vos magasins préférés",
-"Pick your shops on the People tab to see them here.": "Choisissez vos magasins dans l’onglet Personnes pour les voir ici.",
-"Pick your shops on the People tab to see them here. Prices are what your household paid.": "Choisissez vos magasins dans l’onglet Personnes pour les voir ici. Les prix sont ceux payés par votre foyer.",
 "Plan it for tonight": "Prévoir pour ce soir",
 "Plan it for {0}": "Prévoir pour {0}",
 "Plan when to cook it": "Prévoir quand la cuisiner",
@@ -1141,5 +1139,7 @@
 "Close the app?": "Fermer l’appli ?",
 "No, stay": "Non, rester",
 "Yes, close": "Oui, fermer",
-"Press back once more to close": "Appuyez encore sur retour pour fermer"
+"Press back once more to close": "Appuyez encore sur retour pour fermer",
+"Pick your shops on the Me tab to see them here.": "Choisissez vos magasins dans l’onglet Moi pour les voir ici.",
+"Pick your shops on the Me tab to see them here. Prices are what your household paid.": "Choisissez vos magasins dans l’onglet Moi pour les voir ici. Les prix sont ceux payés par votre foyer."
 }

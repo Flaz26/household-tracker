@@ -220,11 +220,11 @@ textarea.ln{min-height:140px;font:13px/1.4 ui-monospace,monospace;border:1.5px s
 @property --ni{syntax:'<number>';inherits:true;initial-value:0}
 .tabbar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,560px);z-index:5;transition:--ni .55s cubic-bezier(.5,0,.15,1)}
 .tb{background:var(--card);border-radius:28px 28px 0 0;height:calc(76px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);display:grid;grid-template-columns:repeat(6,1fr);align-items:center;
--webkit-mask:radial-gradient(circle 38px at calc(var(--ni) * 100% / 6 + 100% / 12) 0,#0000 37px,#000 38px);mask:radial-gradient(circle 38px at calc(var(--ni) * 100% / 6 + 100% / 12) 0,#0000 37px,#000 38px);box-shadow:0 -8px 30px rgba(0,0,0,.06)}
+-webkit-mask:radial-gradient(circle 38px at calc(var(--ni) * 100% / 5 + 100% / 10) 0,#0000 37px,#000 38px);mask:radial-gradient(circle 38px at calc(var(--ni) * 100% / 5 + 100% / 10) 0,#0000 37px,#000 38px);box-shadow:0 -8px 30px rgba(0,0,0,.06)}
 .tb a{display:grid;justify-items:center;gap:3px;font-size:11px;font-weight:600;color:var(--mute);text-decoration:none;min-height:60px;align-content:end;padding-bottom:6px}
 .tb a svg{transition:opacity .2s,transform .4s cubic-bezier(.3,1.3,.5,1)}
 .tb a.on{color:var(--ink);font-weight:800}.tb a.on svg{opacity:0;transform:translateY(-22px) scale(.5)}
-.bub{position:absolute;top:-24px;left:calc(var(--ni) * 100% / 6 + 100% / 12);width:54px;height:54px;margin-left:-27px;border-radius:50%;background:var(--lime);color:var(--lime-ink);display:grid;place-items:center;box-shadow:0 3px 8px color-mix(in srgb,var(--lime) 30%,transparent);pointer-events:none}
+.bub{position:absolute;top:-24px;left:calc(var(--ni) * 100% / 5 + 100% / 10);width:54px;height:54px;margin-left:-27px;border-radius:50%;background:var(--lime);color:var(--lime-ink);display:grid;place-items:center;box-shadow:0 3px 8px color-mix(in srgb,var(--lime) 30%,transparent);pointer-events:none}
 .bub.go{animation:blob .55s cubic-bezier(.5,0,.15,1)}
 @keyframes blob{35%{transform:scale(1.2,.8)}70%{transform:scale(.94,1.07)}}
 .bub svg{animation:morph .5s cubic-bezier(.3,1.5,.5,1) both}
@@ -351,16 +351,16 @@ button,.tb a,.chip,.day{-webkit-user-select:none;user-select:none;-webkit-touch-
   .tabbar{--row:76px}
   .app{max-width:1180px;padding:32px 40px 48px 144px}
   .tabbar{left:0;top:0;bottom:0;transform:none;width:104px}
-  .tb{height:100%;padding:0;border-radius:0 32px 32px 0;grid-template-columns:1fr;grid-template-rows:repeat(6,var(--row));align-content:center;-webkit-mask:none;mask:none;box-shadow:8px 0 30px rgba(0,0,0,.05)}
+  .tb{height:100%;padding:0;border-radius:0 32px 32px 0;grid-template-columns:1fr;grid-template-rows:repeat(5,var(--row));align-content:center;-webkit-mask:none;mask:none;box-shadow:8px 0 30px rgba(0,0,0,.05)}
   .tb a{min-height:var(--row);align-content:center;padding:0;gap:8px;font-size:12px;position:relative;z-index:1}
   .tb a.on svg{opacity:1;transform:none}
-  .bub{left:20px;margin-left:0;top:calc(50% - var(--row) * 3 + var(--ni) * var(--row) + var(--row) / 2 - 30px);width:64px;height:36px;border-radius:18px;box-shadow:none;z-index:0}
+  .bub{left:20px;margin-left:0;top:calc(50% - var(--row) * 2.5 + var(--ni) * var(--row) + var(--row) / 2 - 30px);width:64px;height:36px;border-radius:18px;box-shadow:none;z-index:0}
   .bub svg{display:none}
   .tb a.on{color:var(--lime-ink)}:root .tb a.on{color:var(--ink)}.tb a.on svg{color:var(--lime-ink)}
   
   #toast{bottom:40px;left:calc(50% + 52px)}
 }
-@media(orientation:landscape) and (max-height:520px) and (min-width:600px){.tabbar{--row:max(48px,calc((100dvh - 24px) / 6))}.tb a{gap:4px;font-size:11px}.bub{top:calc(50% - var(--row) * 3 + var(--ni) * var(--row) + var(--row) / 2 - 26px)}.app{padding:16px 24px 32px 128px}}
+@media(orientation:landscape) and (max-height:520px) and (min-width:600px){.tabbar{--row:max(48px,calc((100dvh - 24px) / 5))}.tb a{gap:4px;font-size:11px}.bub{top:calc(50% - var(--row) * 2.5 + var(--ni) * var(--row) + var(--row) / 2 - 26px)}.app{padding:16px 24px 32px 128px}}
 @media(min-width:720px){#view>div>.seg{max-width:520px}.sheet{padding-top:26px}}
 @media(min-width:1400px){.app{max-width:1500px}#view>div{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .wkn{display:flex;align-items:center;gap:10px;margin:0 0 12px}.wkn b{flex:1;text-align:center;font-size:17px}.wkn small{display:block;font-size:12px;font-weight:500;color:var(--mute)}
@@ -425,7 +425,7 @@ span.rb{display:block;flex:1;min-width:0}
 {
 /* ---------- updates: version.txt on the site names the newest version; when it differs, offer a refresh ---------- */
 try{history.scrollRestoration='manual'}catch(e){}
-const APPV='3.7.2';let updShown=false;
+const APPV='3.8.0';let updShown=false;
 async function checkUpdate(){if(updShown||location.protocol!=='https:'||!navigator.onLine||window.claude)return;
   try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();
     if(/^[0-9][0-9.\-]{3,30}$/.test(v)&&v!==APPV){updShown=true;$('upd').hidden=false}}catch(e){}}
@@ -508,7 +508,7 @@ const P={done:'<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16.5 9.5"
   user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',addp:'<circle cx="10" cy="8" r="4"/><path d="M3 21a7 7 0 0 1 14 0M19 7v6M16 10h6"/>',share:'<path d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/>',data:'<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
   sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',cash:'<circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6v2M12 16v2"/>',link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'};
 const ic=(k,w,sw)=>svg(P[k],w||18,sw||2.1);
-const TABS=[['home','Home'],['chores','Chores'],['shopping','Shop'],['money','Money'],['people','People'],['account','Account']];
+const TABS=[['home','Home'],['chores','Chores'],['shopping','Shop'],['money','Money'],['account','Me']];
 document.getElementById('tabs').innerHTML=TABS.map(([k,l])=>'<a href="#'+k+'" data-v="'+k+'">'+svg(P[k],24,1.8)+'<span class="tl">'+l+'</span></a>').join('');
 const ICON={auto:svg('<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>'),light:svg('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'),dark:svg('<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>')};
 
@@ -674,7 +674,7 @@ function answerAsk(id,yes){const o=S.chores[id];if(!o||!o.ask)return;const n={..
 const guideKey=()=>'ht-guide-off'+(typeof NS==='string'?NS:'');
 function guideCard(){if(!writable)return'';try{if(localStorage.getItem(guideKey()))return''}catch(e){}
   const steps=[[!!hhShort(),'Name your household','hhname',''],[members().length>=2,'Add the people you live with','add','members'],[ents('chores').length>0,'Add your first chore','add','chores'],
-    [ents('shopping').length+ents('staples').length>0,'Put something on the shopping list','go','shopping'],[myStores.length>0,'Pick the shops you like','go','people']];
+    [ents('shopping').length+ents('staples').length>0,'Put something on the shopping list','go','shopping'],[myStores.length>0,'Pick the shops you like','go','account']];
   if(SBMODE&&canPush())steps.push([pushIsOn(),'Turn on notifications','pushon','']);
   if(!isApp()&&location.protocol==='https:')steps.push([false,'Install the app on this phone','install','']);
   const done=steps.filter(x=>x[0]).length;if(done===steps.length)return'';
@@ -696,7 +696,7 @@ function guideCard(){if(!writable)return'';try{if(localStorage.getItem(guideKey(
 
 function vHome(){
   const M=members(),me=myName();let h=guideCard()+askCard()+swapCard()+tonightCard();for(const k of meterLow()){const e=meterEst(k);h+='<a class="card ratec" href="#money" data-a="gometer">'+svg('<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',20)+'<span><b>'+MK[k][0]+' is running low</b><small>About '+(e.days<1?'less than a day':e.days+' day'+(e.days===1?'':'s'))+' left. Buy a token soon.</small></span>'+ARROW+'</a>'}const tr=toRate().length;if(tr)h+='<button type="button" class="card ratec" data-a="gorate">'+ic('reviews',20)+'<span><b>'+tr+' finished chore'+(tr>1?'s':'')+' to rate</b><small>Give stars and tips so everyone gets better</small></span>'+ARROW+'</button>';
-  h+='<a class="fam" href="#people"><span class="stack">'+(M.length?M.slice(0,4).map(([,o])=>avatar(o.title,o.color)).join('')+(M.length>4?'<span class="dotc more">+'+(M.length-4)+'</span>':''):'<span class="dotc more">'+ic('people',18)+'</span>')+'</span><span class="famt"><b>'+(M.length?M.length+' in your household':'Who lives here?')+'</b><small>'+(M.length?esc(M.map(([,o])=>o.title).join(', ')):'Add the people who share the chores')+'</small></span>'+(canManage()&&writable?'<span class="ib lime" aria-hidden="true">'+ic('addp',20)+'</span>':'<span class="ib">'+ARROW+'</span>')+'</a>';
+  h+='<a class="fam" href="#account"><span class="stack">'+(M.length?M.slice(0,4).map(([,o])=>avatar(o.title,o.color)).join('')+(M.length>4?'<span class="dotc more">+'+(M.length-4)+'</span>':''):'<span class="dotc more">'+ic('people',18)+'</span>')+'</span><span class="famt"><b>'+(M.length?M.length+' in your household':'Who lives here?')+'</b><small>'+(M.length?esc(M.map(([,o])=>o.title).join(', ')):'Add the people who share the chores')+'</small></span>'+(canManage()&&writable?'<span class="ib lime" aria-hidden="true">'+ic('addp',20)+'</span>':'<span class="ib">'+ARROW+'</span>')+'</a>';
   if(!me&&writable){const free=M.filter(([,o])=>!o.uid);
     h+='<div class="card"><p class="sub">'+ic('user')+'Which one is you?</p>'+(free.length?'<div class="chips">'+free.map(([id,o])=>'<button type="button" class="chip" data-a="claim" data-id="'+esc(id)+'"><span class="cd" style="background:'+esc(o.color)+';color:'+inkOn(o.color)+'">'+esc(o.title[0].toUpperCase())+'</span>'+esc(o.title)+'</button>').join('')+'</div><p class="note" style="margin:10px 0 0">Not listed? Add yourself:</p>':'<p class="empty" style="padding:0">Add your name so chores can be given to you.</p>')+'<form class="ask" id="askme"><input name="n" placeholder="Your name" aria-label="Your name" autocomplete="given-name" value="'+esc(ME.name||'')+'"><button class="btn lime">Add me</button></form></div>';}
   if(me)h+='<div class="seg" role="tablist" style="margin-top:'+(me?0:12)+'px">'+[['mine','My tasks','user'],['all','Everyone','people']].map(([k,l,i])=>'<button type="button" data-a="scope" data-s="'+k+'" class="'+(scope===k?'on':'')+'">'+ic(i,16)+l+'</button>').join('')+'</div>';
@@ -925,7 +925,7 @@ function vHelper(H){const t=today(),who=H.who;
   if(H.self)h+='<p class="note" style="text-align:center">Your household gave you a helper account: you see your own jobs and the shopping list. <button type="button" class="glink" data-a="signout">Sign out</button></p>';
   return h}
 let ROLEMAP=null;
-function loadRoles(){if(!SBMODE||!SBC||!HH||!ME.isOwner||loadRoles.busy)return;loadRoles.busy=true;SBC.from('household_members').select('user_id,role').eq('household_id',HH.id).then(({data})=>{loadRoles.busy=false;if(data){ROLEMAP={};for(const x of data)ROLEMAP[x.user_id]=x.role;if(tab==='people'&&!sheet)render()}},()=>{loadRoles.busy=false})}
+function loadRoles(){if(!SBMODE||!SBC||!HH||!ME.isOwner||loadRoles.busy)return;loadRoles.busy=true;SBC.from('household_members').select('user_id,role').eq('household_id',HH.id).then(({data})=>{loadRoles.busy=false;if(data){ROLEMAP={};for(const x of data)ROLEMAP[x.user_id]=x.role;if(tab==='account'&&!sheet)render()}},()=>{loadRoles.busy=false})}
 function memberTools(id,d){if(!SBMODE||!ME.isOwner||!id)return'';const o=S.members[id];if(!o||o.uid===ME.id)return'';
   if(!o.uid)return '<div class="card" style="margin:16px 0 0;background:var(--p2)"><p class="sub" style="margin-top:0">'+svg('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>')+'Helper account</p><p class="hintp" style="margin:0 0 10px">Give '+esc(o.title)+' their own sign-in that only shows their jobs and the shopping list. They cannot see money, bills or anything else.</p>'+
     (sheet.hcode?'<div class="invite"><b>'+esc(sheet.hcode)+'</b><small style="color:var(--mute)">for '+esc(o.title)+' only · valid 14 days · works once</small></div><button type="button" class="btn lite sm" data-a="hinvshare">Share the code</button>':'<button type="button" class="btn lite sm" data-a="hinv">Make a helper invite code</button>')+'</div>';
@@ -1378,7 +1378,7 @@ function whereBlock(s){const t=String(s.d&&s.d.title||'').trim();if(!t)return'';
   let list=myStores.length?[...myStores]:[];for(const x of (s.stores||[]))if(!list.some(y=>y.toLowerCase()===x.toLowerCase()))list.push(x);for(const x of Object.keys(at))if(!list.includes(x))list.push(x);
   if(!list.length)list=['Checkers','Pick n Pay','Woolworths','Spar'];list=list.slice(0,6);
   const known=list.filter(x=>x in at),cheap=known.length>1?known.reduce((a,b)=>at[b]<at[a]?b:a):'';
-  let h='<div class="where"><b>'+svg('<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',18)+'Where to buy</b><p>'+((s.stores||[]).length?'Usually sold at '+esc(s.stores.join(', '))+'. ':'')+(myStores.length?'Your shops first.':'Pick your shops on the People tab to see them here.')+' Prices are what your household paid.</p><ul class="wl">';
+  let h='<div class="where"><b>'+svg('<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',18)+'Where to buy</b><p>'+((s.stores||[]).length?'Usually sold at '+esc(s.stores.join(', '))+'. ':'')+(myStores.length?'Your shops first.':'Pick your shops on the Me tab to see them here.')+' Prices are what your household paid.</p><ul class="wl">';
   for(const n of list){const dm=storeDomain(n),srch=dm?'https://www.google.com/search?q='+q+'+site%3A'+dm:'https://www.google.com/search?q='+encodeURIComponent(t+' '+n);
     h+='<li><span class="wn">'+(myStores[0]===n?'★ ':'')+esc(n)+(n in at?'<small>'+esc(money(at[n]))+(n===cheap?' · cheapest':'')+'</small>':'')+'</span>'+
       '<a class="chip sm" href="'+srch+'"'+ext+' aria-label="Find '+esc(t)+' at '+esc(n)+'">Find</a><a class="chip sm" href="https://www.google.com/maps/search/'+encodeURIComponent(n+' near me')+'"'+ext+' aria-label="'+esc(n)+' near me">Map</a>'+
@@ -1690,10 +1690,9 @@ function hdr(){const m=myMember(),b=$('meBtn');
   else{const n=myName();b.innerHTML=n?esc(n[0].toUpperCase()):svg('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',22,2);if(m){b.style.background=m[1].color;b.style.color=inkOn(m[1].color)}}}
 function vMe(){
   if(SBMODE&&ME.isOwner&&!ROLEMAP)loadRoles();
-  if(SBMODE&&ME.isOwner&&!invCode&&SBC&&!vMe.asked){vMe.asked=true;SBC.from('household_invites').select('code,expires_at').eq('household_id',HH.id).gt('expires_at',new Date().toISOString()).limit(1).then(({data})=>{if(data&&data[0]){invCode=data[0].code;if(tab==='people')render()}})}
+  if(SBMODE&&ME.isOwner&&!invCode&&SBC&&!vMe.asked){vMe.asked=true;SBC.from('household_invites').select('code,expires_at').eq('household_id',HH.id).gt('expires_at',new Date().toISOString()).limit(1).then(({data})=>{if(data&&data[0]){invCode=data[0].code;if(tab==='account')render()}})}
   const m=myMember(),M=members(),mg=canManage()&&writable;
-  let h='<div class="ttl"><h2>Your <b>people</b></h2>'+(canManage()?addBtn('members'):'')+'</div>';
-  h+='<div class="card"><div class="grp">'+ic('people',20)+'Household<small>'+M.length+' '+(M.length===1?'person':'people')+'</small></div>';
+  let h='<div class="card"><div class="grp">'+ic('people',20)+'Household<small>'+M.length+' '+(M.length===1?'person':'people')+'</small></div>';
   h+='<div class="hhn"><b><small>Household name</small>'+(hhShort()?'The '+esc(hhShort())+' household':'Not named yet')+'</b>'+(canRename()?'<button type="button" class="btn lite sm" data-a="hhname">'+(hhShort()?'Rename':'Name it')+'</button>':'')+'</div>';
   h+=M.length?'<ul class="rows">'+M.map(([id,o])=>{const n=ents('chores').filter(([,c])=>c.who===o.title&&!c.done).length,mine=m&&m[0]===id,ed=mg||mine;return '<li class="row">'+avatar(o.title,o.color)+'<button class="rb" type="button"'+(ed?' data-a="edit" data-c="members" data-id="'+esc(id)+'"':' disabled style="color:inherit"')+'><b>'+esc(o.title)+(mine?'<span class="you">You</span>':o.uid?'<span class="app2">On the app</span>':'')+'</b><small>'+esc((o.role||'Member')+' · '+n+' open chore'+(n===1?'':'s'))+'</small></button>'+(ed?'<span style="color:var(--mute)">'+svg('<path d="M9 6l6 6-6 6"/>')+'</span>':'')+'</li>'}).join('')+'</ul>':'<p class="empty">No one yet. Add everyone who shares the chores, including people without a phone.</p>';
   if(mg)h+='<button class="btn lime" type="button" data-a="add" data-c="members" style="margin-top:10px;width:100%">'+ic('addp',20)+'Add a person</button>';
@@ -1714,6 +1713,7 @@ function vAccount(){
     if(M.length&&writable)h+='<div class="card"><p class="sub">'+ic('user')+'Which one is you?</p><div class="chips">'+M.filter(([id,o])=>!o.uid||(m&&m[0]===id)).map(([id,o])=>'<button type="button" class="chip'+(m&&m[0]===id?' on':'')+'" data-a="claim" data-id="'+esc(id)+'"><span class="cd" style="background:'+esc(o.color)+';color:'+inkOn(o.color)+'">'+esc(o.title[0].toUpperCase())+'</span>'+esc(o.title)+'</button>').join('')+'</div></div>';
   if(SBMODE)h+='<div class="card"><p class="sub">'+ic('user')+'Your account</p><p class="empty" style="padding:0 0 10px">Signed in as '+esc(ME.email||'you')+'. Only you can see your email.</p><div class="bk"><button class="btn lite sm" type="button" data-a="signout">Sign out</button>'+(ME.isOwner?'':'<button class="btn lite sm" type="button" data-a="leave" style="color:var(--rose)">Leave household</button>')+'</div></div>';
   h+='<div class="card"><p class="sub">'+ICON[theme]+'Appearance</p>'+langSelect()+themePicker()+'<p class="sub" style="margin-top:18px">'+svg('<circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.3" fill="currentColor"/><circle cx="12" cy="7.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="10" r="1.3" fill="currentColor"/><path d="M12 21a2.5 2.5 0 0 1 0-5h2a3 3 0 0 0 3-3"/>')+'Colours</p>'+palette()+'<button class="btn lite" type="button" data-a="colors" style="width:100%">'+svg('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>')+'Customise your colours</button>'+(Object.keys(custom).length?'<button class="hintb" type="button" data-a="resetc">Reset to the original colours</button>':'')+homeIcon()+'</div>';
+  h+=vMe();
   h+=notifCard();
   h+=installCard();
   h+='<div class="card"><p class="sub">'+ic('data')+'Your data</p><p class="empty" style="padding:0">'+(db?(navigator.onLine?'Synced with your household.':'Offline. Changes sync when you reconnect.')+(outbox.length?' '+outbox.length+' waiting.':''):'Saved on this device only.')+' A backup lets you move your lists to another device or app.</p><div class="bk"><button class="btn lite sm" type="button" data-a="backup">Copy backup</button>'+(writable?'<button class="btn lite sm" type="button" data-a="restore">Restore backup</button>':'')+'<button class="btn lite sm" type="button" data-a="icsall">'+svg('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',16)+'Add all to calendar</button></div></div>';
@@ -1739,13 +1739,13 @@ function render(remote){
   const sx=$('strip')?$('strip').scrollLeft:null;
   const HP=helperOn();document.body.classList.toggle('helper',!!HP);
   if(HP){$('view').innerHTML='<div class="view">'+vHelper(HP)+'</div>';$('view').firstChild.classList.toggle('view',!remote);hdr();if(!remote)net();return}
-  $('view').innerHTML='<div class="view">'+(tab==='home'?vHome():tab==='chores'?vChores():tab==='shopping'?vShop():tab==='people'?vMe():tab==='account'?vAccount():vMoney())+'</div>';
+  $('view').innerHTML='<div class="view">'+(tab==='home'?vHome():tab==='chores'?vChores():tab==='shopping'?vShop():tab==='account'?vAccount():vMoney())+'</div>';
   $('view').firstChild.classList.toggle('view',!remote);
   hdr();if(!remote)net();
   const sf=document.querySelector('#view .seg.four'),so=sf&&sf.querySelector('.on');if(so&&sf.scrollWidth>sf.clientWidth)sf.scrollLeft=so.offsetLeft-(sf.clientWidth-so.offsetWidth)/2;
   const st=$('strip');if(st){if(sx!==null&&remote)st.scrollLeft=sx;else{const on=st.querySelector('.on');if(on)st.scrollLeft=on.offsetLeft-(st.clientWidth-on.offsetWidth)/2}}
 }
-function route(){const h={today:'home',me:'account'}[location.hash.slice(1)]||location.hash.slice(1);tab=TABS.some(([k])=>k===h)?h:'home';render();scrollTo(0,0)}
+function route(){const h={today:'home',me:'account',people:'account'}[location.hash.slice(1)]||location.hash.slice(1);tab=TABS.some(([k])=>k===h)?h:'home';render();scrollTo(0,0)}
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-a]');if(!b)return;const{a,c,id}=b.dataset;
   if(helperOn()&&!HOK.has(a)&&!(a==='chip'&&sheet&&sheet.c==='hunlock'))return;
@@ -2027,7 +2027,7 @@ function setMe(u){const md=u.user_metadata||{};ME={id:u.id,name:md.name||md.full
 const gerr=(m,busy)=>{gs.err=m;gs.busy=!!busy;drawGate()};
 async function startSB(){SBMODE=true;gate(true);drawGate();
   const jm=location.hash.match(/join=([A-Za-z0-9]{4,16})/);
-  if(jm){gs.join=jm[1].toUpperCase();try{sessionStorage.setItem('ht-join',gs.join)}catch(e){}history.replaceState(history.state,'',location.pathname+'#people')}else{try{gs.join=sessionStorage.getItem('ht-join')||''}catch(e){}}
+  if(jm){gs.join=jm[1].toUpperCase();try{sessionStorage.setItem('ht-join',gs.join)}catch(e){}history.replaceState(history.state,'',location.pathname+'#account')}else{try{gs.join=sessionStorage.getItem('ht-join')||''}catch(e){}}
   if(!window.supabase){try{await loadScript(SBJS)}catch(e){if(offlineStart())return;gs.step='offline';drawGate();return}}
   SBC=window.supabase.createClient(SBCFG.url,SBCFG.key,{auth:{flowType:'pkce',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
   SBC.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY')gs.recover=true});

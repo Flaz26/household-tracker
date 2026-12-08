@@ -626,8 +626,6 @@
 "Pick n Pay near me": "I-Pick n Pay ekufutshane nam",
 "Pick the chore you would do instead. They get a request to accept.": "Khetha umsebenzi onokuwenza endaweni yoko. Baza kufumana isicelo sokwamkela.",
 "Pick the shops you like": "Khetha iivenkile ozithandayo",
-"Pick your shops on the People tab to see them here.": "Khetha iivenkile zakho kwithebhu ethi Abantu ukuze uzibone apha.",
-"Pick your shops on the People tab to see them here. Prices are what your household paid.": "Khetha iivenkile zakho kwithebhu ethi Abantu ukuze uzibone apha. Amaxabiso ngawo usapho lwakho oluwahlawulileyo.",
 "Plan it for tonight": "Yicwangcise ngokuhlwa",
 "Plan it for {0}": "Yicwangcise nge-{0}",
 "Plan when to cook it": "Cwangcisa ukuba uza kuyipheka nini",
@@ -1179,5 +1177,7 @@
 "Close the app?": "Vala usetyenziso?",
 "No, stay": "Hayi, hlala",
 "Yes, close": "Ewe, vala",
-"Press back once more to close": "Cinezela emva kwakhona ukuze uvale"
+"Press back once more to close": "Cinezela emva kwakhona ukuze uvale",
+"Pick your shops on the Me tab to see them here.": "Khetha iivenkile zakho kwithebhu ethi Mna ukuze uzibone apha.",
+"Pick your shops on the Me tab to see them here. Prices are what your household paid.": "Khetha iivenkile zakho kwithebhu ethi Mna ukuze uzibone apha. Amaxabiso ngawo usapho lwakho oluwahlawulileyo."
 }
