@@ -7,6 +7,11 @@ Versions follow MAJOR.MINOR.PATCH:
 
 Every release before this one is kept on GitHub as a `backup/vX.Y.Z` branch, so the app can be rolled back.
 
+## 3.15.1
+- The tutorial now shows only once, and stays gone until you ask for it with “Show tutorial again”.
+- Every tab at the bottom is lit up in turn, with the key part of that screen next to it.
+- The highlight around each box is brighter.
+
 ## 3.15.0
 - The tutorial is now a spotlight tour: the screen darkens and the part being explained lights up, with a short caption, a step count and Skip / Next.
 
