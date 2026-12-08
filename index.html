@@ -331,7 +331,9 @@ textarea.ln{min-height:140px;font:13px/1.4 ui-monospace,monospace;border:1.5px s
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
 .view{animation:fade .25s ease}@keyframes fade{from{opacity:0;transform:translateY(6px)}}
-input,select,textarea{font-size:16px}.btn.red{background:#c62828;color:#fff}.btn.sm{min-height:44px}.chip.sm{min-height:44px}.chip{min-height:44px}
+input,select,textarea{font-size:16px}
+.todayc{padding-bottom:14px}.tdg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}.tdt{display:grid;min-width:0;gap:2px;justify-items:start;align-content:start;text-decoration:none;color:var(--ink);background:var(--line);border-radius:16px;padding:10px;min-height:88px;min-width:0;padding:10px 8px}.tdt b{font-size:26px;line-height:1}.tdt small{overflow-wrap:anywhere;hyphens:auto;max-width:100%;font-size:13px;line-height:1.2;color:var(--mute)}.tdt.warn b{color:#c62828}.tdt span{color:var(--mute)}
+.row .who{display:flex;align-items:center}.row .who .dotc{width:26px;height:26px;font-size:13px;margin:0 4px}.btn.red{background:#c62828;color:#fff}.btn.sm{min-height:44px}.chip.sm{min-height:44px}.chip{min-height:44px}
 .pop{animation:pop .18s ease}@keyframes pop{40%{transform:scale(1.15)}}
 @media(prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -431,7 +433,7 @@ span.rb{display:block;flex:1;min-width:0}
 {
 /* ---------- updates: version.txt on the site names the newest version; when it differs, offer a refresh ---------- */
 try{history.scrollRestoration='manual'}catch(e){}
-const APPV='3.10.0';let updShown=false;
+const APPV='3.11.0';let updShown=false;
 async function checkUpdate(){if(updShown||location.protocol!=='https:'||!navigator.onLine||window.claude)return;
   try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();
     if(/^[0-9][0-9.\-]{3,30}$/.test(v)&&v!==APPV){updShown=true;$('upd').hidden=false}}catch(e){}}
@@ -620,7 +622,7 @@ async function flush(){if(!db||flushing||!outbox.length||!navigator.onLine)retur
   flushing=false;net()}
 function net(){const off=!navigator.onLine,n=outbox.length;$('net').textContent=off?'Offline. '+(n?n+' change'+(n>1?'s':'')+' will sync when you reconnect.':'Showing your saved lists.'):(n?'Syncing '+n+' change'+(n>1?'s':'')+'…':'')}
 addEventListener('online',()=>{net();flush()});addEventListener('offline',net);
-function save(c,id,o,quiet){const pv=S[c][id];S[c][id]=o;if(!quiet)render();push({c,id,o});logAct(c,pv,o)}
+function save(c,id,o,quiet){const pv=S[c][id];if(c==='shopping'&&!pv&&!o.by&&myName())o={...o,by:myName()};S[c][id]=o;if(!quiet)render();push({c,id,o});logAct(c,pv,o)}
 function remove(c,id){const pv=S[c][id];delete S[c][id];render();push({c,id,o:null});logAct(c,pv,null)}
 function fail(e){const c=e&&e.code;if(c==='permission_denied'){status('Only the household owner can change that.');render();return}if(c==='invalid_argument'){writable=false;status('You can view this tracker but not change it. Ask the owner to share it with you as a Contributor.')}else if(c==='quota_exceeded')status('The tracker is full. Delete some old items and try again.');else status('That change could not be saved. Check your connection and try again.');render()}
 function status(t){$('status').textContent=t}
@@ -635,7 +637,7 @@ function complete(c,id,el,force){
     const hist=[...(o.hist||[]),{d:t,by:myName()||'',at:Date.now(),due:o.due||''}].slice(-100);
     if(o.repeat&&o.repeat!=='none'){const nd=nextDue(o),nx=nd.due,no={...o,due:nx,lastDone:t,lastBy:myName()||'',ticked:[],hist};if(nd.time)no.time=nd.time;save(c,id,no);msg='Nice. Next: '+nice(nx)+(nd.time&&timesOf(o).length>1?' '+nd.time:'')}
     else{save(c,id,{...o,done:true,lastDone:t,lastBy:myName()||'',ticked:[],hist});msg='Chore done'}}
-  else if(c==='shopping'){if(!o.got)addPantry(o.title,'shop');save(c,id,{...o,got:!o.got});return}
+  else if(c==='shopping'){if(!o.got)addPantry(o.title,'shop');save(c,id,{...o,got:!o.got,gotBy:!o.got?myName():''});return}
   else if(c==='bills'){if(o.paid){save(c,id,{...o,paid:false});return}
     const amt=Number(o.amount)||0;extra=uid();save('expenses',extra,{title:o.title,amount:amt,date:t,cat:'Bills',billId:id,created:Date.now()},true);
     if(o.repeat==='once'){save(c,id,{...o,paid:true,paidOn:t,paidAmt:amt});msg='Paid and added to spending'}
@@ -726,8 +728,15 @@ function guideCard(){if(!writable)return'';try{if(localStorage.getItem(guideKey(
   document.addEventListener('touchend',end);document.addEventListener('touchcancel',()=>{if(st){st.dx=0;end()}});
   document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#view .row')&&document.querySelector('#view .row[style*="translateX"]'))e.stopPropagation()},true)})();
 
+function todayCard(){const t=today(),me=myName(),mine=me&&scope==='mine';
+  const cj=jobs().filter(j=>j.c==='chores'&&open(j.c,j.o)&&j.d<=t&&(!mine||j.o.who===me||!j.o.who)),late=cj.filter(j=>j.d<t).length;
+  const shop=ents('shopping').filter(([,o])=>!o.got).length,wk=addDays(t,7);
+  const bills=ents('bills').filter(([,o])=>!o.paid&&o.due&&o.due<=wk).length;
+  if(!cj.length&&!shop&&!bills)return'';
+  const tile=(href,ic_,n,l,warn)=>'<a class="tdt'+(warn?' warn':'')+'" href="#'+href+'"><span>'+ic(ic_,18)+'</span><b>'+n+'</b><small>'+tr(l)+'</small></a>';
+  return '<div class="card todayc"><p class="sub">'+ic('chores',18)+tr('Today')+'</p><div class="tdg">'+tile('chores','chores',cj.length,'chores to do',late>0)+tile('shopping','shopping',shop,'to buy')+tile('money','bills',bills,'bills due this week')+'</div></div>'}
 function vHome(){
-  const M=members(),me=myName();let h=guideCard()+askCard()+swapCard()+tonightCard();for(const k of meterLow()){const e=meterEst(k);h+='<a class="card ratec" href="#money" data-a="gometer">'+svg('<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',20)+'<span><b>'+MK[k][0]+' is running low</b><small>About '+(e.days<1?'less than a day':e.days+' day'+(e.days===1?'':'s'))+' left. Buy a token soon.</small></span>'+ARROW+'</a>'}const tr=toRate().length;if(tr)h+='<button type="button" class="card ratec" data-a="gorate">'+ic('reviews',20)+'<span><b>'+tr+' finished chore'+(tr>1?'s':'')+' to rate</b><small>Give stars and tips so everyone gets better</small></span>'+ARROW+'</button>';
+  const M=members(),me=myName();let h=guideCard()+askCard()+swapCard()+tonightCard()+todayCard();for(const k of meterLow()){const e=meterEst(k);h+='<a class="card ratec" href="#money" data-a="gometer">'+svg('<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',20)+'<span><b>'+MK[k][0]+' is running low</b><small>About '+(e.days<1?'less than a day':e.days+' day'+(e.days===1?'':'s'))+' left. Buy a token soon.</small></span>'+ARROW+'</a>'}const tr=toRate().length;if(tr)h+='<button type="button" class="card ratec" data-a="gorate">'+ic('reviews',20)+'<span><b>'+tr+' finished chore'+(tr>1?'s':'')+' to rate</b><small>Give stars and tips so everyone gets better</small></span>'+ARROW+'</button>';
   h+='<a class="fam" href="#account"><span class="stack">'+(M.length?M.slice(0,4).map(([,o])=>avatar(o.title,o.color)).join('')+(M.length>4?'<span class="dotc more">+'+(M.length-4)+'</span>':''):'<span class="dotc more">'+ic('people',18)+'</span>')+'</span><span class="famt"><b>'+(M.length?M.length+' in your household':'Who lives here?')+'</b><small>'+(M.length?esc(M.map(([,o])=>o.title).join(', ')):'Add the people who share the chores')+'</small></span>'+(canManage()&&writable?'<span class="ib lime" aria-hidden="true">'+ic('addp',20)+'</span>':'<span class="ib">'+ARROW+'</span>')+'</a>';
   if(!me&&writable){const free=M.filter(([,o])=>!o.uid);
     h+='<div class="card"><p class="sub">'+ic('user')+'Which one is you?</p>'+(free.length?'<div class="chips">'+free.map(([id,o])=>'<button type="button" class="chip" data-a="claim" data-id="'+esc(id)+'"><span class="cd" style="background:'+esc(o.color)+';color:'+inkOn(o.color)+'">'+esc(o.title[0].toUpperCase())+'</span>'+esc(o.title)+'</button>').join('')+'</div><p class="note" style="margin:10px 0 0">Not listed? Add yourself:</p>':'<p class="empty" style="padding:0">Add your name so chores can be given to you.</p>')+'<form class="ask" id="askme"><input name="n" placeholder="Your name" aria-label="Your name" autocomplete="given-name" value="'+esc(ME.name||'')+'"><button class="btn lime">Add me</button></form></div>';}
@@ -761,8 +770,8 @@ function vToday(only,mine){
   h+='<h3>'+esc(lbl)+' <span class="r"><small>'+on.length+' due</small>'+addBtn('chores')+'</span></h3>';
   h+=on.length?'<ul class="tl">'+on.map(e=>ev(e.j,e.real?undefined:e.t||'')).join('')+'</ul>':'<p class="empty">'+(J.length?'Nothing '+(mine?'on you ':'')+'due '+(isT?'today':'on this day')+'.':mine?'No chores for you yet. Tap Add to create one and pick Me.':'Nothing here yet. Tap Add to create your first chore.')+'</p>';
   h+='</section>';
-  const shop=ents('shopping').filter(([,o])=>!o.got).length,m=t.slice(0,7),sp=spent(m).reduce((s,[,o])=>s+(Number(o.amount)||0),0);
-  h+='<div class="duo"><a class="card mini" href="#shopping"><small>'+ic('shopping',16)+'Shopping</small><b>'+(shop?shop+' to buy':'All bought')+'</b></a><button class="card mini v" type="button" data-a="spending" style="border:0;text-align:left"><small>'+ic('spending',16)+'Spent in '+esc(parse(t).toLocaleDateString(LOC,{month:'long'}))+'</small><b>'+esc(money(sp))+'</b></button></div>';
+  const m=t.slice(0,7),sp=spent(m).reduce((s,[,o])=>s+(Number(o.amount)||0),0);
+  h+='<div class="duo" style="grid-template-columns:1fr"><button class="card mini v" type="button" data-a="spending" style="border:0;text-align:left"><small>'+ic('spending',16)+'Spent in '+esc(parse(t).toLocaleDateString(LOC,{month:'long'}))+'</small><b>'+esc(money(sp))+'</b></button></div>';
   return h;
 }
 function ring(p){const r=26,C=2*Math.PI*r;return '<svg class="ring" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="'+r+'" fill="none" stroke="currentColor" stroke-opacity=".16" stroke-width="7"/><circle cx="32" cy="32" r="'+r+'" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+(C*(1-p/100))+'" transform="rotate(-90 32 32)"/><text x="32" y="37" text-anchor="middle" font-size="14" font-weight="800" fill="currentColor">'+p+'%</text></svg>'}
@@ -771,6 +780,7 @@ function ev(j,pt){const{c,id,o,d}=j,late=d<today(),ro=pt!==undefined;
   return '<li class="ev'+(late?' late':'')+'"><button class="dot" type="button" data-a="done" data-c="'+c+'" data-id="'+esc(id)+'" aria-label="Mark '+esc(o.title)+' done"'+(writable&&!ro?'':' disabled')+'></button><button class="evb" type="button" data-a="edit" data-c="'+c+'" data-id="'+esc(id)+'"><b translate="no">'+esc(o.title)+'</b><small>'+esc(ro&&pt?pt+' · '+sub.replace(tOf(o)+' · ',''):sub)+(late?' · '+esc(when(d)[0]):'')+'</small></button><span class="tag '+(late?'k-late':'k-'+c)+'">'+KIND[c]+'</span></li>'}
 function row(c,id,o,meta,right,isDone,noTick){
   return '<li class="row'+(isDone?' done':'')+'">'+(noTick?'':'<button class="tick" type="button" data-a="done" data-c="'+c+'" data-id="'+esc(id)+'" aria-label="Mark done"'+(writable?'':' disabled')+'>'+CHECK+'</button>')+'<button class="rb" type="button" data-a="edit" data-c="'+c+'" data-id="'+esc(id)+'"'+(noTick?' style="padding-left:6px"':'')+'><b translate="no">'+esc(o.title)+'</b><small>'+meta+'</small></button>'+right+'</li>'}
+const whoDot=(n,lbl)=>{if(!n||members().length<2)return'';const m=memberBy(n);return '<span class="who" title="'+esc(tr(lbl)+' '+n)+'" aria-label="'+esc(tr(lbl)+' '+n)+'">'+avatar(n,m&&m[1].color,'dotc')+'</span>'};
 const duePill=d=>{const[w,k]=when(d);return '<span class="pill '+k+'">'+esc(w)+'</span>'};
 
 function vChores(){
@@ -833,7 +843,7 @@ function vShop(){
   if(!E.length)return h+'<div class="card"><p class="empty">The list is empty. Scan a barcode or type what you ran out of, then tick items off in the shop.</p></div>';
   const E1=shopF?E0.filter(([,o])=>!o.store||o.store===shopF):E0;if(shopF)h+='<p class="hint">Showing items for '+esc(shopF)+' and items for any shop.</p>';
   for(const a of AISLES){const g=E1.filter(([,o])=>(AISLES.includes(o.cat)?o.cat:'Other')===a).sort((x,y)=>(!!x[1].got-!!y[1].got)||String(x[1].title).localeCompare(y[1].title));
-    if(g.length)h+='<div class="card"><div class="grp">'+esc(a)+'<small>'+g.filter(([,o])=>!o.got).length+'</small></div><ul class="rows">'+g.map(([id,o])=>row('shopping',id,o,[esc(o.qty||''),o.store&&!shopF?'@ '+esc(o.store):'',o.meal?'for '+esc(o.meal):'',rowPrice(o)].filter(Boolean).join(' · '),'',o.got)).join('')+'</ul></div>'}
+    if(g.length)h+='<div class="card"><div class="grp">'+esc(a)+'<small>'+g.filter(([,o])=>!o.got).length+'</small></div><ul class="rows">'+g.map(([id,o])=>row('shopping',id,o,[esc(o.qty||''),o.store&&!shopF?'@ '+esc(o.store):'',o.meal?'for '+esc(o.meal):'',rowPrice(o)].filter(Boolean).join(' · '),whoDot(o.got?o.gotBy:o.by,o.got?'Bought by':'Added by'),o.got)).join('')+'</ul></div>'}
   return h;
 }
 function vMoney(){
