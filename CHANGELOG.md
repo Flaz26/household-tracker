@@ -7,6 +7,9 @@ Versions follow MAJOR.MINOR.PATCH:
 
 Every release before this one is kept on GitHub as a `backup/vX.Y.Z` branch, so the app can be rolled back.
 
+## 3.18.0
+- New opening (about 2 seconds): the roof pieces slide together and glow, shrink to a dot, then a circle opens to show the app. Tap anywhere to skip it.
+
 ## 3.17.0
 - Your own Kinly icon, in your main colour, on the home screen and in the browser tab.
 - New opening: the two roofs fly up and the app opens behind them (tap to skip).

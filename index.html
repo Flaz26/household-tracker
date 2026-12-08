@@ -41,20 +41,35 @@ h1{margin:0;font-size:clamp(30px,8vw,40px);line-height:1.05;font-weight:300;lett
 .thm button.on{background:var(--inv);color:var(--invt)}
 .thm.wide{display:flex;width:100%;background:var(--bg)}.thm.wide button{flex:1;width:auto;height:44px;border-radius:99px;display:flex;gap:6px;justify-content:center;align-items:center;font-weight:600;font-size:14px}
 .hbtns{display:flex;gap:8px;flex:none}
-#splash{position:fixed;inset:0;z-index:60;background:var(--bg);display:grid;place-items:center;transition:opacity .5s ease .15s,visibility 0s .65s;cursor:pointer}
-#splash.out{opacity:0;visibility:hidden}
-.sp-in{display:grid;justify-items:center;text-align:center;padding:24px}
-.sp-in .kl{width:132px;height:auto}
-.sp-name{margin:26px 0 0;font-size:26px;font-weight:300;letter-spacing:-.01em;animation:sp-up .6s ease-out .5s both}.sp-name b{font-weight:800}
-.sp-hh{margin:4px 0 0;color:var(--mute);font-size:15px;font-weight:600;min-height:22px;animation:sp-up .6s ease-out .7s both}
-#splash.out .sp-name,#splash.out .sp-hh{opacity:0;transition:opacity .25s}
+#splash{position:fixed;inset:0;z-index:60;display:grid;place-items:center;cursor:pointer;overflow:hidden}
+#splash.out{visibility:hidden;pointer-events:none;transition:visibility 0s 1s}
+/* opening: pieces slide together, the logo glows, shrinks to a dot and a circle opens to show the app (about 2 s in all) */
+.sp-hole{position:absolute;left:50%;top:calc(50% - 42px);width:0;height:0;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 150vmax #111016}
+#splash.out .sp-hole{animation:sp-open .65s cubic-bezier(.6,0,.2,1) .35s forwards}
+.sp-in{position:relative;display:grid;justify-items:center;text-align:center;padding:24px}
+.sp-l{animation:sp-glow 1.4s ease-in-out .9s infinite}.sp-in .kl{width:132px;height:auto}
+#splash .kl .a{fill:var(--lime)}
+#splash .kl g,#splash .kl .d{animation:none}
+#splash .kl .p1{animation:sp-p1 .55s cubic-bezier(.2,.9,.2,1) both}#splash .kl .p2{animation:sp-p2 .55s cubic-bezier(.2,.9,.2,1) .06s both}
+#splash .kl .p3{animation:sp-p3 .55s cubic-bezier(.2,.9,.2,1) .14s both}#splash .kl .p4{animation:sp-p4 .55s cubic-bezier(.2,.9,.2,1) .2s both}
+#splash .kl .d{animation:sp-d .4s cubic-bezier(.3,1.6,.5,1) .5s both}
+.sp-name{margin:26px 0 0;font-size:26px;font-weight:300;letter-spacing:-.01em;color:#f4f4f2;animation:sp-up .5s ease-out .45s both}.sp-name b{font-weight:800}
+.sp-hh{margin:4px 0 0;color:#a9a9b4;font-size:15px;font-weight:600;min-height:22px;animation:sp-up .5s ease-out .6s both}
+#splash.out .sp-l{animation:sp-dot .4s cubic-bezier(.6,0,.9,.4) forwards}
+#splash.out .sp-name,#splash.out .sp-hh{animation:sp-fade .2s forwards}
 @keyframes sp-up{from{transform:translateY(14px);opacity:0}}
+@keyframes sp-p1{from{transform:translate(-260px,260px);opacity:0}}@keyframes sp-p2{from{transform:translate(260px,260px);opacity:0}}
+@keyframes sp-p3{from{transform:translate(-300px,340px);opacity:0}}@keyframes sp-p4{from{transform:translate(300px,340px);opacity:0}}
+@keyframes sp-d{from{transform:scale(0);opacity:0}}
+@keyframes sp-glow{0%,100%{filter:drop-shadow(0 0 0 transparent)}50%{filter:drop-shadow(0 0 16px color-mix(in srgb,var(--lime) 55%,transparent))}}
+@keyframes sp-dot{to{transform:scale(.03);opacity:.9}}
+@keyframes sp-fade{to{opacity:0}}
+@keyframes sp-open{from{width:0;height:0}to{width:250vmax;height:250vmax}}
 /* Kinly roof icon as the loader: the two roofs lift and glow in turn; on opening they fly up and the app appears behind */
 .kl{display:block;overflow:visible;flex:none}.kl .a{fill:var(--lime-d)}.kl .b{fill:var(--violet)}.kl g,.kl .d{transform-box:fill-box;transform-origin:center}
 .kl .c1{animation:kl-in .5s cubic-bezier(.2,.9,.3,1) both,kl-up 1.3s ease-in-out .7s infinite}.kl .c2{animation:kl-in .5s cubic-bezier(.2,.9,.3,1) .08s both,kl-up 1.3s ease-in-out .85s infinite}
 .kl .d{animation:kl-in .4s ease-out .2s both,kl-door 1.3s ease-in-out .9s infinite}
 .kl.sm{width:44px;height:auto}.camkl{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);pointer-events:none}.camkl .kl{width:34px}.kl.lg{width:72px;height:auto}
-#splash.out .kl .c1{animation:kl-fly .55s cubic-bezier(.5,0,.9,.5) forwards}#splash.out .kl .c2{animation:kl-fly .55s cubic-bezier(.5,0,.9,.5) .07s forwards}#splash.out .kl .d{animation:kl-fade .25s forwards}
 @keyframes kl-in{from{transform:translateY(60px);opacity:0}}
 @keyframes kl-up{50%{transform:translateY(-22px);opacity:.4}}
 @keyframes kl-door{50%{opacity:.35}}
@@ -407,7 +422,7 @@ span.rb{display:block;flex:1;min-width:0}
 .rb small{display:block;overflow-wrap:anywhere}
 @media(max-width:375px){.tb a{font-size:11px}}
 </style></head><body>
-<div id="splash" role="status" aria-label="Loading"><div class="sp-in"><svg class="kl " viewBox="183 190 701 653.4" width="132" height="123" aria-hidden="true"><g class="c1"><polygon class="a" points="533.4,190 533.4,312 245,597 183,535"/><polygon class="b" points="533.5,190 533.5,312 821.8,597 883.9,535"/></g><g class="c2"><polygon class="b" points="533.4,437 533.4,558.7 245,843.3 183,782.4"/><polygon class="a" points="533.5,437 533.5,558.7 821.8,843.3 883.8,782.4"/></g><polygon class="d a" points="481.3,740.7 585.1,740.6 585.1,843.4 481.2,843.3"/></svg>
+<div id="splash" role="status" aria-label="Loading"><div class="sp-hole"></div><div class="sp-in"><div class="sp-l"><svg class="kl " viewBox="183 190 701 653.4" width="132" height="123" aria-hidden="true"><g class="c1"><polygon class="a p1" points="533.4,190 533.4,312 245,597 183,535"/><polygon class="b p2" points="533.5,190 533.5,312 821.8,597 883.9,535"/></g><g class="c2"><polygon class="b p3" points="533.4,437 533.4,558.7 245,843.3 183,782.4"/><polygon class="a p4" points="533.5,437 533.5,558.7 821.8,843.3 883.8,782.4"/></g><polygon class="d a" points="481.3,740.7 585.1,740.6 585.1,843.4 481.2,843.3"/></svg></div>
 <p class="sp-name" translate="no">Kin<b>ly</b></p><p class="sp-hh" id="sp-hh"></p></div></div>
 <script>try{var h=JSON.parse(localStorage.getItem('ht-hhinfo')||'null'),n=((h&&h.name)||localStorage.getItem('ht-hhname')||'').trim().replace(/^the\s+/i,'').replace(/\s+(household|family|home|house)$/i,'');if(n&&!/^(our household|household|my household|our)$/i.test(n))document.getElementById('sp-hh').textContent='The '+n+' household'}catch(e){}</script>
 <div class="app">
@@ -433,7 +448,7 @@ span.rb{display:block;flex:1;min-width:0}
 {
 /* ---------- updates: version.txt on the site names the newest version; when it differs, offer a refresh ---------- */
 try{history.scrollRestoration='manual'}catch(e){}
-const APPV='3.17.0';let updShown=false;
+const APPV='3.18.0';let updShown=false;
 async function checkUpdate(){if(updShown||location.protocol!=='https:'||!navigator.onLine||window.claude)return;
   try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();
     if(/^[0-9][0-9.\-]{3,30}$/.test(v)&&v!==APPV){updShown=true;$('upd').hidden=false}}catch(e){}}
@@ -1764,12 +1779,12 @@ const myMember=()=>ents('members').find(([id,o])=>ME.id?o.uid===ME.id:id===local
 const myName=()=>{const hc=helpCfg();if(hc&&hc.on&&hc.who)return hc.who;const m=myMember();return(m&&m[1].title)||ME.name||''};
 const memberBy=name=>ents('members').find(([,o])=>o.title===name);
 const avatar=(name,color,cls)=>'<span class="'+(cls||'dotc')+'" style="background:'+esc(color||'#3a3a3a')+';color:'+inkOn(color||'#3a3a3a')+'">'+esc((name||'?')[0].toUpperCase())+'</span>';
-/* ---------- loading screen: shown while opening and while signing in, at least ~1 s so the animation can play ---------- */
-const KL=c=>'<svg class="kl '+c+'" viewBox="183 190 701 653.4" aria-hidden="true"><g class="c1"><polygon class="a" points="533.4,190 533.4,312 245,597 183,535"/><polygon class="b" points="533.5,190 533.5,312 821.8,597 883.9,535"/></g><g class="c2"><polygon class="b" points="533.4,437 533.4,558.7 245,843.3 183,782.4"/><polygon class="a" points="533.5,437 533.5,558.7 821.8,843.3 883.8,782.4"/></g><polygon class="d a" points="481.3,740.7 585.1,740.6 585.1,843.4 481.2,843.3"/></svg>';
-let spAt=performance.now(),spT=setTimeout(()=>hideSplash(true),9000);
-function hideSplash(now){const e=$('splash');if(!e||e.classList.contains('out'))return;const wait=now?0:Math.max(0,1000-(performance.now()-spAt));
+/* ---------- loading screen: shown while opening and while signing in, at least ~1.2 s so the animation can play ---------- */
+const KL=c=>'<svg class="kl '+c+'" viewBox="183 190 701 653.4" aria-hidden="true"><g class="c1"><polygon class="a p1" points="533.4,190 533.4,312 245,597 183,535"/><polygon class="b p2" points="533.5,190 533.5,312 821.8,597 883.9,535"/></g><g class="c2"><polygon class="b p3" points="533.4,437 533.4,558.7 245,843.3 183,782.4"/><polygon class="a p4" points="533.5,437 533.5,558.7 821.8,843.3 883.8,782.4"/></g><polygon class="d a" points="481.3,740.7 585.1,740.6 585.1,843.4 481.2,843.3"/></svg>';
+let spAt=performance.now(),spT=setTimeout(()=>hideSplash(true),9000),spSkip=false,spPend=false;$('splash').addEventListener('click',()=>{spSkip=true;if(spPend)hideSplash(true)});
+function hideSplash(now){const e=$('splash');if(!e||e.classList.contains('out'))return;spPend=true;const wait=(now||spSkip)?0:Math.max(0,1200-(performance.now()-spAt));
   clearTimeout(spT);spT=setTimeout(()=>{if(!sheet)scrollTo(0,0);e.classList.add('out');e.setAttribute('aria-hidden','true')},wait)}
-function showSplash(){const e=$('splash');if(!e)return;spAt=performance.now();e.classList.remove('out');e.removeAttribute('aria-hidden');const n=hhShort();$('sp-hh').textContent=n?'The '+n+' household':'';clearTimeout(spT);spT=setTimeout(()=>hideSplash(true),9000)}
+function showSplash(){const e=$('splash');if(!e)return;spAt=performance.now();spSkip=spPend=false;e.classList.remove('out');e.removeAttribute('aria-hidden');const n=hhShort();$('sp-hh').textContent=n?'The '+n+' household':'';clearTimeout(spT);spT=setTimeout(()=>hideSplash(true),9000)}
 
 /* ---------- the household's name: shared when signed in (the owner sets it), otherwise kept on this phone ---------- */
 const DEFHH=/^(our household|household|my household|)$/i;
