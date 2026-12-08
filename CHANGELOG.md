@@ -8,7 +8,7 @@ Versions follow MAJOR.MINOR.PATCH:
 Every release before this one is kept on GitHub as a `backup/vX.Y.Z` branch, so the app can be rolled back.
 
 ## 3.15.4
-- Tutorial: the whole invite card is now lit up (code and buttons included), and the highlight on the first and last tabs stays inside the screen.
+- Tutorial: the whole invite card is now lit up (code and buttons included), the highlight on the first and last tabs stays inside the screen, and the bottom-tab highlight is now a neat rounded pill around just that tab’s icon and name.
 
 ## 3.15.3
 - The tutorial spotlight now hugs the button or tab it explains, including the raised round icon on the bottom bar.
