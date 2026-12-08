@@ -7,6 +7,9 @@ Versions follow MAJOR.MINOR.PATCH:
 
 Every release before this one is kept on GitHub as a `backup/vX.Y.Z` branch, so the app can be rolled back.
 
+## 3.18.2
+- Hiding the keyboard (back button or gesture) while filling in a sheet, like Scan slip, now only hides the keyboard. The sheet stays open and your details are kept.
+
 ## 3.18.1
 - Livelier opening: the screen fills with your main colour, the roofs spring up and bounce, then launch upward as the colour sweeps away to show the app.
 
