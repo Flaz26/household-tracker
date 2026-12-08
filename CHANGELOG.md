@@ -7,6 +7,9 @@ Versions follow MAJOR.MINOR.PATCH:
 
 Every release before this one is kept on GitHub as a `backup/vX.Y.Z` branch, so the app can be rolled back.
 
+## 3.18.1
+- Livelier opening: the screen fills with your main colour, the roofs spring up and bounce, then launch upward as the colour sweeps away to show the app.
+
 ## 3.18.0
 - New opening (about 2 seconds): the roof pieces slide together and glow, shrink to a dot, then a circle opens to show the app. Tap anywhere to skip it.
 
