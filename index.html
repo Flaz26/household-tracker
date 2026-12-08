@@ -447,7 +447,7 @@ span.rb{display:block;flex:1;min-width:0}
 {
 /* ---------- updates: version.txt on the site names the newest version; when it differs, offer a refresh ---------- */
 try{history.scrollRestoration='manual'}catch(e){}
-const APPV='3.18.1';let updShown=false;
+const APPV='3.18.2';let updShown=false;
 async function checkUpdate(){if(updShown||location.protocol!=='https:'||!navigator.onLine||window.claude)return;
   try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();
     if(/^[0-9][0-9.\-]{3,30}$/.test(v)&&v!==APPV){updShown=true;$('upd').hidden=false}}catch(e){}}
@@ -2050,7 +2050,8 @@ const installCard=()=>SBMODE&&!isApp()?'<div class="card"><p class="sub">'+svg('
 function goTab(h){try{history.replaceState(history.state,'',location.pathname+location.search+'#'+h)}catch(e){location.hash=h;return}route()}
 document.addEventListener('click',e=>{if(e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey)return;const a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;const h=a.getAttribute('href').slice(1);if(!h||h.includes('='))return;e.preventDefault();goTab(h)},true);
 let cw=null;
-function onBack(){if($('sheet').classList.contains('on')){closeSheet(true);armBack();return}
+const typing=()=>{const a=document.activeElement;return a&&a!==document.body&&$('sheet').contains(a)&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)?a:null};
+function onBack(){if($('sheet').classList.contains('on')){const a=typing();if(a){a.blur();armBack();return}closeSheet(true);armBack();return}
   if(tab!=='home'&&$('gate').hidden){goTab('home');armBack();return}
   exitAsk()} // nothing armed now: one more back closes the app
 function armBack(){if(!USECW||cw||exitOpen())return;try{cw=new CloseWatcher();cw.onclose=()=>{cw=null;onBack()}}catch(e){cw=null;USECW=false;addGuard()}} // can't make one: use history guards instead
@@ -2072,7 +2073,7 @@ function exitApp(){$('exitq').hidden=true;try{window.close()}catch(e){}
   // If the phone won't let the page close itself, nothing is armed, so the next back press closes it.
   setTimeout(()=>{if(document.visibilityState==='visible')toast('Press back once more to close',null)},300)}
 addEventListener('popstate',()=>{if(USECW)return;
-  if(sheetHist&&$('sheet').classList.contains('on')){closeSheet(true);return}
+  if(sheetHist&&$('sheet').classList.contains('on')){const a=typing();if(a){a.blur();try{history.pushState({sheet:1},'')}catch(e){}return}closeSheet(true);return}
   const d=gDepth();if(jumping){jumping=false;curD=d;return}
   if(d>=curD){curD=d;return} // a closed sheet popped back onto its guard
   curD=d;
