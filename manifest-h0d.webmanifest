@@ -1,6 +1,6 @@
 {
-  "name": "Household Tracker",
-  "short_name": "Household",
+  "name": "Kinly",
+  "short_name": "Kinly",
   "description": "Chores, shopping, bills and spending for the whole household.",
   "id": "./",
   "start_url": "./#home",

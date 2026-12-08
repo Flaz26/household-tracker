@@ -1,4 +1,4 @@
-# Household Tracker
+# Kinly
 
 Chores, shopping, bills and spending for the whole household. One HTML file, installable on Android as an app, works offline.
 

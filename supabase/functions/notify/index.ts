@@ -31,7 +31,7 @@ Deno.serve(async (req) => {
     const others = mem.filter((m) => m.user_id !== user.id && m.role !== 'helper').map((m) => m.user_id);
     if (!others.length) return json({ sent: 0 });
     const { data: subs } = await admin.from('push_subs').select('endpoint,p256dh,auth').eq('household_id', household_id).in('user_id', others);
-    const payload = JSON.stringify({ title: 'Household Tracker', body: text, tag: 'hh-' + household_id });
+    const payload = JSON.stringify({ title: 'Kinly', body: text, tag: 'hh-' + household_id });
     let sent = 0;
     await Promise.all((subs || []).map(async (s) => {
       try { await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, payload, { TTL: 6 * 3600, urgency: 'normal' }); sent++; }
