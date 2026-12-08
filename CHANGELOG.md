@@ -7,6 +7,11 @@ Versions follow MAJOR.MINOR.PATCH:
 
 Every release before this one is kept on GitHub as a `backup/vX.Y.Z` branch, so the app can be rolled back.
 
+## 3.6.0
+- The phone's back button no longer steps back through every screen you visited. Back now takes you straight to Home.
+- Press back on Home (or twice quickly anywhere) and the app asks "Close the app?". Tap Yes, or press back once more, to close it. No keeps you in.
+- Back still closes an open form or list first, as before.
+
 ## 3.5.0
 - The Chores list now only shows what is still to do today (and anything overdue). Ticked-off chores leave the list straight away; chores due later sit in a folded "Coming up" section.
 - New Done tab: every finished chore, newest first, grouped by day, with who did it, the time, and whether it was late. Filter by person.

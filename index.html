@@ -319,6 +319,7 @@ textarea.ln{min-height:140px;font:13px/1.4 ui-monospace,monospace;border:1.5px s
 .spin{width:22px;height:22px;border-radius:50%;border:3px solid var(--p3);border-top-color:var(--lime);animation:sp 1s linear infinite;flex:none}
 @keyframes sp{to{transform:rotate(360deg)}}
 .code{font-variant-numeric:tabular-nums;letter-spacing:.08em}
+.exitw{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.5);display:grid;place-items:center;padding:16px}.exitw[hidden]{display:none}.exitq{width:min(340px,100%);background:var(--panel);color:var(--pink);border-radius:var(--r);padding:22px 18px 18px;box-shadow:0 20px 60px rgba(0,0,0,.35);text-align:center}.exitq p{margin:0 0 18px;font-size:19px;font-weight:700}.exitb{display:flex;gap:10px;flex-wrap:wrap}.exitb .btn{flex:1 1 120px}
 #toast{position:fixed;left:50%;width:max-content;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;pointer-events:none;transition:.25s;background:var(--inv);color:var(--invt);padding:8px 8px 8px 20px;border-radius:99px;display:flex;gap:8px;align-items:center;z-index:40;max-width:calc(100vw - 24px);font-size:14px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 #toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 #toast button{border:0;background:var(--lime);color:var(--lime-ink);border-radius:99px;min-height:36px;padding:0 14px;font-weight:700}
@@ -410,6 +411,7 @@ span.rb{display:block;flex:1;min-width:0}
 <div class="scrim" id="scrim"></div>
 <form class="sheet" id="sheet" aria-label="Add or edit" novalidate></form>
 <div id="upd" role="status" hidden><span>New version ready</span><button type="button" id="updb">Update</button></div>
+<div class="exitw" id="exitq" hidden><div class="exitq" role="alertdialog" aria-modal="true" aria-labelledby="exitt"><p id="exitt">Close the app?</p><div class="exitb"><button class="btn lite" type="button" id="exitno">No, stay</button><button class="btn lime" type="button" id="exityes">Yes, close</button></div></div></div>
 <div id="toast" role="status"><span id="tmsg"></span><button id="tundo" type="button">Undo</button></div>
 <input type="file" accept="image/*" capture="environment" class="vh" id="camBar" tabindex="-1" aria-hidden="true">
 <input type="file" accept="image/*" class="vh" id="picBar" tabindex="-1" aria-hidden="true">
@@ -420,7 +422,7 @@ span.rb{display:block;flex:1;min-width:0}
 {
 /* ---------- updates: version.txt on the site names the newest version; when it differs, offer a refresh ---------- */
 try{history.scrollRestoration='manual'}catch(e){}
-const APPV='3.5.0';let updShown=false;
+const APPV='3.6.0';let updShown=false;
 async function checkUpdate(){if(updShown||location.protocol!=='https:'||!navigator.onLine||window.claude)return;
   try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();
     if(/^[0-9][0-9.\-]{3,30}$/.test(v)&&v!==APPV){updShown=true;$('upd').hidden=false}}catch(e){}}
@@ -947,7 +949,7 @@ function drawHUnlock(){const c=helpCfg()||{},wait=Math.ceil(((c.until||0)-Date.n
   setTimeout(()=>{const i=$('f-pin');i&&i.focus()},330)}
 async function tryUnlock(){const c=helpCfg();if(!c){closeSheet();render();return}const now=Date.now();
   if((c.until||0)>now){drawHUnlock();return}
-  if(await pinHash(c.salt,String(sheet.d.pin||''))===c.hash){setHelp({...c,on:false,fails:0,until:0});closeSheet();tab='home';location.hash='home';render();scrollTo(0,0);toast('Full app unlocked',null);return}
+  if(await pinHash(c.salt,String(sheet.d.pin||''))===c.hash){setHelp({...c,on:false,fails:0,until:0});closeSheet();goTab('home');toast('Full app unlocked',null);return}
   const f=(c.fails||0)+1;setHelp({...c,fails:f>=5?0:f,until:f>=5?now+60000:0});sheet.d.pin='';drawHUnlock();$('err').textContent=f>=5?'Too many tries. Wait 60 seconds.':'That PIN is not right.'+(f>=3?' '+(5-f)+(5-f===1?' try':' tries')+' left.':'')}
 
 /* ---------- spending categories, split slips, month report ---------- */
@@ -1780,7 +1782,7 @@ document.addEventListener('click',e=>{
   else if(a==='mealshop')addMealItems();
   else if(a==='recipe')openRecipe(id);
   else if(a==='recdel'){const rid=sheet.id,o=S.recipes[rid];remove('recipes',rid);closeSheet();toast(o.title+' deleted',()=>save('recipes',rid,o))}
-  else if(a==='gomeals'){sseg='meals';mW=0;location.hash='shopping'}
+  else if(a==='gomeals'){sseg='meals';mW=0;goTab('shopping')}
   else if(a==='hseg'){hseg=b.dataset.s;render()}
   else if(a==='hunlock'){sheet={c:'hunlock',d:{}};drawSheet();showSheet()}
   else if(a==='hforgot'){if(confirm(tr('Sign out of the app on this phone? You need the adult’s email to sign in again.'))){setHelp(null);closeSheet();signOut()}}
@@ -1799,7 +1801,7 @@ document.addEventListener('click',e=>{
   else if(a==='hopen'&&sheet){openHist(sheet.id)}
   else if(a==='scope'){scope=b.dataset.s;render()}
   else if(a==='mon'){const n=addMonths(spM+'-01',Number(b.dataset.d)).slice(0,7);if(n<=today().slice(0,7)){spM=n;render()}}
-  else if(a==='spending'){seg='spending';spM=today().slice(0,7);location.hash='money'}
+  else if(a==='spending'){seg='spending';spM=today().slice(0,7);goTab('money')}
   else if(a==='theme')setTheme(b.dataset.t,true);
   else if(a==='type'){sheet={c,id:null,d:{...DEF(c),title:sheet.d.title}};drawSheet()}
   else if(a==='chip'&&sheet&&sheet.c==='rres'&&(b.dataset.k==='on'||b.dataset.k==='cookBy')){sheet[b.dataset.k]=b.dataset.v;drawSheet()}
@@ -1826,16 +1828,16 @@ document.addEventListener('click',e=>{
   else if(a==='mtok'||a==='mread'){sheet={c:'meter',kind:b.dataset.v,type:a==='mtok'?'token':'reading',d:{date:today()}};drawSheet();showSheet()}
   else if(a==='mdel'){const o=S.meters[id];if(o){remove('meters',id);toast('Deleted',()=>save('meters',id,o))}}
   else if(a==='mcopy'){const o=S.meters[id];if(o&&o.token){try{navigator.clipboard.writeText(o.token.replace(/\s/g,''));toast('Token copied',null)}catch(e){}}}
-  else if(a==='gometer'){seg='meters';e.preventDefault();location.hash='money';render()}
+  else if(a==='gometer'){seg='meters';e.preventDefault();goTab('money')}
   else if(a==='guideoff'){try{localStorage.setItem(guideKey(),'1')}catch(e){}render();toast('Guide hidden',null)}
-  else if(a==='go'){location.hash=b.dataset.v}
+  else if(a==='go'){goTab(b.dataset.v)}
   else if(a==='install')installApp();
   else if(a==='budgets'){const d={};for(const k of SPEND){const v=budgetOf(k);if(v)d['b_'+k.replace(/\W/g,'')]=String(v)}sheet={c:'budgets',d};drawSheet();showSheet()}
   else if(a==='staples'){sheet={c:'staples',d:{st:''}};drawSheet();showSheet()}
   else if(a==='stapleadd'){const t=String(sheet.d.st||'').trim();if(t){addStaple(t);sheet.d.st='';drawSheet();const f=$('f-st');f&&f.focus()}}
   else if(a==='stapledel'){remove('staples',id);drawSheet()}
   else if(a==='staple'){const o=S.staples[id];if(o){if(ents('shopping').some(([,x])=>!x.got&&normT(x.title)===normT(o.title)))toast(o.title+' is already on the list',null);else addItem({title:o.title,qty:o.qty,cat:o.cat},'')}}
-  else if(a==='gorate'){cseg='reviews';location.hash='chores'}
+  else if(a==='gorate'){cseg='reviews';goTab('chores')}
   else if(a==='star'){sheet.d.stars=Number(b.dataset.v);drawSheet()}
   else if(a==='tipadd'){const t=String(sheet.d.tip||'').trim();if(t){sheet.tips.push(t.slice(0,120));sheet.d.tip='';drawSheet();const f=$('f-tip');f&&f.focus()}}
   else if(a==='tiprm'){sheet.tips.splice(Number(b.dataset.v),1);drawSheet()}
@@ -1900,7 +1902,27 @@ addEventListener('appinstalled',()=>{installEvt=null;toast('Installed. Open it f
 async function installApp(){if(installEvt){installEvt.prompt();try{await installEvt.userChoice}catch(e){}installEvt=null;render();return}
   const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);toast(ios?'Tap Share, then Add to Home Screen':'In Chrome tap ⋮ (top right), then Install app or Add to Home screen',null)}
 const installCard=()=>SBMODE&&!isApp()?'<div class="card"><p class="sub">'+svg('<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>')+'Install on this phone</p><p class="empty" style="padding:0 0 10px">Opens from your home screen like a normal app and works without signal.</p><button class="btn lime" type="button" data-a="install" style="width:100%">'+svg('<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>',20)+'Install the app</button></div>':'';
-addEventListener('popstate',()=>{if(sheetHist&&$('sheet').classList.contains('on'))closeSheet(true)});
+/* Phone back button: switching tabs adds no history, so back never steps through old screens.
+   Back goes to Home; back on Home asks to close the app; back again (or Yes) closes it.
+   History is [base, guard] (+ a sheet entry while a sheet is open); a back press that lands on base is caught here. */
+function goTab(h){try{history.replaceState(history.state,'',location.pathname+location.search+'#'+h)}catch(e){location.hash=h;return}route()}
+document.addEventListener('click',e=>{if(e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey)return;const a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;const h=a.getAttribute('href').slice(1);if(!h||h.includes('='))return;e.preventDefault();goTab(h)},true);
+const isGuard=()=>!!(history.state&&history.state.htg);
+function pushGuard(){if(!isGuard()){try{history.pushState({htg:1},'')}catch(e){}}}
+function exitOpen(){return !$('exitq').hidden}
+function exitAsk(){$('exitq').hidden=false;setTimeout(()=>$('exitno').focus(),50)}
+function exitStay(){$('exitq').hidden=true;pushGuard()}
+function exitApp(){$('exitq').hidden=true;try{window.close()}catch(e){}
+  // If the phone won't let the page close itself, there is no guard left, so the next back press closes it.
+  setTimeout(()=>{if(document.visibilityState==='visible'){toast('Press back once more to close',null)}},300)}
+addEventListener('popstate',()=>{
+  if(sheetHist&&$('sheet').classList.contains('on')){closeSheet(true);return}
+  if(isGuard())return; // a closed sheet popped back onto the guard
+  if(exitOpen()){exitApp();return}
+  if(!$('gate').hidden||tab==='home'){exitAsk();return} // no guard pushed: one more back closes the app
+  goTab('home');pushGuard()});
+$('exityes').onclick=exitApp;$('exitno').onclick=exitStay;$('exitq').onclick=e=>{if(e.target===e.currentTarget)exitStay()};
+pushGuard();
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTheme);
 /* installable Android app when the page is hosted on its own https site (not inside Claude's frame) */
 try{if(window.top===window&&(location.protocol==='https:'||location.hostname==='localhost')){const l=document.createElement('link');l.rel='manifest';l.id='mf';setAppIcon();l.href=MF;document.head.appendChild(l);
@@ -1976,13 +1998,13 @@ function setMe(u){const md=u.user_metadata||{};ME={id:u.id,name:md.name||md.full
 const gerr=(m,busy)=>{gs.err=m;gs.busy=!!busy;drawGate()};
 async function startSB(){SBMODE=true;gate(true);drawGate();
   const jm=location.hash.match(/join=([A-Za-z0-9]{4,16})/);
-  if(jm){gs.join=jm[1].toUpperCase();try{sessionStorage.setItem('ht-join',gs.join)}catch(e){}history.replaceState(null,'',location.pathname+'#people')}else{try{gs.join=sessionStorage.getItem('ht-join')||''}catch(e){}}
+  if(jm){gs.join=jm[1].toUpperCase();try{sessionStorage.setItem('ht-join',gs.join)}catch(e){}history.replaceState(history.state,'',location.pathname+'#people')}else{try{gs.join=sessionStorage.getItem('ht-join')||''}catch(e){}}
   if(!window.supabase){try{await loadScript(SBJS)}catch(e){if(offlineStart())return;gs.step='offline';drawGate();return}}
   SBC=window.supabase.createClient(SBCFG.url,SBCFG.key,{auth:{flowType:'pkce',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
   SBC.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY')gs.recover=true});
   fetch(SBCFG.url+'/auth/v1/settings',{headers:{apikey:SBCFG.key}}).then(r=>r.json()).then(x=>{gs.prov=(x&&x.external)||{};if(gs.step==='login')drawGate()}).catch(()=>{});
   let ses=null;try{ses=(await SBC.auth.getSession()).data.session}catch(e){}
-  if(/[?&](code|error)=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);
+  if(/[?&](code|error)=/.test(location.search))history.replaceState(history.state,'',location.pathname+location.hash);
   if(!ses){if(!navigator.onLine&&offlineStart())return;gs.step='login';drawGate();return}
   if(gs.recover){gs.step='newpw';drawGate();return}
   await afterLogin(ses.user)}

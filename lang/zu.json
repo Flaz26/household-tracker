@@ -1175,5 +1175,9 @@
 "· scanned": "· kuskeniwe",
 "· ticked": "· kuthikhiwe",
 "★ Lower than usual ({0}). Looks like a special.": "★ Kuphansi kunokuvamile ({0}). Kubukeka kuyisipesheli.",
-"✓ Buying here": "✓ Ngithenga lapha"
+"✓ Buying here": "✓ Ngithenga lapha",
+"Close the app?": "Vala uhlelo?",
+"No, stay": "Cha, hlala",
+"Yes, close": "Yebo, vala",
+"Press back once more to close": "Cindezela emuva futhi ukuze uvale"
 }

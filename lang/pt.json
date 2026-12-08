@@ -1137,5 +1137,9 @@
 "· scanned": "· lido",
 "· ticked": "· riscado",
 "★ Lower than usual ({0}). Looks like a special.": "★ Mais baixo do que o habitual ({0}). Parece promoção.",
-"✓ Buying here": "✓ Comprar aqui"
+"✓ Buying here": "✓ Comprar aqui",
+"Close the app?": "Fechar a app?",
+"No, stay": "Não, ficar",
+"Yes, close": "Sim, fechar",
+"Press back once more to close": "Prima voltar mais uma vez para fechar"
 }
