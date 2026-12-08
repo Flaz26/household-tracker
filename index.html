@@ -422,7 +422,7 @@ span.rb{display:block;flex:1;min-width:0}
 {
 /* ---------- updates: version.txt on the site names the newest version; when it differs, offer a refresh ---------- */
 try{history.scrollRestoration='manual'}catch(e){}
-const APPV='3.6.2';let updShown=false;
+const APPV='3.6.3';let updShown=false;
 async function checkUpdate(){if(updShown||location.protocol!=='https:'||!navigator.onLine||window.claude)return;
   try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();
     if(/^[0-9][0-9.\-]{3,30}$/.test(v)&&v!==APPV){updShown=true;$('upd').hidden=false}}catch(e){}}
@@ -1685,8 +1685,7 @@ function hdr(){const m=myMember(),b=$('meBtn');
 function vMe(){
   if(SBMODE&&ME.isOwner&&!ROLEMAP)loadRoles();
   if(SBMODE&&ME.isOwner&&!invCode&&SBC&&!vMe.asked){vMe.asked=true;SBC.from('household_invites').select('code,expires_at').eq('household_id',HH.id).gt('expires_at',new Date().toISOString()).limit(1).then(({data})=>{if(data&&data[0]){invCode=data[0].code;if(tab==='people')render()}})}
-  const m=myMember(),nm=myName(),mon=today().slice(0,7),M=members(),mg=canManage()&&writable;
-  const mine=ents('chores').filter(([,o])=>nm&&o.who===nm),open_=mine.filter(([,o])=>!o.done).length,ticked=mine.filter(([,o])=>String(o.lastDone||'').slice(0,7)===mon).length;
+  const m=myMember(),M=members(),mg=canManage()&&writable;
   let h='<div class="ttl"><h2>Your <b>people</b></h2>'+(canManage()?addBtn('members'):'')+'</div>';
   h+='<div class="card"><div class="grp">'+ic('people',20)+'Household<small>'+M.length+' '+(M.length===1?'person':'people')+'</small></div>';
   h+='<div class="hhn"><b><small>Household name</small>'+(hhShort()?'The '+esc(hhShort())+' household':'Not named yet')+'</b>'+(canRename()?'<button type="button" class="btn lite sm" data-a="hhname">'+(hhShort()?'Rename':'Name it')+'</button>':'')+'</div>';
@@ -1867,7 +1866,6 @@ document.addEventListener('click',e=>{
     toast((sc==='members'?'Removed ':'Deleted ')+'“'+(o&&o.title||'item')+'”'+(un.length?' · '+un.length+' chores now anyone':''),()=>{save(sc,sid,o);for(const[i,x]of un)save('chores',i,x,true)})}
   else if(a==='claim')claim(id);
   else if(a==='invnew')newInvite();
-  else if(a==='install')installApp();
   else if(a==='invlink')copyInvite();
   else if(a==='signout')signOut();
   else if(a==='leave'){if(confirm(tr('Leave this household? You will lose access to its lists.')))leaveHH()}
@@ -1892,7 +1890,7 @@ document.addEventListener('submit',e=>{if(e.target.id==='askme'){e.preventDefaul
 document.addEventListener('input',e=>{if(e.target.id==='cur'){cur=e.target.value.trim();try{localStorage.setItem('ht-cur',cur)}catch(x){}}});
 document.addEventListener('change',e=>{if(e.target.id==='cur')render();if(e.target.id==='langSel'||e.target.id==='langSel2')setLang(e.target.value)});
 $('scrim').onclick=closeSheet;
-addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet&&!cw)closeSheet()});
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(exitOpen())exitStay();else if(sheet&&!cw)closeSheet()});
 $('tundo').onclick=()=>{if(undo)undo();undo=null;$('toast').classList.remove('on')};
 addEventListener('hashchange',route);
 const homeIcon=()=>'<div class="hsi"><img src="icons/'+iconName()+'-192.png" alt="" width="52" height="52"><div><b>Home-screen icon</b><small>Takes on your main colour.</small></div></div><details class="hsd"><summary>Change it on your phone</summary><p><b>Android</b><br>Open the app from your home screen. Chrome notices the new colour and offers to update the icon: tap Update when it asks. If it has not changed after a day, remove the app from your home screen, open the site in Chrome and install it again from the Account tab.</p><p><b>iPhone</b><br>The icon stays the way it was when you added it. To change it, remove the app from your home screen, open the site in Safari, tap Share, then Add to Home Screen.</p></details>';
