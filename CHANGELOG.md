@@ -7,6 +7,12 @@ Versions follow MAJOR.MINOR.PATCH:
 
 Every release before this one is kept on GitHub as a `backup/vX.Y.Z` branch, so the app can be rolled back.
 
+## 3.5.0
+- The Chores list now only shows what is still to do today (and anything overdue). Ticked-off chores leave the list straight away; chores due later sit in a folded "Coming up" section.
+- New Done tab: every finished chore, newest first, grouped by day, with who did it, the time, and whether it was late. Filter by person.
+- Tap a chore in Done (or History in a chore) to see its full history: how often it was done, how often on time, its rating, and who did it each time. One-off chores can be put back on today's list with "Do it again".
+- The chore tabs scroll sideways on small screens so long translated names stay whole.
+
 ## 3.4.0
 - Importing a recipe now asks what you want to do: save it as a recipe, buy the ingredients, and/or plan when to cook it (with who cooks). Pick any mix, then tap Done.
 - Every imported recipe now comes with a proper recipe guide: prep and cooking times, ingredients, what you will need, clear step-by-step method with times and tips, and serving tips.
