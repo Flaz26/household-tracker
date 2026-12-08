@@ -256,7 +256,7 @@ textarea.ln{min-height:140px;font:13px/1.4 ui-monospace,monospace;border:1.5px s
 .shot b{display:block}.shot small{color:var(--pmute);font-size:13px}
 .cam{position:relative;border-radius:22px;overflow:hidden;background:#000;aspect-ratio:3/4;max-height:50vh;max-height:50dvh;margin:0 auto;width:100%}
 .cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.aim{pointer-events:none;position:absolute;left:8%;right:8%;top:36%;bottom:36%;border:3px solid var(--lime);border-radius:16px;box-shadow:0 0 0 999px rgba(0,0,0,.38);transition:border-color .2s}
+.aim{pointer-events:none;position:absolute;left:6%;right:6%;top:18%;bottom:18%;border:3px solid var(--lime);border-radius:16px;box-shadow:0 0 0 999px rgba(0,0,0,.38);transition:border-color .2s}
 .aim:after{content:"";position:absolute;left:5%;right:5%;top:50%;height:2px;background:var(--lime);box-shadow:0 0 10px var(--lime);animation:scanl 1.4s ease-in-out infinite alternate}
 .cam.hit .aim{border-color:#fff}.cam.hit .aim:after{animation:none;opacity:0}
 @keyframes scanl{from{transform:translateY(-26px)}to{transform:translateY(26px)}}
@@ -433,7 +433,7 @@ span.rb{display:block;flex:1;min-width:0}
 {
 /* ---------- updates: version.txt on the site names the newest version; when it differs, offer a refresh ---------- */
 try{history.scrollRestoration='manual'}catch(e){}
-const APPV='3.13.0';let updShown=false;
+const APPV='3.13.1';let updShown=false;
 async function checkUpdate(){if(updShown||location.protocol!=='https:'||!navigator.onLine||window.claude)return;
   try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();
     if(/^[0-9][0-9.\-]{3,30}$/.test(v)&&v!==APPV){updShown=true;$('upd').hidden=false}}catch(e){}}
@@ -1682,7 +1682,10 @@ function liveTick(me){if(cam!==me||!me.on)return;me.t=setTimeout(async()=>{
   if(v&&v.readyState>=2&&v.videoWidth){
     try{if(me.bd){const r=await me.bd.detect(v);const x=r.find(o=>o.rawValue&&okCode(o.rawValue)&&eanOk(o.rawValue));if(x)code=x.rawValue}
       else if(me.zx){const vw=v.videoWidth,vh=v.videoHeight,cw=Math.min(vw,1000),k=cw/vw,c=me.cv||(me.cv=document.createElement('canvas'));
-        const sh=Math.round(vh*.45);c.width=cw;c.height=Math.round(sh*k);c.getContext('2d',{willReadFrequently:true}).drawImage(v,0,(vh-sh)/2,vw,sh,0,0,c.width,c.height);
+        /* the middle 64% of the picture, matching the frame; every other try turned sideways so upright barcodes read too */
+        const sh=Math.round(vh*.64),cx=c.getContext('2d',{willReadFrequently:true});me.rot=!me.rot;
+        if(me.rot){c.width=Math.round(sh*k);c.height=Math.round(vw*k);cx.setTransform(1,0,0,1,0,0);cx.translate(c.width,0);cx.rotate(Math.PI/2);cx.drawImage(v,0,(vh-sh)/2,vw,sh,0,0,vw*k,sh*k)}
+        else{c.width=cw;c.height=Math.round(sh*k);cx.setTransform(1,0,0,1,0,0);cx.drawImage(v,0,(vh-sh)/2,vw,sh,0,0,c.width,c.height)}
         const{Z,r}=me.zx;try{const res=r.decode(new Z.BinaryBitmap(new Z.HybridBinarizer(new Z.HTMLCanvasElementLuminanceSource(c))));const t=res&&res.getText();if(t&&okCode(t)&&eanOk(t))code=t}catch(e){}}}catch(e){}}
   if(code&&cam===me){
     if(me.last===code||!/^\d{8,14}$/.test(code)||code.length>=12){gotLive(me,code);return}me.last=code}
