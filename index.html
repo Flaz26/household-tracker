@@ -41,25 +41,26 @@ h1{margin:0;font-size:clamp(30px,8vw,40px);line-height:1.05;font-weight:300;lett
 .thm button.on{background:var(--inv);color:var(--invt)}
 .thm.wide{display:flex;width:100%;background:var(--bg)}.thm.wide button{flex:1;width:auto;height:44px;border-radius:99px;display:flex;gap:6px;justify-content:center;align-items:center;font-weight:600;font-size:14px}
 .hbtns{display:flex;gap:8px;flex:none}
-#splash{position:fixed;inset:0;z-index:60;background:var(--bg);display:grid;place-items:center;transition:opacity .45s ease,visibility .45s}
-#splash.out{opacity:0;visibility:hidden}#splash.out .sp-logo{transform:scale(1.35);transition:transform .45s cubic-bezier(.5,0,.2,1)}
+#splash{position:fixed;inset:0;z-index:60;background:var(--bg);display:grid;place-items:center;transition:opacity .5s ease .15s,visibility 0s .65s;cursor:pointer}
+#splash.out{opacity:0;visibility:hidden}
 .sp-in{display:grid;justify-items:center;text-align:center;padding:24px}
-.sp-logo{position:relative;width:112px;height:112px;border-radius:34px;background:var(--lime);color:var(--lime-ink);display:grid;place-items:center;animation:sp-pop .7s cubic-bezier(.3,1.5,.5,1) both,sp-float 2.6s ease-in-out .8s infinite;box-shadow:0 18px 40px color-mix(in srgb,var(--lime) 45%,transparent)}
-.sp-logo svg{position:relative;z-index:1}
-.sp-house{stroke-dasharray:1;stroke-dashoffset:1;animation:sp-draw 1s cubic-bezier(.6,0,.3,1) .35s forwards}
-.sp-door{stroke-dasharray:1;stroke-dashoffset:1;animation:sp-draw .5s ease-out 1.1s forwards}
-.sp-ring{position:absolute;inset:0;border-radius:34px;border:3px solid var(--lime);animation:sp-ring 2s ease-out .6s infinite;opacity:0}.sp-ring.r2{animation-delay:1.6s}
+.sp-in .kl{width:132px;height:auto}
 .sp-name{margin:26px 0 0;font-size:26px;font-weight:300;letter-spacing:-.01em;animation:sp-up .6s ease-out .5s both}.sp-name b{font-weight:800}
 .sp-hh{margin:4px 0 0;color:var(--mute);font-size:15px;font-weight:600;min-height:22px;animation:sp-up .6s ease-out .7s both}
-.sp-dots{display:flex;gap:8px;margin-top:22px;animation:sp-up .5s ease-out .9s both}.sp-dots i{width:10px;height:10px;border-radius:50%;background:var(--lime);animation:sp-bounce 1.1s ease-in-out infinite}
-.sp-dots i:nth-child(2){background:var(--violet);animation-delay:.15s}.sp-dots i:nth-child(3){background:var(--teal);animation-delay:.3s}
-@keyframes sp-pop{from{transform:scale(.3) rotate(-25deg);opacity:0}}
-@keyframes sp-float{50%{transform:translateY(-6px)}}
-@keyframes sp-draw{to{stroke-dashoffset:0}}
-@keyframes sp-ring{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.7);opacity:0}}
+#splash.out .sp-name,#splash.out .sp-hh{opacity:0;transition:opacity .25s}
 @keyframes sp-up{from{transform:translateY(14px);opacity:0}}
-@keyframes sp-bounce{0%,80%,100%{transform:translateY(0);opacity:.5}40%{transform:translateY(-10px);opacity:1}}
-@media(prefers-reduced-motion:reduce){#splash *{animation:none!important}.sp-house,.sp-door{stroke-dashoffset:0}}
+/* Kinly roof icon as the loader: the two roofs lift and glow in turn; on opening they fly up and the app appears behind */
+.kl{display:block;overflow:visible;flex:none}.kl .a{fill:var(--lime-d)}.kl .b{fill:var(--violet)}.kl g,.kl .d{transform-box:fill-box;transform-origin:center}
+.kl .c1{animation:kl-in .5s cubic-bezier(.2,.9,.3,1) both,kl-up 1.3s ease-in-out .7s infinite}.kl .c2{animation:kl-in .5s cubic-bezier(.2,.9,.3,1) .08s both,kl-up 1.3s ease-in-out .85s infinite}
+.kl .d{animation:kl-in .4s ease-out .2s both,kl-door 1.3s ease-in-out .9s infinite}
+.kl.sm{width:44px;height:auto}.camkl{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);pointer-events:none}.camkl .kl{width:34px}.kl.lg{width:72px;height:auto}
+#splash.out .kl .c1{animation:kl-fly .55s cubic-bezier(.5,0,.9,.5) forwards}#splash.out .kl .c2{animation:kl-fly .55s cubic-bezier(.5,0,.9,.5) .07s forwards}#splash.out .kl .d{animation:kl-fade .25s forwards}
+@keyframes kl-in{from{transform:translateY(60px);opacity:0}}
+@keyframes kl-up{50%{transform:translateY(-22px);opacity:.4}}
+@keyframes kl-door{50%{opacity:.35}}
+@keyframes kl-fly{to{transform:translateY(-6000px);opacity:0}}
+@keyframes kl-fade{to{opacity:0}}
+@media(prefers-reduced-motion:reduce){#splash *,.kl *{animation:none!important}}
 @media(max-width:360px){#modeBtn{display:none}}.bell{position:relative}.bdg{position:absolute;top:-2px;right:-2px;min-width:20px;height:20px;border-radius:10px;background:var(--rose);color:var(--rose-ink,#fff);font-size:13px;font-weight:800;display:grid;place-items:center;padding:0 5px;border:2px solid var(--bg)}.bdg[hidden]{display:none}
 .acts-l{list-style:none;margin:0;padding:0}.acts-l li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--pline)}
 .acts-l .av{width:34px;height:34px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:800;font-size:14px}
@@ -321,8 +322,6 @@ textarea.ln{min-height:140px;font:13px/1.4 ui-monospace,monospace;border:1.5px s
 .ph li span{font-weight:700;min-width:84px}.ph li small{flex:1;color:var(--pmute);font-size:13px}
 .ph li button{border:0;background:none;color:var(--pmute);font-size:20px;width:40px;height:40px}
 .pr{color:var(--lime-d);font-weight:700}.pr.sp{background:var(--lime);color:var(--lime-ink);border-radius:6px;padding:0 5px}
-.spin{width:22px;height:22px;border-radius:50%;border:3px solid var(--p3);border-top-color:var(--lime);animation:sp 1s linear infinite;flex:none}
-@keyframes sp{to{transform:rotate(360deg)}}
 .code{font-variant-numeric:tabular-nums;letter-spacing:.08em}
 #tour{position:fixed;inset:0;z-index:60;touch-action:none}#tour[hidden]{display:none}.tdim{position:absolute;inset:0}.tspot.x{border-radius:16px}.tspot{position:absolute;border-radius:18px;box-shadow:0 0 0 3px #fff,0 0 0 6px var(--lime),0 0 26px 10px var(--lime);transition:left .25s,top .25s,width .25s,height .25s;pointer-events:none}.tcap{position:absolute;background:var(--panel);color:var(--pink);border-radius:var(--r);padding:16px 16px 12px;box-shadow:0 14px 40px rgba(0,0,0,.4);text-align:left}.tcap h3{font-size:19px;margin:0 0 4px;overflow-wrap:anywhere}.tcap p{margin:0 0 10px;line-height:1.4;overflow-wrap:anywhere;font-size:15px}.tn{font-size:12px;font-weight:700;color:var(--pmute);margin-bottom:4px}.tb2{display:flex;align-items:center;justify-content:space-between;gap:8px}.tb2 .btn{min-height:44px}.tarr{position:absolute;width:14px;height:14px;background:var(--panel);transform:translateX(-50%) rotate(45deg)}.tarr.up{top:-7px}.tarr.dn{bottom:-7px}.tarr[hidden]{display:none}
 .exitw{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.5);display:grid;place-items:center;padding:16px}.exitw[hidden]{display:none}.exitq{width:min(340px,100%);background:var(--panel);color:var(--pink);border-radius:var(--r);padding:22px 18px 18px;box-shadow:0 20px 60px rgba(0,0,0,.35);text-align:center}.exitq p{margin:0 0 18px;font-size:19px;font-weight:700}.exitb{display:flex;gap:10px;flex-wrap:wrap}.exitb .btn{flex:1 1 120px}
@@ -408,8 +407,8 @@ span.rb{display:block;flex:1;min-width:0}
 .rb small{display:block;overflow-wrap:anywhere}
 @media(max-width:375px){.tb a{font-size:11px}}
 </style></head><body>
-<div id="splash" role="status" aria-label="Loading"><div class="sp-in"><div class="sp-logo"><span class="sp-ring"></span><span class="sp-ring r2"></span><svg viewBox="2 2.5 20 20" width="58" height="58" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path class="sp-house" pathLength="1" d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/><path class="sp-door" pathLength="1" d="M9 21v-6h6v6"/></svg></div>
-<p class="sp-name" translate="no">Kin<b>ly</b></p><p class="sp-hh" id="sp-hh"></p><div class="sp-dots" aria-hidden="true"><i></i><i></i><i></i></div></div></div>
+<div id="splash" role="status" aria-label="Loading"><div class="sp-in"><svg class="kl " viewBox="183 190 701 653.4" width="132" height="123" aria-hidden="true"><g class="c1"><polygon class="a" points="533.4,190 533.4,312 245,597 183,535"/><polygon class="b" points="533.5,190 533.5,312 821.8,597 883.9,535"/></g><g class="c2"><polygon class="b" points="533.4,437 533.4,558.7 245,843.3 183,782.4"/><polygon class="a" points="533.5,437 533.5,558.7 821.8,843.3 883.8,782.4"/></g><polygon class="d a" points="481.3,740.7 585.1,740.6 585.1,843.4 481.2,843.3"/></svg>
+<p class="sp-name" translate="no">Kin<b>ly</b></p><p class="sp-hh" id="sp-hh"></p></div></div>
 <script>try{var h=JSON.parse(localStorage.getItem('ht-hhinfo')||'null'),n=((h&&h.name)||localStorage.getItem('ht-hhname')||'').trim().replace(/^the\s+/i,'').replace(/\s+(household|family|home|house)$/i,'');if(n&&!/^(our household|household|my household|our)$/i.test(n))document.getElementById('sp-hh').textContent='The '+n+' household'}catch(e){}</script>
 <div class="app">
   <header class="hd" id="hd"><div class="hrow"><p class="hello" id="hello">Hello</p><div class="hbtns"><button type="button" class="ib bell" id="bellBtn" data-a="activity" aria-label="Household activity"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="bdg" id="bellN" hidden></span></button><button type="button" class="ib" id="modeBtn" data-a="cycle"></button><a class="meb" href="#account" id="meBtn" aria-label="Your account"></a></div></div><h1 id="hhTitle">Your <b>Household</b></h1></header>
@@ -434,7 +433,7 @@ span.rb{display:block;flex:1;min-width:0}
 {
 /* ---------- updates: version.txt on the site names the newest version; when it differs, offer a refresh ---------- */
 try{history.scrollRestoration='manual'}catch(e){}
-const APPV='3.16.0';let updShown=false;
+const APPV='3.17.0';let updShown=false;
 async function checkUpdate(){if(updShown||location.protocol!=='https:'||!navigator.onLine||window.claude)return;
   try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();
     if(/^[0-9][0-9.\-]{3,30}$/.test(v)&&v!==APPV){updShown=true;$('upd').hidden=false}}catch(e){}}
@@ -1149,7 +1148,7 @@ function drawPantry(){const L=ents('pantry').sort((a,b)=>String(a[1].title).loca
 function pantryAdd(txt){const parts=String(txt||'').split(/,|\n/).map(x=>x.trim()).filter(Boolean);for(const x of parts)addPantry(x,'manual');sheet.d.pt='';drawSheet();if(parts.length)toast('Added '+parts.length,null)}
 /* import a recipe */
 function openImport(){if(!aiMode())return aiOff();sheet={c:'rimport',d:{url:'',text:''},step:'form'};drawSheet();showSheet()}
-function drawImport(){const s=sheet;if(s.step==='busy'){$('sheet').innerHTML='<div class="grab"></div><h2>Reading the <b>recipe</b></h2><div class="shot"><div style="flex:1"><b>Finding the ingredients…</b><small>This takes a few seconds.</small></div><span class="spin" aria-hidden="true"></span></div><div class="acts"><button type="button" class="btn lite" data-a="cancel">Cancel</button></div>';return}
+function drawImport(){const s=sheet;if(s.step==='busy'){$('sheet').innerHTML='<div class="grab"></div><h2>Reading the <b>recipe</b></h2><div class="shot"><div style="flex:1"><b>Finding the ingredients…</b><small>This takes a few seconds.</small></div>'+KL('sm')+'</div><div class="acts"><button type="button" class="btn lite" data-a="cancel">Cancel</button></div>';return}
   $('sheet').innerHTML='<div class="grab"></div><h2>Import a <b>recipe</b></h2><p class="fl" style="margin-top:0">From a recipe website or a social media post. The app lists the ingredients and checks what is already in the house.</p>'+
     inp('url','Link to the recipe or post',s.d.url,'https://…',' type="url" inputmode="url"')+'<label class="fl" for="f-text">Or paste the text of the post</label><textarea class="ln ingr" id="f-text" name="text" rows="4" placeholder="Paste the caption with the ingredients">'+esc(s.d.text)+'</textarea>'+
     '<label class="fl">Or add a screenshot</label>'+(s.imgUrl?'<div class="shot"><img src="'+esc(s.imgUrl)+'" alt="Your screenshot"><div style="flex:1"><b>Screenshot added</b><small><button type="button" class="glink" data-a="rimg">Use another</button></small></div></div>':'<button type="button" class="btn lite sm" data-a="rimg">'+svg('<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M21 17l-5-5-9 7"/>',16)+'Choose a screenshot</button>')+
@@ -1242,7 +1241,7 @@ function undoList(ids){bulk=true;try{for(const id of ids)if(S.shopping[id])remov
 /* dinner ideas from what is in the house */
 function openIdeas(){if(!aiMode())return aiOff();sheet={c:'ideas',d:{when:'tonight'},step:'form'};drawSheet();showSheet()}
 function drawIdeas(){const s=sheet,n=ents('pantry').length;
-  if(s.step==='busy'){$('sheet').innerHTML='<div class="grab"></div><h2>Thinking of <b>ideas</b></h2><div class="shot"><div style="flex:1"><b>Looking at what is in the house…</b><small>This takes a few seconds.</small></div><span class="spin" aria-hidden="true"></span></div><div class="acts"><button type="button" class="btn lite" data-a="cancel">Cancel</button></div>';return}
+  if(s.step==='busy'){$('sheet').innerHTML='<div class="grab"></div><h2>Thinking of <b>ideas</b></h2><div class="shot"><div style="flex:1"><b>Looking at what is in the house…</b><small>This takes a few seconds.</small></div>'+KL('sm')+'</div><div class="acts"><button type="button" class="btn lite" data-a="cancel">Cancel</button></div>';return}
   if(s.step==='form'){$('sheet').innerHTML='<div class="grab"></div><h2>What can I <b>cook?</b></h2><p class="fl" style="margin-top:0">Ideas that use what is in the house, so you buy as little as possible.</p><label class="fl">For</label>'+chips('when',[['tonight','Tonight'],['week','The week ahead']],s.d.when)+
     (n<5?'<p class="warn">'+svg('<path d="M12 9v4M12 17h.01M10.3 3.9L2 18a2 2 0 0 0 1.7 3h16.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>',16)+(n?'Only '+n+' thing'+(n>1?'s are':' is'):'Nothing is')+' listed in the house. <button type="button" class="glink" data-a="pantry">Add what you have</button> for better ideas.</p>':'<p class="hintp">Using the '+n+' things listed in the house.</p>')+
     '<div class="err" id="err">'+esc(s.err||'')+'</div><div class="acts"><button class="btn">Get ideas '+ARROW+'</button></div>';return}
@@ -1659,7 +1658,7 @@ function parseSlipText(text){if(!text.trim())return null;
   return{total:total?r2(total):null,date,store,text,lines,items:items.slice(0,60)}}
 function drawScan(){
   const s=sheet;if(s.mode==='live')return drawLive();const bar=s.mode==='bar';let h='<div class="grab"></div><h2>Scan <b>'+(bar?'barcode':'slip')+'</b></h2>';
-  h+='<div class="shot"><img src="'+esc(s.img)+'" alt="Your photo"><div style="flex:1">'+(s.state==='busy'?'<b>'+esc(s.msg)+'</b><small>'+(bar?'Hold on a second.':'This can take up to a minute.')+'</small>':'<b>'+(bar?(s.code?'Barcode <span class="code">'+esc(s.code)+'</span>':'No barcode read'):'Slip read')+'</b><small>'+esc(s.note||'')+'</small>')+'</div>'+(s.state==='busy'?'<span class="spin" aria-hidden="true"></span>':'')+'</div>';
+  h+='<div class="shot"><img src="'+esc(s.img)+'" alt="Your photo"><div style="flex:1">'+(s.state==='busy'?'<b>'+esc(s.msg)+'</b><small>'+(bar?'Hold on a second.':'This can take up to a minute.')+'</small>':'<b>'+(bar?(s.code?'Barcode <span class="code">'+esc(s.code)+'</span>':'No barcode read'):'Slip read')+'</b><small>'+esc(s.note||'')+'</small>')+'</div>'+(s.state==='busy'?''+KL('sm')+'':'')+'</div>';
   if(s.state==='busy'){$('sheet').innerHTML=h+'<div class="acts"><button type="button" class="btn lite" data-a="cancel" style="background:var(--p2);color:var(--pk);border:0">Cancel</button></div>';return}
   if(bar){h+=fields('shopping',s.d)}
   else{h+=fields('expenses',s.d);
@@ -1734,7 +1733,7 @@ async function snapLive(){const me=cam,v=$('camv');if(!me||!v||!v.videoWidth)ret
   if(!f)f=await frameFile(v);if(cam!==me)return;stopCam();sheet=null;if(f)onBarPhoto(f);else{closeSheet();toast('That photo did not work. Try again.',null)}}
 async function torchLive(){if(!cam||!cam.canTorch)return;cam.torch=!cam.torch;try{await cam.stream.getVideoTracks()[0].applyConstraints({advanced:[{torch:cam.torch}]})}catch(e){cam.torch=false}const b=$('torchb');b&&(b.classList.toggle('on',cam.torch),b.setAttribute('aria-pressed',cam.torch))}
 function drawLive(){
-  $('sheet').innerHTML='<div class="grab"></div><h2>Scan <b>barcode</b></h2><div class="cam" id="camw"><video id="camv" playsinline muted autoplay></video><div class="aim" aria-hidden="true"></div><span class="focusx" id="focusx" aria-hidden="true"></span>'+
+  $('sheet').innerHTML='<div class="grab"></div><h2>Scan <b>barcode</b></h2><div class="cam" id="camw"><video id="camv" playsinline muted autoplay></video><div class="aim" aria-hidden="true"></div><span class="camkl" aria-hidden="true">'+KL('sm')+'</span><span class="focusx" id="focusx" aria-hidden="true"></span>'+
     '<div class="camtop">'+(cam&&cam.canTorch?'<button type="button" class="cb sm'+(cam.torch?' on':'')+'" id="torchb" data-a="torch" aria-pressed="'+!!cam.torch+'" aria-label="Torch">'+svg('<path d="M7 2h10l-2 6H9zM9 8h6v12a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2z"/>',20)+'</button>':'')+'<button type="button" class="cb sm" data-a="livepick" aria-label="Pick a photo">'+svg('<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/>',20)+'</button>'+(cam&&cam.cp&&cam.cp.zoom&&cam.cp.zoom.max>=1.5?'<button type="button" class="cb sm" id="zoomb" data-a="zoom" aria-label="Zoom">'+(cam.zoom||1)+'×</button>':'')+(cam&&cam.cams&&cam.cams.length>1?'<button type="button" class="cb sm" data-a="switchcam" aria-label="Use another camera">'+svg('<path d="M4 8a2 2 0 0 1 2-2h2l1.5-2h5L16 6h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M9 13a3 3 0 0 1 5.2-2M15 13a3 3 0 0 1-5.2 2M14 9v2h-2M10 17v-2h2"/>',20)+'</button>':'')+'</div></div>'+
     '<p class="camtip" id="camtip" role="status">'+esc(sheet.tip||'')+'</p>'+
     (cam&&cam.cp&&cam.cp.focusDistance&&cam.cp.focusDistance.max>cam.cp.focusDistance.min?'<label class="fslide"><span>Focus</span><input type="range" id="focusr" min="'+cam.cp.focusDistance.min+'" max="'+cam.cp.focusDistance.max+'" step="'+(cam.cp.focusDistance.step||0.01)+'" value="'+(cam.fd??cam.cp.focusDistance.min)+'" aria-label="Focus: slide until the barcode is sharp"><button type="button" class="fauto'+(cam.fd==null?' on':'')+'" data-a="focusauto">Auto</button></label>':'')+'<div class="camacts"><div class="cbw"><button type="button" class="cb" data-a="livecam" aria-label="Use the phone camera app">'+svg('<rect x="6" y="2" width="12" height="20" rx="2.5"/><circle cx="12" cy="10" r="2.5"/><path d="M11 18h2"/>',22)+'</button><span class="camlab">Phone camera</span></div>'+
@@ -1765,9 +1764,10 @@ const myMember=()=>ents('members').find(([id,o])=>ME.id?o.uid===ME.id:id===local
 const myName=()=>{const hc=helpCfg();if(hc&&hc.on&&hc.who)return hc.who;const m=myMember();return(m&&m[1].title)||ME.name||''};
 const memberBy=name=>ents('members').find(([,o])=>o.title===name);
 const avatar=(name,color,cls)=>'<span class="'+(cls||'dotc')+'" style="background:'+esc(color||'#3a3a3a')+';color:'+inkOn(color||'#3a3a3a')+'">'+esc((name||'?')[0].toUpperCase())+'</span>';
-/* ---------- loading screen: shown while opening and while signing in, at least ~1.4 s so the animation can play ---------- */
+/* ---------- loading screen: shown while opening and while signing in, at least ~1 s so the animation can play ---------- */
+const KL=c=>'<svg class="kl '+c+'" viewBox="183 190 701 653.4" aria-hidden="true"><g class="c1"><polygon class="a" points="533.4,190 533.4,312 245,597 183,535"/><polygon class="b" points="533.5,190 533.5,312 821.8,597 883.9,535"/></g><g class="c2"><polygon class="b" points="533.4,437 533.4,558.7 245,843.3 183,782.4"/><polygon class="a" points="533.5,437 533.5,558.7 821.8,843.3 883.8,782.4"/></g><polygon class="d a" points="481.3,740.7 585.1,740.6 585.1,843.4 481.2,843.3"/></svg>';
 let spAt=performance.now(),spT=setTimeout(()=>hideSplash(true),9000);
-function hideSplash(now){const e=$('splash');if(!e||e.classList.contains('out'))return;const wait=now?0:Math.max(0,1400-(performance.now()-spAt));
+function hideSplash(now){const e=$('splash');if(!e||e.classList.contains('out'))return;const wait=now?0:Math.max(0,1000-(performance.now()-spAt));
   clearTimeout(spT);spT=setTimeout(()=>{if(!sheet)scrollTo(0,0);e.classList.add('out');e.setAttribute('aria-hidden','true')},wait)}
 function showSplash(){const e=$('splash');if(!e)return;spAt=performance.now();e.classList.remove('out');e.removeAttribute('aria-hidden');const n=hhShort();$('sp-hh').textContent=n?'The '+n+' household':'';clearTimeout(spT);spT=setTimeout(()=>hideSplash(true),9000)}
 
@@ -2111,7 +2111,7 @@ const APPL='<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" 
 function gate(on){$('gate').hidden=!on;document.body.classList.toggle('gated',on)}
 function drawGate(){if(gs.step!=='loading')hideSplash();
 const g=gs,e='<p class="gerr" role="alert">'+esc(g.err)+'</p>';let h='';
-  if(g.step==='loading')h='<div style="display:grid;place-items:center;padding:30px"><span class="spin" style="border-color:var(--line);border-top-color:var(--lime-d)"></span></div>';
+  if(g.step==='loading')h='<div style="display:grid;place-items:center;padding:30px">'+KL('lg')+'</div>';
   else if(g.step==='offline')h='<div class="gcard"><h3>You are offline</h3><p>Connect to the internet once to sign in. After that the app works offline too.</p><button class="gbtn main" type="button" data-g="retry">Try again</button></div>';
   else if(g.step==='login'){
     if(g.prov.google)h+='<button class="gbtn" type="button" data-g="google">'+GOOG+'Continue with Google</button>';

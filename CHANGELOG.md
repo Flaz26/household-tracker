@@ -7,6 +7,11 @@ Versions follow MAJOR.MINOR.PATCH:
 
 Every release before this one is kept on GitHub as a `backup/vX.Y.Z` branch, so the app can be rolled back.
 
+## 3.17.0
+- Your own Kinly icon, in your main colour, on the home screen and in the browser tab.
+- New opening: the two roofs fly up and the app opens behind them (tap to skip).
+- The roof icon now moves while you wait: opening the app, reading a barcode or slip, finding a recipe and the camera.
+
 ## 3.16.0
 - New name and look: the app is now called Kinly, with a new roof icon in your main colour.
 
