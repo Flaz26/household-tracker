@@ -7,6 +7,10 @@ Versions follow MAJOR.MINOR.PATCH:
 
 Every release before this one is kept on GitHub as a `backup/vX.Y.Z` branch, so the app can be rolled back.
 
+## 3.14.0
+- New: a short tutorial for anyone new to the app. It walks through Home, Chores, Shop, Money and Household, and you can skip it any time.
+- It shows once when you start or join a household. To see it again, tap “Show tutorial again” in the Household tab.
+
 ## 3.13.1
 - The barcode scanner frame is bigger, and it now reads barcodes held upright as well as sideways, so you can scan the product the normal way up.
 
