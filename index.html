@@ -324,6 +324,7 @@ textarea.ln{min-height:140px;font:13px/1.4 ui-monospace,monospace;border:1.5px s
 .spin{width:22px;height:22px;border-radius:50%;border:3px solid var(--p3);border-top-color:var(--lime);animation:sp 1s linear infinite;flex:none}
 @keyframes sp{to{transform:rotate(360deg)}}
 .code{font-variant-numeric:tabular-nums;letter-spacing:.08em}
+.tour{text-align:center}.tour h3{font-size:20px;margin:10px 0 6px}.tour p{margin:0 0 14px;line-height:1.4;overflow-wrap:anywhere}.tic{width:56px;height:56px;border-radius:50%;background:var(--lime);color:var(--lime-ink);display:grid;place-items:center;margin:0 auto}.tdots{display:flex;gap:6px;justify-content:center;margin:0 0 16px}.tdots i{width:8px;height:8px;border-radius:50%;background:var(--p3)}.tdots i.on{background:var(--pink)}
 .exitw{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.5);display:grid;place-items:center;padding:16px}.exitw[hidden]{display:none}.exitq{width:min(340px,100%);background:var(--panel);color:var(--pink);border-radius:var(--r);padding:22px 18px 18px;box-shadow:0 20px 60px rgba(0,0,0,.35);text-align:center}.exitq p{margin:0 0 18px;font-size:19px;font-weight:700}.exitb{display:flex;gap:10px;flex-wrap:wrap}.exitb .btn{flex:1 1 120px}
 #toast{position:fixed;left:50%;width:max-content;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;pointer-events:none;transition:.25s;background:var(--inv);color:var(--invt);padding:8px 8px 8px 20px;border-radius:99px;display:flex;gap:8px;align-items:center;z-index:40;max-width:calc(100vw - 24px);font-size:14px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 #toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
@@ -433,7 +434,7 @@ span.rb{display:block;flex:1;min-width:0}
 {
 /* ---------- updates: version.txt on the site names the newest version; when it differs, offer a refresh ---------- */
 try{history.scrollRestoration='manual'}catch(e){}
-const APPV='3.13.1';let updShown=false;
+const APPV='3.14.0';let updShown=false;
 async function checkUpdate(){if(updShown||location.protocol!=='https:'||!navigator.onLine||window.claude)return;
   try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();
     if(/^[0-9][0-9.\-]{3,30}$/.test(v)&&v!==APPV){updShown=true;$('upd').hidden=false}}catch(e){}}
@@ -714,6 +715,23 @@ function guideCard(){if(!writable)return'';try{if(localStorage.getItem(guideKey(
   const nx=steps.find(x=>!x[0]),more=guideAll?steps:[nx];
   return '<div class="card guide"><div class="grp">'+ic('reviews',18)+'Get started<small>'+done+' of '+steps.length+'</small></div><div class="gbar"><i style="width:'+Math.round(done/steps.length*100)+'%"></i></div><ul class="gl">'+
     more.map(([ok,t,a,c])=>'<li class="'+(ok?'ok':'')+'">'+(ok?'<span class="gk">'+CHECK+'</span><span>'+esc(t)+'</span>':'<button type="button" data-a="'+a+'"'+(c?(a==='go'?' data-v="'+c+'"':' data-c="'+c+'"'):'')+'><span class="gk"></span><span>'+esc(t)+'</span>'+ARROW+'</button>')+'</li>').join('')+'</ul><button type="button" class="glink" data-a="guideall">'+tr(guideAll?'Show less':'Show all steps')+'</button> <button type="button" class="glink" data-a="guideoff">Hide this guide</button></div>'}
+
+/* ---------- tutorial: a short walkthrough shown once to someone new ---------- */
+const tourKey=()=>'ht-tour'+(typeof NS==='string'?NS:'');
+const TOUR=[['home','Welcome to your household','A quick look around. It takes under a minute, and you can skip it any time.'],
+  ['home','Home','Your day at a glance. The Today card shows what needs doing. Switch between Days and Month to plan ahead.'],
+  ['chores','Chores','Add jobs and set them to repeat. Give each one a time: morning, afternoon or evening.'],
+  ['shopping','Shop','Add what you need and tick it off in the shop. Tap the barcode button to scan a product.'],
+  ['money','Money','Keep track of bills and spending, so nothing surprises you at month end.'],
+  ['account','Household','See who is in your household and invite more people with a code.']];
+let tourI=-1;
+function tourMaybe(){if(tourI>=0||!writable||!$('gate').hidden||helperOn())return;let done='',pend='';try{done=localStorage.getItem(tourKey());pend=localStorage.getItem('ht-tour-new')}catch(e){}
+  if(done)return;if(pend||(!ents('chores').length&&!ents('shopping').length&&!ents('staples').length))tourShow(0);else{try{localStorage.setItem(tourKey(),'1')}catch(e){}}}
+function tourShow(i){tourI=i;let w=$('tour');if(!w){w=document.createElement('div');w.id='tour';w.className='exitw';w.addEventListener('click',e=>{const a=e.target.closest('[data-t]');if(!a)return;const t=a.dataset.t;if(t==='next'){tourI<TOUR.length-1?tourShow(tourI+1):tourEnd()}else if(t==='back')tourShow(tourI-1);else tourEnd()});document.body.appendChild(w)}
+  const [k,t,d]=TOUR[i],last=i===TOUR.length-1;
+  w.hidden=false;w.innerHTML='<div class="exitq tour" role="dialog" aria-modal="true" aria-labelledby="tourt"><div class="tic">'+svg(P[k],30,2)+'</div><h3 id="tourt">'+esc(tr(t))+'</h3><p>'+esc(tr(d))+'</p><div class="tdots">'+TOUR.map((_,j)=>'<i'+(j===i?' class="on"':'')+'></i>').join('')+'</div><div class="exitb">'+(i?'<button class="btn lite" type="button" data-t="back">'+esc(tr('Back'))+'</button>':'<button class="btn lite" type="button" data-t="skip">'+esc(tr('Skip'))+'</button>')+'<button class="btn lime" type="button" data-t="next">'+esc(tr(last?'Got it':'Next'))+'</button></div>'+(i&&!last?'<button class="glink" type="button" data-t="skip" style="display:block;margin:6px auto 0">'+esc(tr('Skip'))+'</button>':'')+'</div>';
+  const b=w.querySelector('[data-t=next]');if(b)b.focus()}
+function tourEnd(){tourI=-1;const w=$('tour');if(w)w.hidden=true;try{localStorage.setItem(tourKey(),'1');localStorage.removeItem('ht-tour-new')}catch(e){}render()}
 
 /* ---------- swipe a row: right to tick it off, left to delete (with undo) ---------- */
 (function(){let st=null;const TH=90;
@@ -1779,6 +1797,7 @@ function vAccount(){
   if(SBMODE)h+='<div class="card"><p class="sub">'+ic('user')+'Your account</p><p class="empty" style="padding:0 0 10px">Signed in as '+esc(ME.email||'you')+'. Only you can see your email.</p><div class="bk"><button class="btn lite sm" type="button" data-a="signout">Sign out</button>'+(ME.isOwner?'':'<button class="btn lite sm" type="button" data-a="leave" style="color:var(--rose)">Leave household</button>')+'</div></div>';
   h+='<div class="card"><p class="sub">'+ICON[theme]+'Appearance</p>'+langSelect()+themePicker()+'<p class="sub" style="margin-top:18px">'+svg('<circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.3" fill="currentColor"/><circle cx="12" cy="7.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="10" r="1.3" fill="currentColor"/><path d="M12 21a2.5 2.5 0 0 1 0-5h2a3 3 0 0 0 3-3"/>')+'Colours</p>'+palette()+'<button class="btn lite" type="button" data-a="colors" style="width:100%">'+svg('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>')+'Customise your colours</button>'+(Object.keys(custom).length?'<button class="hintb" type="button" data-a="resetc">Reset to the original colours</button>':'')+homeIcon()+'</div>';
   h+=vMe();
+  h+='<div class="card"><p class="sub">'+ic('reviews')+'Tutorial</p><p class="empty" style="padding:0 0 10px">A quick walkthrough of the app.</p><button class="btn lite sm" type="button" data-a="tour">Show tutorial again</button></div>';
   h+=notifCard();
   h+=installCard();
   h+='<div class="card"><p class="sub">'+ic('data')+'Your data</p><p class="empty" style="padding:0">'+(db?(navigator.onLine?'Synced with your household.':'Offline. Changes sync when you reconnect.')+(outbox.length?' '+outbox.length+' waiting.':''):'Saved on this device only.')+' A backup lets you move your lists to another device or app.</p><div class="bk"><button class="btn lite sm" type="button" data-a="backup">Copy backup</button>'+(writable?'<button class="btn lite sm" type="button" data-a="restore">Restore backup</button>':'')+'<button class="btn lite sm" type="button" data-a="icsall">'+svg('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',16)+'Add all to calendar</button></div></div>';
@@ -1808,6 +1827,7 @@ function render(remote){
   $('view').firstChild.classList.toggle('view',!remote);
   hdr();if(!remote)net();
   const sf=document.querySelector('#view .seg.four'),so=sf&&sf.querySelector('.on');if(so&&sf.scrollWidth>sf.clientWidth)sf.scrollLeft=so.offsetLeft-(sf.clientWidth-so.offsetWidth)/2;
+  tourMaybe();
   const st=$('strip');if(st){if(sx!==null&&remote)st.scrollLeft=sx;else{const on=st.querySelector('.on');if(on)st.scrollLeft=on.offsetLeft-(st.clientWidth-on.offsetWidth)/2}}
 }
 function route(){const h={today:'home',me:'account',people:'account'}[location.hash.slice(1)]||location.hash.slice(1);tab=TABS.some(([k])=>k===h)?h:'home';render();scrollTo(0,0)}
@@ -1904,6 +1924,7 @@ document.addEventListener('click',e=>{
   else if(a==='mdel'){const o=S.meters[id];if(o){remove('meters',id);toast('Deleted',()=>save('meters',id,o))}}
   else if(a==='mcopy'){const o=S.meters[id];if(o&&o.token){try{navigator.clipboard.writeText(o.token.replace(/\s/g,''));toast('Token copied',null)}catch(e){}}}
   else if(a==='gometer'){seg='meters';e.preventDefault();goTab('money')}
+  else if(a==='tour')tourShow(0);
   else if(a==='guideall'){guideAll=!guideAll;render()}
   else if(a==='guideoff'){try{localStorage.setItem(guideKey(),'1')}catch(e){}render();toast('Guide hidden',null)}
   else if(a==='go'){goTab(b.dataset.v)}
@@ -2118,7 +2139,7 @@ async function afterLogin(u){setMe(u);hdr();showSplash();gs.step='loading';gs.er
   let list=(r.data||[]).filter(x=>x.households).map(x=>({...x.households,role:x.role||'member'}));
   if(gs.join&&!list.length){const j=await SBC.rpc('join_household',{invite:gs.join});clearJoin();
     if(j.error){gs.step='house';gerr('That invite code did not work. It may have expired. Ask for a new one.');return}
-    return afterLogin(u)}
+    try{localStorage.setItem('ht-tour-new','1')}catch(e){}return afterLogin(u)}
   if(gs.join){clearJoin()}
   let saved='';try{saved=localStorage.getItem('ht-hh')||''}catch(e){}
   HH=list.find(h=>h.id===saved)||list[0];
@@ -2178,7 +2199,7 @@ document.addEventListener('submit',async e=>{const f=e.target;if(!['gEmail','gCo
   if(f.id==='gJoin'){const c=f.code.value.trim().toUpperCase();if(!c){gs.busy=false;return gerr('Enter the invite code.')}
     const {error}=await SBC.rpc('join_household',{invite:c});if(error)return gerr('That invite code did not work. It may have expired. Ask for a new one.')}
   else{const {error}=await SBC.rpc('create_household',{hh_name:f.hh.value.trim()});if(error)return gerr('Could not create the household. Try again.')}
-  gs.busy=false;const {data}=await SBC.auth.getUser();afterLogin(data.user)});
+  try{localStorage.setItem('ht-tour-new','1')}catch(e){}gs.busy=false;const {data}=await SBC.auth.getUser();afterLogin(data.user)});
 
 async function start(){
   let framed=true;try{framed=window.top!==window}catch(e){}

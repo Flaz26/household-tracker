@@ -1195,5 +1195,18 @@
 "· scanned": "· kuskeniwe",
 "· ticked": "· kuthikhiwe",
 "★ Lower than usual ({0}). Looks like a special.": "★ Kuphansi kunokuvamile ({0}). Kubukeka kuyisipesheli.",
-"✓ Buying here": "✓ Ngithenga lapha"
+"✓ Buying here": "✓ Ngithenga lapha",
+"Welcome to your household": "Siyakwamukela emndenini wakho",
+"A quick look around. It takes under a minute, and you can skip it any time.": "Ukubuka okuncane. Kuthatha isikhathi esingaphansi komzuzu, futhi ungakweqa nganoma yinini.",
+"Your day at a glance. The Today card shows what needs doing. Switch between Days and Month to plan ahead.": "Usuku lwakho ngokubukeka. Ikhadi Lanamuhla libonisa okumele kwenziwe. Shintsha phakathi kwezinsuku nenyanga ukuze uhlele.",
+"Add jobs and set them to repeat. Give each one a time: morning, afternoon or evening.": "Faka imisebenzi uyisethe ukuthi iphindwe. Nikeza ngayinye isikhathi: ekuseni, emini noma kusihlwa.",
+"Add what you need and tick it off in the shop. Tap the barcode button to scan a product.": "Faka okudingayo ukuphawule esitolo. Thinta inkinobho ye-barcode ukuskena umkhiqizo.",
+"Keep track of bills and spending, so nothing surprises you at month end.": "Landelela izikweletu nokusetshenziswa kwemali, ukuze kungabikho okukumangazayo ekupheleni kwenyanga.",
+"See who is in your household and invite more people with a code.": "Bona ukuthi ubani osemndenini wakho umeme abanye ngekhodi.",
+"Skip": "Yeqa",
+"Next": "Okulandelayo",
+"Got it": "Ngiyakuzwa",
+"Tutorial": "Imfundiso",
+"A quick walkthrough of the app.": "Uhambo olufushane lwe-app.",
+"Show tutorial again": "Khombisa imfundiso futhi"
 }
