@@ -7,6 +7,12 @@ Versions follow MAJOR.MINOR.PATCH:
 
 Every release before this one is kept on GitHub as a `backup/vX.Y.Z` branch, so the app can be rolled back.
 
+## 3.4.0
+- Importing a recipe now asks what you want to do: save it as a recipe, buy the ingredients, and/or plan when to cook it (with who cooks). Pick any mix, then tap Done.
+- Every imported recipe now comes with a proper recipe guide: prep and cooking times, ingredients, what you will need, clear step-by-step method with times and tips, and serving tips.
+- New cooking mode: tap Start cooking to go one step at a time in big text, with a timer for each step that needs one (sound and vibration when it is done). The screen stays on while you cook.
+- Saved recipes and planned meals have a Recipe guide button.
+
 ## 3.3.1
 - Fixed: an installed app's home-screen icon stayed lime after changing the main colour. The app now always gives the phone the same manifest address (the one it was installed with) with the icon for your current colour, so Android can update the icon.
 
