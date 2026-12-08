@@ -7,6 +7,11 @@ Versions follow MAJOR.MINOR.PATCH:
 
 Every release before this one is kept on GitHub as a `backup/vX.Y.Z` branch, so the app can be rolled back.
 
+## 3.9.0
+- Chores can now repeat more than once a day. Pick Daily, then tick Morning, Afternoon and/or Evening, for example to feed the pets twice a day. Ticking one moves the chore on to the next time slot.
+- Weekly chores can be set to always fall on chosen days, like every Monday and Thursday.
+- New Month view on Home: see the whole month at a glance, with repeating chores shown on every day they come round. Tap a day to see what is on.
+
 ## 3.8.1
 - Fixed: the bottom bar's tabs were squashed to the left after the Me tab change; the five tabs now spread evenly and the highlight sits under the right one.
 

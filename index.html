@@ -141,6 +141,9 @@ textarea.ln{min-height:140px;font:13px/1.4 ui-monospace,monospace;border:1.5px s
 .day.tod b{text-decoration:underline 2px;text-underline-offset:4px}
 .day.on{background:var(--inv);color:var(--invt)}.day.on b{color:var(--invt)}.day.on i{background:var(--lime)}
 .day.late i{background:var(--rose)}
+.mg{padding:12px}.mgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.mh{text-align:center;font-size:12px;font-weight:600;color:var(--mute);padding:2px 0}
+.mc{border:0;background:transparent;border-radius:12px;min-height:44px;display:grid;place-items:center;align-content:center;gap:1px;padding:2px 0;color:var(--ink)}.mc b{font-size:15px}.mc i{font-style:normal;font-size:11px;font-weight:700;color:var(--lime-d)}
+.mc.tod b{text-decoration:underline 2px;text-underline-offset:3px}.mc.on{background:var(--inv);color:var(--invt)}.mc.on b{color:var(--invt)}.mc.on i{color:var(--lime)}
 .card{background:var(--card);border-radius:var(--r);padding:18px}
 .card+.card,.card+.panel,.panel+.card,.panel+.duo,.duo+.card,.card+.duo{margin-top:12px}
 .prog{background:var(--lime);color:var(--lime-ink);display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 14px}
@@ -425,7 +428,7 @@ span.rb{display:block;flex:1;min-width:0}
 {
 /* ---------- updates: version.txt on the site names the newest version; when it differs, offer a refresh ---------- */
 try{history.scrollRestoration='manual'}catch(e){}
-const APPV='3.8.1';let updShown=false;
+const APPV='3.9.0';let updShown=false;
 async function checkUpdate(){if(updShown||location.protocol!=='https:'||!navigator.onLine||window.claude)return;
   try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();
     if(/^[0-9][0-9.\-]{3,30}$/.test(v)&&v!==APPV){updShown=true;$('upd').hidden=false}}catch(e){}}
@@ -514,7 +517,7 @@ const ICON={auto:svg('<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 
 
 let SBMODE=false,SBC=null,HH=null,invCode='';
 let dWho='';
-let ME={id:null,name:'',email:null,avatarUrl:'',isOwner:false},db=null,sample=null,canImg=false,tab='home',sel=today(),seg='bills',cseg='chores',scope='mine',lastTab='',spM=today().slice(0,7),sheet=null,undo=null,tt=null,writable=true;
+let ME={id:null,name:'',email:null,avatarUrl:'',isOwner:false},db=null,sample=null,canImg=false,tab='home',sel=today(),seg='bills',cseg='chores',hview='day',cm=today().slice(0,7),scope='mine',lastTab='',spM=today().slice(0,7),sheet=null,undo=null,tt=null,writable=true;
 
 /* ---------- theme: the app's own data-mode attribute, so the viewer's theme never fights it ---------- */
 const RT=document.documentElement;let theme='auto';
@@ -573,6 +576,30 @@ const open=(c,o)=>c==='chores'?!o.done:c==='bills'?!o.paid:c==='upkeep';
 const doneOn=(c,o)=>c==='chores'?o.lastDone:c==='bills'?o.paidOn:c==='upkeep'?o.doneOn:null;
 const ents=c=>Object.entries(S[c]);
 const TIME_OK=t=>/^([01]\d|2[0-3]):[0-5]\d$/.test(String(t||'')),tOf=o=>TIME_OK(o.time)?o.time:'',byTime=(a,b)=>(tOf(a)||'99').localeCompare(tOf(b)||'99');
+const SLOTS=[['07:00','Morning'],['13:00','Afternoon'],['18:00','Evening']];
+const timesOf=o=>o.repeat==='daily'&&Array.isArray(o.times)?[...new Set(o.times.filter(TIME_OK))].sort():[];
+const wdays=o=>o.repeat==='weekly'&&Array.isArray(o.days)?[...new Set(o.days.map(Number).filter(n=>n>=0&&n<=6))].sort((a,b)=>(a||7)-(b||7)):[];
+const wdName=n=>parse(addDays('2024-01-07',n)).toLocaleDateString(LOC,{weekday:'short'});
+const repLbl=o=>{if(!o.repeat||o.repeat==='none')return'Once';const w=wdays(o),t=timesOf(o);return w.length?w.map(wdName).join(', '):t.length>1?cap(o.repeat)+' · '+t.length+'×':cap(o.repeat)};
+const nowHM=()=>{const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+/* the next time a repeating chore is due: {due,time} */
+function nextDue(o){const t=today(),late=diff(o.due)<0,base=late?t:o.due;
+  const ts=timesOf(o);
+  if(ts.length>1){const cur=late?nowHM():(o.time||'');const nx=ts.find(x=>x>cur);return nx?{due:base,time:nx}:{due:addDays(base,1),time:ts[0]}}
+  if(ts.length===1)return{due:step(base,'daily'),time:ts[0]};
+  const w=wdays(o);if(w.length){for(let i=1;i<=7;i++){const d=addDays(base,i);if(w.includes(parse(d).getDay()))return{due:d,time:o.time}}}
+  return{due:step(base,o.repeat),time:o.time}}
+/* what falls on a day, including repeats still to come */
+function occ(d,J){const t=today(),out=[];
+  for(const j of J){const o=j.o;if(!open(j.c,o))continue;
+    const rep=j.c==='chores'&&o.repeat&&o.repeat!=='none',ts=timesOf(o);
+    if(j.d===d){out.push({j,t:tOf(o),real:true});if(rep&&ts.length>1)for(const x of ts)if(x>(o.time||''))out.push({j,t:x});continue}
+    if(!rep||d<=j.d||d<=t&&j.d<t||d<t)continue;
+    const n=Math.round((parse(d)-parse(j.d))/864e5),w=wdays(o);
+    const ok=o.repeat==='daily'||o.repeat==='weekly'&&(w.length?w.includes(parse(d).getDay()):n%7===0)||o.repeat==='monthly'&&parse(d).getDate()===parse(j.d).getDate();
+    if(!ok)continue;
+    if(ts.length>1)for(const x of ts)out.push({j,t:x});else out.push({j,t:ts[0]||tOf(o)})}
+  return out.sort((a,b)=>(a.t||'99').localeCompare(b.t||'99'))}
 const jobs=()=>['chores','bills','upkeep'].flatMap(c=>ents(c).map(([id,o])=>({c,id,o,d:dueOf(c,o)})));
 const spent=m=>ents('expenses').filter(([,o])=>String(o.date).slice(0,7)===m);
 
@@ -603,7 +630,7 @@ function complete(c,id,el,force){
   if(el)el.classList.add('pop');buzz();
   if(c==='chores'){if(o.done){const hs=(o.hist||[]).slice();if(hs.length&&hs[hs.length-1].d===t)hs.pop();save(c,id,{...o,done:false,hist:hs});return}
     const hist=[...(o.hist||[]),{d:t,by:myName()||'',at:Date.now(),due:o.due||''}].slice(-100);
-    if(o.repeat&&o.repeat!=='none'){const base=diff(o.due)<0?t:o.due,nx=step(base,o.repeat);save(c,id,{...o,due:nx,lastDone:t,lastBy:myName()||'',ticked:[],hist});msg='Nice. Next: '+nice(nx)}
+    if(o.repeat&&o.repeat!=='none'){const nd=nextDue(o),nx=nd.due,no={...o,due:nx,lastDone:t,lastBy:myName()||'',ticked:[],hist};if(nd.time)no.time=nd.time;save(c,id,no);msg='Nice. Next: '+nice(nx)+(nd.time&&timesOf(o).length>1?' '+nd.time:'')}
     else{save(c,id,{...o,done:true,lastDone:t,lastBy:myName()||'',ticked:[],hist});msg='Chore done'}}
   else if(c==='shopping'){if(!o.got)addPantry(o.title,'shop');save(c,id,{...o,got:!o.got});return}
   else if(c==='bills'){if(o.paid){save(c,id,{...o,paid:false});return}
@@ -703,31 +730,40 @@ function vHome(){
   const mine=me&&scope==='mine';
   return h+vToday(mine?j=>j.c==='chores'&&(j.o.who===me||!j.o.who):null,mine)+actCard();
 }
+function monthGrid(J){const t=today(),first=cm+'-01',lead=(parse(first).getDay()+6)%7,dim=new Date(+cm.slice(0,4),+cm.slice(5,7),0).getDate();
+  let h='<div class="panel mg"><div class="mon"><button type="button" data-a="cmon" data-d="-1" aria-label="Previous month">'+svg('<path d="M15 6l-6 6 6 6"/>')+'</button><p style="font-weight:700">'+esc(monthName(cm))+'</p><button type="button" data-a="cmon" data-d="1" aria-label="Next month">'+svg('<path d="M9 6l6 6-6 6"/>')+'</button></div><div class="mgrid">';
+  for(let i=1;i<=7;i++)h+='<span class="mh">'+esc(wdName(i%7))+'</span>';
+  for(let i=0;i<lead;i++)h+='<span></span>';
+  for(let n=1;n<=dim;n++){const d=cm+'-'+String(n).padStart(2,'0'),c=occ(d,J).length+(d===t?J.filter(j=>open(j.c,j.o)&&j.d<t).length:0);
+    h+='<button type="button" class="mc'+(d===sel?' on':'')+(d===t?' tod':'')+'" data-a="mday" data-d="'+d+'" aria-label="'+esc(parse(d).toDateString())+'"><b>'+n+'</b>'+(c?'<i>'+c+'</i>':'')+'</button>'}
+  return h+'</div></div>'}
 function vToday(only,mine){
   const t=today(),J=jobs().filter(j=>!only||only(j)),isT=sel===t;
   const late=J.filter(j=>open(j.c,j.o)&&j.d<t).sort((a,b)=>a.d.localeCompare(b.d));
-  const on=J.filter(j=>open(j.c,j.o)&&j.d===sel).sort((a,b)=>byTime(a.o,b.o));
+  const on=occ(sel,J);
   const done=J.filter(j=>doneOn(j.c,j.o)===t).length,left=late.length+J.filter(j=>open(j.c,j.o)&&j.d===t).length,tot=done+left;
-  let h='<div class="strip" id="strip">';
-  for(let i=-2;i<14;i++){const d=addDays(t,i),dt=parse(d),n=J.filter(j=>open(j.c,j.o)&&j.d===d).length,l=i===0&&late.length;
+  let h='<div class="seg" role="tablist">'+[['day','Days'],['month','Month']].map(([k,l])=>'<button type="button" data-a="hview" data-s="'+k+'" class="'+(hview===k?'on':'')+'">'+l+'</button>').join('')+'</div>';
+  if(hview==='month')h+=monthGrid(J);
+  else{h+='<div class="strip" id="strip">';
+  for(let i=-2;i<14;i++){const d=addDays(t,i),dt=parse(d),n=occ(d,J).length,l=i===0&&late.length;
     h+='<button class="day'+(d===sel?' on':'')+(i===0?' tod':'')+(l?' late':'')+'" data-a="day" data-d="'+d+'" aria-label="'+esc(dt.toDateString())+'"><span>'+esc(dt.toLocaleDateString(LOC,{weekday:'short'}))+'</span><b>'+dt.getDate()+'</b>'+(n||l?'<i></i>':'')+'</button>'}
-  h+='</div>';
+  h+='</div>'}
   if(tot&&!left)h+='<div class="card prog allclear"><div><h2>All clear for today</h2><p>'+done+' job'+(done>1?'s':'')+' done. Enjoy the rest of your day.</p></div></div>';
   else if(tot){const p=Math.round(done/tot*100);h+='<div class="card prog"><div><h2>'+done+' of '+tot+' done</h2><p>'+(left===1?'One more to go today':left+' left for today')+'</p></div>'+ring(p)+'<div class="bar"><i style="width:'+p+'%"></i></div></div>'}
   h+='<section class="panel">';
   if(isT&&late.length)h+='<h3 class="late">Overdue <small>'+late.length+'</small></h3><ul class="tl">'+late.map(ev).join('')+'</ul>';
   const lbl=isT?'Today':diff(sel)===1?'Tomorrow':parse(sel).toLocaleDateString(LOC,{weekday:'long',day:'numeric',month:'short'});
   h+='<h3>'+esc(lbl)+' <span class="r"><small>'+on.length+' due</small>'+addBtn('chores')+'</span></h3>';
-  h+=on.length?'<ul class="tl">'+on.map(ev).join('')+'</ul>':'<p class="empty">'+(J.length?'Nothing '+(mine?'on you ':'')+'due '+(isT?'today':'on this day')+'.':mine?'No chores for you yet. Tap Add to create one and pick Me.':'Nothing here yet. Tap Add to create your first chore.')+'</p>';
+  h+=on.length?'<ul class="tl">'+on.map(e=>ev(e.j,e.real?undefined:e.t||'')).join('')+'</ul>':'<p class="empty">'+(J.length?'Nothing '+(mine?'on you ':'')+'due '+(isT?'today':'on this day')+'.':mine?'No chores for you yet. Tap Add to create one and pick Me.':'Nothing here yet. Tap Add to create your first chore.')+'</p>';
   h+='</section>';
   const shop=ents('shopping').filter(([,o])=>!o.got).length,m=t.slice(0,7),sp=spent(m).reduce((s,[,o])=>s+(Number(o.amount)||0),0);
   h+='<div class="duo"><a class="card mini" href="#shopping"><small>'+ic('shopping',16)+'Shopping</small><b>'+(shop?shop+' to buy':'All bought')+'</b></a><button class="card mini v" type="button" data-a="spending" style="border:0;text-align:left"><small>'+ic('spending',16)+'Spent in '+esc(parse(t).toLocaleDateString(LOC,{month:'long'}))+'</small><b>'+esc(money(sp))+'</b></button></div>';
   return h;
 }
 function ring(p){const r=26,C=2*Math.PI*r;return '<svg class="ring" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="'+r+'" fill="none" stroke="currentColor" stroke-opacity=".16" stroke-width="7"/><circle cx="32" cy="32" r="'+r+'" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+(C*(1-p/100))+'" transform="rotate(-90 32 32)"/><text x="32" y="37" text-anchor="middle" font-size="14" font-weight="800" fill="currentColor">'+p+'%</text></svg>'}
-function ev(j){const{c,id,o,d}=j,late=d<today();
-  const sub=c==='chores'?(tOf(o)?tOf(o)+' · ':'')+(o.who||'Anyone')+' · '+(o.repeat&&o.repeat!=='none'?cap(o.repeat):'Once'):c==='bills'?money(o.amount):'Every '+(o.every||6)+' months';
-  return '<li class="ev'+(late?' late':'')+'"><button class="dot" type="button" data-a="done" data-c="'+c+'" data-id="'+esc(id)+'" aria-label="Mark '+esc(o.title)+' done"'+(writable?'':' disabled')+'></button><button class="evb" type="button" data-a="edit" data-c="'+c+'" data-id="'+esc(id)+'"><b translate="no">'+esc(o.title)+'</b><small>'+esc(sub)+(late?' · '+esc(when(d)[0]):'')+'</small></button><span class="tag '+(late?'k-late':'k-'+c)+'">'+KIND[c]+'</span></li>'}
+function ev(j,pt){const{c,id,o,d}=j,late=d<today(),ro=pt!==undefined;
+  const sub=c==='chores'?(tOf(o)?tOf(o)+' · ':'')+(o.who||'Anyone')+' · '+repLbl(o):c==='bills'?money(o.amount):'Every '+(o.every||6)+' months';
+  return '<li class="ev'+(late?' late':'')+'"><button class="dot" type="button" data-a="done" data-c="'+c+'" data-id="'+esc(id)+'" aria-label="Mark '+esc(o.title)+' done"'+(writable&&!ro?'':' disabled')+'></button><button class="evb" type="button" data-a="edit" data-c="'+c+'" data-id="'+esc(id)+'"><b translate="no">'+esc(o.title)+'</b><small>'+esc(ro&&pt?pt+' · '+sub.replace(tOf(o)+' · ',''):sub)+(late?' · '+esc(when(d)[0]):'')+'</small></button><span class="tag '+(late?'k-late':'k-'+c)+'">'+KIND[c]+'</span></li>'}
 function row(c,id,o,meta,right,isDone,noTick){
   return '<li class="row'+(isDone?' done':'')+'">'+(noTick?'':'<button class="tick" type="button" data-a="done" data-c="'+c+'" data-id="'+esc(id)+'" aria-label="Mark done"'+(writable?'':' disabled')+'>'+CHECK+'</button>')+'<button class="rb" type="button" data-a="edit" data-c="'+c+'" data-id="'+esc(id)+'"'+(noTick?' style="padding-left:6px"':'')+'><b translate="no">'+esc(o.title)+'</b><small>'+meta+'</small></button>'+right+'</li>'}
 const duePill=d=>{const[w,k]=when(d);return '<span class="pill '+k+'">'+esc(w)+'</span>'};
@@ -739,7 +775,7 @@ function vChores(){
   if(cseg==='done')return h+vDone();
   const E=ents('chores'),t=today();
   if(!E.length)return h+'<div class="card"><p class="empty">No chores yet. Add the jobs that keep coming round, like bins, laundry or watering, and give each one a person.</p><button class="btn lime" data-a="add" data-c="chores" type="button">Add a chore '+ARROW+'</button></div>';
-  const meta=o=>esc((tOf(o)?tOf(o)+' · ':'')+(o.repeat&&o.repeat!=='none'?cap(o.repeat):'Once')+(o.lastDone?' · last done '+nice(o.lastDone):'')+(o.ask?' · waiting for '+o.ask.to+' to OK':'')+((o.checklist||[]).length?' · ☑ '+o.checklist.length+' to check':'')+(avgStars(o)?' · ★ '+avgStars(o):''));
+  const meta=o=>esc((tOf(o)?tOf(o)+' · ':'')+repLbl(o)+(o.lastDone?' · last done '+nice(o.lastDone):'')+(o.ask?' · waiting for '+o.ask.to+' to OK':'')+((o.checklist||[]).length?' · ☑ '+o.checklist.length+' to check':'')+(avgStars(o)?' · ★ '+avgStars(o):''));
   const now=E.filter(([,o])=>!o.done&&(!o.due||o.due<=t)),later=E.filter(([,o])=>!o.done&&o.due&&o.due>t).sort((a,b)=>String(a[1].due).localeCompare(b[1].due)||byTime(a[1],b[1])),doneT=doneToday().length;
   if(!now.length)h+='<div class="card allclear"><p class="empty" style="padding:0"><b>Nothing left for today.</b> '+(doneT?'<span>'+doneT+' done today.</span> ':'')+'<span>See finished chores under Done.</span></p></div>';
   const by={};for(const[id,o]of now)(by[o.who||'Anyone']=by[o.who||'Anyone']||[]).push([id,o]);
@@ -1291,7 +1327,10 @@ function fields(c,d){let h='';
     h+=inp('title','What',d.title,'Take out the bins')+'<label class="fl" for="f-who">Who does it</label><div class="chips">'+(me?wc(me,dot(me)+'Me'):wc('@me','<span class="cd" style="background:var(--lime);color:var(--lime-ink)">'+ic('user',13,2.6)+'</span>Me'))+ppl.map(p=>wc(p,dot(p)+esc(p))).join('')+wc('','<span class="cd any"></span>Anyone')+'</div>';
     if(d.who==='@me')h+=inp('myname','Your name, so the chore can be yours',d.myname||ME.name||'','e.g. Gerhard',' autocomplete="given-name"');
     else h+='<input class="ln" id="f-who" name="who" value="'+esc(known(d.who)?'':d.who)+'" placeholder="Or type another name" aria-label="Someone else">';
-    h+='<label class="fl">Repeats</label>'+chips('repeat',[['none','Once'],['daily','Daily'],['weekly','Weekly'],['monthly','Monthly']],d.repeat)+dateField('due',d.due,'Due')+'<label class="fl">Time</label>'+chips('time',[['','Any time'],['07:00','Morning'],['13:00','Afternoon'],['18:00','Evening']],d.time||'')+'<input class="ln" type="time" name="time" value="'+esc(d.time||'')+'" aria-label="Time of day">';
+    h+='<label class="fl">Repeats</label>'+chips('repeat',[['none','Once'],['daily','Daily'],['weekly','Weekly'],['monthly','Monthly']],d.repeat)+dateField('due',d.due,'Due');
+    if(d.repeat==='weekly')h+='<label class="fl">On these days</label><div class="chips">'+[1,2,3,4,5,6,0].map(n=>'<button type="button" class="chip'+((d.days||[]).map(Number).includes(n)?' on':'')+'" data-a="tog" data-k="days" data-v="'+n+'">'+esc(wdName(n))+'</button>').join('')+'</div>';
+    if(d.repeat==='daily')h+='<label class="fl">Times a day</label><div class="chips">'+SLOTS.map(([v,l])=>'<button type="button" class="chip'+((d.times||[]).includes(v)?' on':'')+'" data-a="tog" data-k="times" data-v="'+v+'">'+l+'</button>').join('')+'</div>';
+    if(d.repeat!=='daily'||!(d.times||[]).length)h+='<label class="fl">Time</label>'+chips('time',[['','Any time'],...SLOTS],d.time||'')+'<input class="ln" type="time" name="time" value="'+esc(d.time||'')+'" aria-label="Time of day">';
     const cl=sheet&&sheet.id&&S.chores[sheet.id]&&S.chores[sheet.id].checklist||[];if(cl.length)h+='<label class="fl">Improvement points (ticked off each time before it counts as done)</label><ul class="chkl">'+cl.map(x=>'<li><span>☑</span><p>'+esc(x.text)+'<small>from '+esc(x.by||'someone')+'</small></p>'+(canDropTip(x)?'<button type="button" data-a="tipdel" data-id="'+esc(x.id)+'" aria-label="Remove this point">×</button>':'')+'</li>').join('')+'</ul>'}
   if(c==='shopping')h+=inp('title','Item',d.title,'Milk')+inp('qty','How many',d.qty,'2 L')+'<label class="fl">Aisle</label>'+chips('cat',AISLES.map(a=>[a,a]),d.cat)+priceFields(d,sheet&&(sheet.code||(sheet.id&&S.shopping[sheet.id]&&S.shopping[sheet.id].code)))+(storeOpts().length?'<label class="fl">Buy at</label>'+chips('store',[['','Any shop'],...storeOpts().map(x=>[x,x])],d.store||''):'')+(sheet?whereBlock(sheet):'');
   if(c==='bills')h+=inp('title','What',d.title,'Electricity')+inp('amount','Amount'+(cur?' ('+esc(cur)+')':''),d.amount,'0.00',AMT)+'<label class="fl">Repeats</label>'+chips('repeat',[['monthly','Monthly'],['yearly','Yearly'],['once','Once']],d.repeat)+dateField('due',d.due,'Due');
@@ -1320,7 +1359,10 @@ function clean(c,d){const o={...d};o.title=String(o.title||'').trim();
   if(c==='bills'||c==='expenses')o.amount=Math.max(0,Math.round((Number(o.amount)||0)*100)/100);
   if(c==='expenses'){delete o.open;cleanItems(o)}
   if(c==='upkeep')o.every=Math.max(1,Math.round(Number(o.every)||6));
-  if(c==='chores'){o.who=String(o.who||'').trim();delete o.myname;if(!TIME_OK(o.time))delete o.time}
+  if(c==='chores'){o.who=String(o.who||'').trim();delete o.myname;if(!TIME_OK(o.time))delete o.time
+    const ts=timesOf(o),w=wdays(o);delete o.times;delete o.days;
+    if(ts.length){o.times=ts;if(ts.length>1)o.time=ts[0];else o.time=ts[0],delete o.times}
+    if(w.length){o.days=w;if(isDate(o.due)&&!w.includes(parse(o.due).getDay())){for(let i=1;i<=7;i++){const x=addDays(o.due,i);if(w.includes(parse(x).getDay())){o.due=x;break}}}}}
   if(c==='shopping'){delete o.price;delete o.shop;o.store=String(o.store||'').trim().slice(0,40);if(!o.store)delete o.store}
   return o}
 function submitSheet(){
@@ -1811,6 +1853,10 @@ document.addEventListener('click',e=>{
   else if(a==='theme')setTheme(b.dataset.t,true);
   else if(a==='type'){sheet={c,id:null,d:{...DEF(c),title:sheet.d.title}};drawSheet()}
   else if(a==='chip'&&sheet&&sheet.c==='rres'&&(b.dataset.k==='on'||b.dataset.k==='cookBy')){sheet[b.dataset.k]=b.dataset.v;drawSheet()}
+  else if(a==='tog'&&sheet&&sheet.d){const k=b.dataset.k,v=k==='days'?Number(b.dataset.v):b.dataset.v,l=(sheet.d[k]||[]).slice(),i=l.indexOf(v);if(i<0)l.push(v);else l.splice(i,1);sheet.d[k]=l;drawSheet()}
+  else if(a==='hview'){hview=b.dataset.s;render()}
+  else if(a==='cmon'){cm=addMonths(cm+'-01',Number(b.dataset.d)).slice(0,7);render()}
+  else if(a==='mday'){sel=b.dataset.d;render()}
   else if(a==='chip'){const k=b.dataset.k;sheet.d[k]=k==='every'?Number(b.dataset.v):b.dataset.v;drawSheet()}
   else if(a==='tickoff'){sheet.tickOff=!sheet.tickOff;drawSheet()}
   else if(a==='cancel')closeSheet();
