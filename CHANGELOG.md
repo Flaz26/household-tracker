@@ -7,6 +7,9 @@ Versions follow MAJOR.MINOR.PATCH:
 
 Every release before this one is kept on GitHub as a `backup/vX.Y.Z` branch, so the app can be rolled back.
 
+## 3.8.0
+- Simpler bottom bar: People and Account are now one tab called Me, so there are five tabs instead of six. Your household members, invite code and shops are on the Me tab, under your profile.
+
 ## 3.7.2
 - Fixed: the "Close the app?" question can now be dismissed with the Esc key on a computer.
 - Behind the scenes: removed a few leftover bits of code.

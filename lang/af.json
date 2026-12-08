@@ -589,8 +589,6 @@
 "Pick n Pay near me": "Pick n Pay naby my",
 "Pick the chore you would do instead. They get a request to accept.": "Kies die taak wat jy eerder sal doen. Hulle kry 'n versoek om te aanvaar.",
 "Pick the shops you like": "Kies die winkels waarvan jy hou",
-"Pick your shops on the People tab to see them here.": "Kies jou winkels op die Mense-oortjie om hulle hier te sien.",
-"Pick your shops on the People tab to see them here. Prices are what your household paid.": "Kies jou winkels op die Mense-oortjie om hulle hier te sien. Pryse is wat jou huishouding betaal het.",
 "Plan it for tonight": "Beplan dit vir vanaand",
 "Plan it for {0}": "Beplan dit vir {0}",
 "Plan when to cook it": "Beplan wanneer om dit te kook",
@@ -1142,5 +1140,7 @@
 "Close the app?": "Maak die app toe?",
 "No, stay": "Nee, bly",
 "Yes, close": "Ja, maak toe",
-"Press back once more to close": "Druk weer terug om toe te maak"
+"Press back once more to close": "Druk weer terug om toe te maak",
+"Pick your shops on the Me tab to see them here.": "Kies jou winkels op die Ek-oortjie om hulle hier te sien.",
+"Pick your shops on the Me tab to see them here. Prices are what your household paid.": "Kies jou winkels op die Ek-oortjie om hulle hier te sien. Pryse is wat jou huishouding betaal het."
 }
