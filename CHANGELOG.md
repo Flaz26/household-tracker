@@ -7,6 +7,10 @@ Versions follow MAJOR.MINOR.PATCH:
 
 Every release before this one is kept on GitHub as a `backup/vX.Y.Z` branch, so the app can be rolled back.
 
+## 3.7.2
+- Fixed: the "Close the app?" question can now be dismissed with the Esc key on a computer.
+- Behind the scenes: removed a few leftover bits of code.
+
 ## 3.7.1
 - Back button is more reliable: if a phone can't use the newer back handling, the app switches to the older way by itself, so back still goes to Home and then asks before closing.
 
