@@ -11,6 +11,9 @@ Every release before this one is kept on GitHub as a `backup/vX.Y.Z` branch, so 
 - Fixed: the "Close the app?" question can now be dismissed with the Esc key on a computer.
 - Behind the scenes: removed a few leftover bits of code.
 
+## 3.7.1
+- Back button is more reliable: if a phone can't use the newer back handling, the app switches to the older way by itself, so back still goes to Home and then asks before closing.
+
 ## 3.7.0
 - Tapping a saved recipe now opens an easy-to-read page: the ingredients as a list, then the method as numbered steps. Recipes saved from social media no longer show as one long line. Tap Edit to change a recipe.
 - Swipe down on any open page (recipe, chore, shopping and so on) to close it. It follows your finger and closes when you let go.
