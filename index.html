@@ -433,7 +433,7 @@ span.rb{display:block;flex:1;min-width:0}
 {
 /* ---------- updates: version.txt on the site names the newest version; when it differs, offer a refresh ---------- */
 try{history.scrollRestoration='manual'}catch(e){}
-const APPV='3.11.0';let updShown=false;
+const APPV='3.12.0';let updShown=false;
 async function checkUpdate(){if(updShown||location.protocol!=='https:'||!navigator.onLine||window.claude)return;
   try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();
     if(/^[0-9][0-9.\-]{3,30}$/.test(v)&&v!==APPV){updShown=true;$('upd').hidden=false}}catch(e){}}
@@ -1573,7 +1573,7 @@ async function onBarPhoto(file,pre){
       else sheet.note='Claude could not see a product. Type its name and it will be remembered for next time.';
     }catch(e){if(e&&e.code==='cancelled')return;if(e&&(e.code==='not_granted'||e.code==='images_unavailable'||e.code==='sampling_disabled'))canImg=false;sheet.note=sheet.code?'Type the name once; this barcode will be remembered.':'The barcode could not be read. Try again closer, in good light, or type the item.'}
   }else if(sheet.code&&/^\d{8,14}$/.test(sheet.code)&&navigator.onLine){sheet.msg='Barcode '+sheet.code+'. Looking it up…';drawSheet();
-    const r=await offLookup(sheet.code);if(!sheet)return;
+    let r=await offLookup(sheet.code);if(!r)r=await upcLookup(sheet.code);if(!sheet)return;
     if(r){sheet.d={title:r.title,qty:r.qty,cat:r.cat};sheet.stores=r.stores;sheet.note='Found in the free Open Facts product database. Check it, then add.'}else sheet.note='This product is not in the free product database yet. Type its name once: everyone in your household will get it next time.'
   }else sheet.note=sheet.code?'New barcode. Type the name once and it will be remembered for next time.':'The barcode could not be read. Try again closer, in good light, or type the item.';
   if(!sheet)return;sheet.state='result';sheet.ctl=null;drawSheet();if(!sheet.d.title){const t=$('f-title');t&&t.focus()}
@@ -1586,6 +1586,10 @@ async function offLookup(code){try{const ctl=new AbortController(),t=setTimeout(
   let p=null;try{p=await Promise.any(OFHOSTS.flatMap(h=>codes.map(c=>offOne(h,c,ctl.signal))))}catch(e){p=null}clearTimeout(t);ctl.abort();if(!p)return null;
   const tags=(p.categories_tags||[]).join(' ');const cat=/dair|milk|chees|yogh|egg/.test(tags)?'Dairy & eggs':/frozen/.test(tags)?'Frozen':/beverage|drink|water|juice|coffee|tea/.test(tags)?'Drinks':/meat|fish|seafood|poultry/.test(tags)?'Meat & fish':/bread|bakery|pastr/.test(tags)?'Bakery':/fruit|vegetable/.test(tags)?'Fruit & veg':/hygiene|cosmetic|toothpaste|shampoo|soap/.test(tags)?'Personal care':/cleaning|household|detergent/.test(tags)?'Household':'Pantry';
   return{title:[String(p.brands||'').split(',')[0].trim(),p.product_name].filter(Boolean).join(' ').slice(0,80),qty:String(p.quantity||'').slice(0,30),cat,stores:String(p.stores||'').split(',').map(x=>x.trim()).filter(Boolean).slice(0,5)}}catch(e){return null}}
+async function upcLookup(code){if(!SBMODE||!SBC)return null;try{const {data}=await SBC.functions.invoke('barcode-lookup',{body:{code}});if(!data||!data.found)return null;
+  const t=String(data.title),b=String(data.brand||'');const title=(b&&!t.toLowerCase().includes(b.toLowerCase())?b+' ':'')+t;
+  const c=String(data.category).toLowerCase(),cat=/dairy|milk|chees|yogh|egg/.test(c)?'Dairy & eggs':/frozen/.test(c)?'Frozen':/beverage|drink|water|juice|coffee|tea/.test(c)?'Drinks':/meat|fish|seafood|poultry/.test(c)?'Meat & fish':/bread|bakery/.test(c)?'Bakery':/fruit|vegetable/.test(c)?'Fruit & veg':/health|beauty|personal|toothpaste|shampoo|soap/.test(c)?'Personal care':/cleaning|household|detergent/.test(c)?'Household':'Pantry';
+  return{title:title.slice(0,80),qty:String(data.qty||'').slice(0,30),cat,stores:[]}}catch(e){return null}}
 const lineNum=l=>{const m=String(l).replace(/,(\d{2})\b/g,'.$1').match(/(\d{1,3}(?:[ ,]\d{3})*|\d+)\.\d{2}(?!\d)/g);return m?Number(m[m.length-1].replace(/[ ,]/g,'')):null};
 const TESS='https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/dist/tesseract.min.js';
 function slipCanvas(im){const w0=im.naturalWidth,h0=im.naturalHeight,s=Math.min(2.5,Math.max(1,1600/Math.min(w0,h0||w0)),3000/Math.max(w0,h0)),c=document.createElement('canvas');c.width=Math.round(w0*s);c.height=Math.round(h0*s);

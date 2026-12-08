@@ -7,6 +7,9 @@ Versions follow MAJOR.MINOR.PATCH:
 
 Every release before this one is kept on GitHub as a `backup/vX.Y.Z` branch, so the app can be rolled back.
 
+## 3.12.0
+- Scanning a barcode now tries a second free product database when the first doesn't know it. If neither does, you just type the name once, as before.
+
 ## 3.11.0
 - New Today card on Home: chores to do, things to buy and bills due this week, each one tap away from its list.
 - The shopping list now shows who added an item and who bought it, with a small coloured initial (when more than one person is in the household).
