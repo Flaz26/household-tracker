@@ -7,6 +7,9 @@ Versions follow MAJOR.MINOR.PATCH:
 
 Every release before this one is kept on GitHub as a `backup/vX.Y.Z` branch, so the app can be rolled back.
 
+## 3.13.0
+- Scanned products now remember more: brand, size, aisle, a small photo and the last price and shop. Scan it again and everything is filled in. Older saved barcodes still work.
+
 ## 3.12.0
 - Scanning a barcode now tries a second free product database when the first doesn't know it. If neither does, you just type the name once, as before.
 

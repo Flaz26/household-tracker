@@ -433,7 +433,7 @@ span.rb{display:block;flex:1;min-width:0}
 {
 /* ---------- updates: version.txt on the site names the newest version; when it differs, offer a refresh ---------- */
 try{history.scrollRestoration='manual'}catch(e){}
-const APPV='3.12.0';let updShown=false;
+const APPV='3.13.0';let updShown=false;
 async function checkUpdate(){if(updShown||location.protocol!=='https:'||!navigator.onLine||window.claude)return;
   try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();
     if(/^[0-9][0-9.\-]{3,30}$/.test(v)&&v!==APPV){updShown=true;$('upd').hidden=false}}catch(e){}}
@@ -1053,7 +1053,7 @@ function exportCsv(m){const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"'
 
 /* ---------- reading a slip: Claude (inside Claude), the household's slip reader (Gemini, signed in), or this phone ---------- */
 let slipCloud=true;
-function shrinkJpeg(im,max){const s=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*s);c.height=Math.round(im.naturalHeight*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.85).split(',')[1]}
+function shrinkJpeg(im,max,q,full){const s=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*s);c.height=Math.round(im.naturalHeight*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);return (full?c.toDataURL('image/jpeg',q||.85):c.toDataURL('image/jpeg',.85).split(',')[1])}
 async function cloudSlip(im){const {data,error}=await SBC.functions.invoke('read-slip',{body:{household_id:HH.id,image:shrinkJpeg(im,2000),today:today()}});
   if(error){let code='failed';try{const j=await error.context.json();code=j.error||code}catch(e){}throw{code}}
   if(!data||data.readable===false&&!data.total)throw{code:'unreadable'};
@@ -1347,7 +1347,7 @@ function fields(c,d){let h='';
     if(d.repeat==='daily')h+='<label class="fl">Times a day</label><div class="chips">'+SLOTS.map(([v,l])=>'<button type="button" class="chip'+((d.times||[]).includes(v)?' on':'')+'" data-a="tog" data-k="times" data-v="'+v+'">'+l+'</button>').join('')+'</div>';
     if(d.repeat!=='daily'||!(d.times||[]).length)h+='<label class="fl">Time</label>'+chips('time',[['','Any time'],...SLOTS],d.time||'')+'<input class="ln" type="time" name="time" value="'+esc(d.time||'')+'" aria-label="Time of day">';
     const cl=sheet&&sheet.id&&S.chores[sheet.id]&&S.chores[sheet.id].checklist||[];if(cl.length)h+='<label class="fl">Improvement points (ticked off each time before it counts as done)</label><ul class="chkl">'+cl.map(x=>'<li><span>☑</span><p>'+esc(x.text)+'<small>from '+esc(x.by||'someone')+'</small></p>'+(canDropTip(x)?'<button type="button" data-a="tipdel" data-id="'+esc(x.id)+'" aria-label="Remove this point">×</button>':'')+'</li>').join('')+'</ul>'}
-  if(c==='shopping')h+=inp('title','Item',d.title,'Milk')+inp('qty','How many',d.qty,'2 L')+'<label class="fl">Aisle</label>'+chips('cat',AISLES.map(a=>[a,a]),d.cat)+priceFields(d,sheet&&(sheet.code||(sheet.id&&S.shopping[sheet.id]&&S.shopping[sheet.id].code)))+(storeOpts().length?'<label class="fl">Buy at</label>'+chips('store',[['','Any shop'],...storeOpts().map(x=>[x,x])],d.store||''):'')+(sheet?whereBlock(sheet):'');
+  if(c==='shopping')h+=inp('title','Item',d.title,'Milk')+inp('qty','How many',d.qty,'2 L')+(sheet&&sheet.mode==='bar'?inp('brand','Brand (optional)',d.brand,'Clover'):'')+'<label class="fl">Aisle</label>'+chips('cat',AISLES.map(a=>[a,a]),d.cat)+priceFields(d,sheet&&(sheet.code||(sheet.id&&S.shopping[sheet.id]&&S.shopping[sheet.id].code)))+(storeOpts().length?'<label class="fl">Buy at</label>'+chips('store',[['','Any shop'],...storeOpts().map(x=>[x,x])],d.store||''):'')+(sheet?whereBlock(sheet):'');
   if(c==='bills')h+=inp('title','What',d.title,'Electricity')+inp('amount','Amount'+(cur?' ('+esc(cur)+')':''),d.amount,'0.00',AMT)+'<label class="fl">Repeats</label>'+chips('repeat',[['monthly','Monthly'],['yearly','Yearly'],['once','Once']],d.repeat)+dateField('due',d.due,'Due');
   if(c==='members')h+=inp('title','Name',d.title,'e.g. Sam')+'<label class="fl">Role</label>'+chips('role',ROLES.map(r=>[r,r]),d.role)+'<label class="fl">Colour</label><div class="chips">'+SWATCH.map(([v,n])=>'<button type="button" class="sw'+(v===d.color?' on':'')+'" style="background:'+v+'" data-a="chip" data-k="color" data-v="'+v+'" aria-label="'+n+'"></button>').join('')+'</div>';
   if(c==='members')h+=memberTools(sheet&&sheet.c==='members'?sheet.id:null,d);
@@ -1378,7 +1378,7 @@ function clean(c,d){const o={...d};o.title=String(o.title||'').trim();
     const ts=timesOf(o),w=wdays(o);delete o.times;delete o.days;
     if(ts.length){o.times=ts;if(ts.length>1)o.time=ts[0];else o.time=ts[0],delete o.times}
     if(w.length){o.days=w;if(isDate(o.due)&&!w.includes(parse(o.due).getDay())){for(let i=1;i<=7;i++){const x=addDays(o.due,i);if(w.includes(parse(x).getDay())){o.due=x;break}}}}}
-  if(c==='shopping'){delete o.price;delete o.shop;o.store=String(o.store||'').trim().slice(0,40);if(!o.store)delete o.store}
+  if(c==='shopping'){delete o.price;delete o.shop;delete o.brand;o.store=String(o.store||'').trim().slice(0,40);if(!o.store)delete o.store}
   return o}
 function submitSheet(){
   if(sheet.c==='scan')return saveScan();
@@ -1561,8 +1561,9 @@ async function onBarPhoto(file,pre){
   if(!file)return;let L;try{L=await loadImage(file)}catch(e){toast('That photo could not be opened. Try another.',null);return}
   sheet={c:'scan',mode:'bar',state:'busy',msg:'Reading the barcode…',img:L.u,d:{title:'',qty:'',cat:'Other'},code:null};drawSheet();showSheet();
   const code=pre||await decode(L.im);if(!sheet||sheet.img!==L.u)return;sheet.code=okCode(code)?code:null;
+  try{sheet.thumb=shrinkJpeg(L.im,160,.6,true)}catch(e){sheet.thumb=''}
   const known=sheet.code&&S.barcodes[sheet.code];
-  if(known){sheet.d={title:known.title,qty:known.qty||'',cat:known.cat||'Other'};const st=priceStats(priceList(sheet.code,known.title));sheet.note=st?'Scanned before. Check the price on the shelf.':'Scanned before. Add the price if you like, then add it.';sheet.state='result';drawSheet();return}
+  if(known){sheet.d={title:known.title,qty:known.qty||'',cat:known.cat||'Other',brand:known.brand||''};sheet.kimg=known.img||'';const pl=priceList(sheet.code,known.title),st=priceStats(pl);if(pl.length){sheet.d.price=String(pl[0][1].price);sheet.d.shop=pl[0][1].shop||''}sheet.note=st?'Scanned before. Check the price on the shelf.':'Scanned before. Add the price if you like, then add it.';sheet.state='result';drawSheet();return}
   if(sample&&canImg){sheet.msg=sheet.code?'Barcode '+sheet.code+'. Asking Claude what it is…':'Asking Claude to read the label…';drawSheet();
     const ctl=new AbortController();sheet.ctl=ctl;
     try{const r=await sample.json('This photo was taken in a home to add a grocery or household product to a shopping list by its barcode. '+(sheet.code?'The barcode decoded on the device is '+sheet.code+'. ':'The device could not decode the barcode; read the digits printed under it if you can. ')+
@@ -1707,7 +1708,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&cam){close
 function saveScan(){
   const s=sheet;if(s.state==='busy')return;
   if(s.mode==='bar'){const o=clean('shopping',s.d);if(!o.title){$('err').textContent='Give it a name first.';$('f-title').focus();return}
-    if(s.code)save('barcodes',s.code.replace(/[^0-9A-Za-z\-.]/g,''),{title:o.title,qty:o.qty||'',cat:o.cat,updated:Date.now()},true);
+    if(s.code)save('barcodes',s.code.replace(/[^0-9A-Za-z\-.]/g,''),{title:o.title,qty:o.qty||'',cat:o.cat,...(String(s.d.brand||'').trim()?{brand:String(s.d.brand).trim().slice(0,40)}:{}),...((s.thumb||s.kimg)?{img:s.kimg||s.thumb}:{}),updated:Date.now()},true);
     if(String(s.d.price||'').trim()&&!toPrice(s.d.price)){$('err').textContent='That price does not look right.';$('f-price').focus();return}
     const code=s.code,pr=recordPrice(code,o.title,s.d.price,s.d.shop);closeSheet();addItem(o,code,pr);return}
   const o=clean('expenses',s.d);if(!o.title)o.title='Shop';
