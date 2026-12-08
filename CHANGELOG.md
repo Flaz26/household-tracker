@@ -1,4 +1,4 @@
-# Household Tracker – what's new
+# Kinly – what's new
 
 Versions follow MAJOR.MINOR.PATCH:
 - **Major** (2.0.0): big new features, redesigns, or changes that aren't backward-compatible.
@@ -6,6 +6,9 @@ Versions follow MAJOR.MINOR.PATCH:
 - **Patch** (1.2.1): bug fixes and hotfixes.
 
 Every release before this one is kept on GitHub as a `backup/vX.Y.Z` branch, so the app can be rolled back.
+
+## 3.16.0
+- New name and look: the app is now called Kinly, with a new roof icon in your main colour.
 
 ## 3.15.4
 - Tutorial: the whole invite card is now lit up (code and buttons included), the highlight on the first and last tabs stays inside the screen, and the bottom-tab highlight is now a neat rounded pill around just that tab’s icon and name.

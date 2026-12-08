@@ -1,5 +1,5 @@
 /* Offline support: keeps the app shell, font and barcode library so the app opens without signal. */
-const CACHE = 'household-v41';
+const CACHE = 'household-v42';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
@@ -41,7 +41,7 @@ self.addEventListener('fetch', e => {
 self.addEventListener('push', e => {
   let d = {};
   try { d = e.data ? e.data.json() : {}; } catch (x) { d = { body: e.data && e.data.text() }; }
-  e.waitUntil(self.registration.showNotification(d.title || 'Household Tracker', {
+  e.waitUntil(self.registration.showNotification(d.title || 'Kinly', {
     body: d.body || 'Something changed in your household.', icon: 'icon-192.png', tag: d.tag || 'hh', renotify: true, data: { url: './#home' }
   }));
 });

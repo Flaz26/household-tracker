@@ -3,8 +3,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" id="tc" content="#f1f1ef">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="application-name" content="Household"><meta name="format-detection" content="telephone=no">
-<title>Household Tracker</title>
+<meta name="application-name" content="Kinly"><meta name="format-detection" content="telephone=no">
+<title>Kinly</title>
 <script>try{var R=document.documentElement,t=localStorage.getItem('ht-theme');if(t==='light'||t==='dark')R.setAttribute('data-mode',t);
 var c=JSON.parse(localStorage.getItem('ht-colors')||'{}').accent;if(/^#[0-9a-f]{6}$/i.test(c||'')){var L=[1,3,5].map(function(i){var v=parseInt(c.slice(i,i+2),16)/255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)}),l=.2126*L[0]+.7152*L[1]+.0722*L[2];R.style.setProperty('--lime',c);R.style.setProperty('--lime-ink',l>.18?'#111111':'#ffffff')}}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -409,7 +409,7 @@ span.rb{display:block;flex:1;min-width:0}
 @media(max-width:375px){.tb a{font-size:11px}}
 </style></head><body>
 <div id="splash" role="status" aria-label="Loading"><div class="sp-in"><div class="sp-logo"><span class="sp-ring"></span><span class="sp-ring r2"></span><svg viewBox="2 2.5 20 20" width="58" height="58" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path class="sp-house" pathLength="1" d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/><path class="sp-door" pathLength="1" d="M9 21v-6h6v6"/></svg></div>
-<p class="sp-name" translate="no">Household <b>Tracker</b></p><p class="sp-hh" id="sp-hh"></p><div class="sp-dots" aria-hidden="true"><i></i><i></i><i></i></div></div></div>
+<p class="sp-name" translate="no">Kin<b>ly</b></p><p class="sp-hh" id="sp-hh"></p><div class="sp-dots" aria-hidden="true"><i></i><i></i><i></i></div></div></div>
 <script>try{var h=JSON.parse(localStorage.getItem('ht-hhinfo')||'null'),n=((h&&h.name)||localStorage.getItem('ht-hhname')||'').trim().replace(/^the\s+/i,'').replace(/\s+(household|family|home|house)$/i,'');if(n&&!/^(our household|household|my household|our)$/i.test(n))document.getElementById('sp-hh').textContent='The '+n+' household'}catch(e){}</script>
 <div class="app">
   <header class="hd" id="hd"><div class="hrow"><p class="hello" id="hello">Hello</p><div class="hbtns"><button type="button" class="ib bell" id="bellBtn" data-a="activity" aria-label="Household activity"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="bdg" id="bellN" hidden></span></button><button type="button" class="ib" id="modeBtn" data-a="cycle"></button><a class="meb" href="#account" id="meBtn" aria-label="Your account"></a></div></div><h1 id="hhTitle">Your <b>Household</b></h1></header>
@@ -434,7 +434,7 @@ span.rb{display:block;flex:1;min-width:0}
 {
 /* ---------- updates: version.txt on the site names the newest version; when it differs, offer a refresh ---------- */
 try{history.scrollRestoration='manual'}catch(e){}
-const APPV='3.15.4';let updShown=false;
+const APPV='3.16.0';let updShown=false;
 async function checkUpdate(){if(updShown||location.protocol!=='https:'||!navigator.onLine||window.claude)return;
   try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();
     if(/^[0-9][0-9.\-]{3,30}$/.test(v)&&v!==APPV){updShown=true;$('upd').hidden=false}}catch(e){}}
@@ -1018,8 +1018,8 @@ function memberTools(id,d){if(!SBMODE||!ME.isOwner||!id)return'';const o=S.membe
     (sheet.hcode?'<div class="invite"><b>'+esc(sheet.hcode)+'</b><small style="color:var(--mute)">for '+esc(o.title)+' only · valid 14 days · works once</small></div><button type="button" class="btn lite sm" data-a="hinvshare">Share the code</button>':'<button type="button" class="btn lite sm" data-a="hinv">Make a helper invite code</button>')+'</div>';
   const r=ROLEMAP&&ROLEMAP[o.uid];return '<p class="hintp" style="margin-top:12px">'+(r==='helper'?'Has a helper account: only their jobs and the shopping list. Pick another role above to give full access.':'On the app with full access. Pick Helper above to limit them to their jobs and the shopping list.')+'</p>'}
 async function helperInvite(){if(!SBC||!sheet||!sheet.id)return;const {data,error}=await SBC.rpc('new_helper_invite',{h:HH.id,mid:sheet.id});if(error)return toast('Could not make a code. Save the person first, then try again online.',null);sheet.hcode=data;drawSheet()}
-async function shareHelperCode(){const c=sheet&&sheet.hcode,o=sheet&&S.members[sheet.id];if(!c)return;const url=location.origin+location.pathname+'#join='+c,txt=(o?o.title+', here':'Here')+' is your Household Tracker sign-in: '+url+' (code '+c+')';
-  try{if(navigator.share){await navigator.share({title:'Household Tracker',text:txt});return}}catch(e){if(e&&e.name==='AbortError')return}
+async function shareHelperCode(){const c=sheet&&sheet.hcode,o=sheet&&S.members[sheet.id];if(!c)return;const url=location.origin+location.pathname+'#join='+c,txt=(o?o.title+', here':'Here')+' is your Kinly sign-in: '+url+' (code '+c+')';
+  try{if(navigator.share){await navigator.share({title:'Kinly',text:txt});return}}catch(e){if(e&&e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(txt);toast('Copied. Send it to '+(o?o.title:'them'),null)}catch(e){toast('Code: '+c,null)}}
 async function syncRole(o){if(!SBMODE||!SBC||!ME.isOwner||!o||!o.uid||o.uid===ME.id||!ROLEMAP)return;const want=o.role==='Helper'?'helper':'member';if((ROLEMAP[o.uid]||'member')===want)return;
   const {error}=await SBC.rpc('set_member_role',{h:HH.id,member:o.uid,new_role:want});if(error){toast('Could not change their access. Try again online.',null);return}ROLEMAP[o.uid]=want;toast(want==='helper'?o.title+' now has a helper account':o.title+' now has full access',null)}
@@ -1338,14 +1338,14 @@ async function delPhoto(p){const id=sheet&&sheet.back,o=id&&S.upkeep[id];if(!o)r
 /* ---------- calendar: Google Calendar link per item, or a calendar file for any other calendar ---------- */
 const ymd=x=>String(x).replace(/-/g,'');
 function calInfo(c,id){const o=S[c][id];if(!o)return null;
-  if(c==='chores'){if(!o.due)return null;const rr={daily:'DAILY',weekly:'WEEKLY',monthly:'MONTHLY'}[o.repeat];return{t:(o.who?o.who+': ':'')+o.title,d:o.due,tm:tOf(o),rr,det:'Chore in Household Tracker'}}
-  if(c==='bills'){if(!o.due)return null;const rr={monthly:'MONTHLY',yearly:'YEARLY'}[o.repeat];return{t:'Pay '+o.title+(Number(o.amount)?' ('+money(o.amount)+')':''),d:o.due,rr,det:'Bill in Household Tracker'}}
-  if(c==='upkeep'){const ev=Math.max(1,Number(o.every)||6),d=o.last?addMonths(o.last,ev):today();return{t:o.title,d,rr:'MONTHLY;INTERVAL='+ev,det:'Home upkeep in Household Tracker'}}}
+  if(c==='chores'){if(!o.due)return null;const rr={daily:'DAILY',weekly:'WEEKLY',monthly:'MONTHLY'}[o.repeat];return{t:(o.who?o.who+': ':'')+o.title,d:o.due,tm:tOf(o),rr,det:'Chore in Kinly'}}
+  if(c==='bills'){if(!o.due)return null;const rr={monthly:'MONTHLY',yearly:'YEARLY'}[o.repeat];return{t:'Pay '+o.title+(Number(o.amount)?' ('+money(o.amount)+')':''),d:o.due,rr,det:'Bill in Kinly'}}
+  if(c==='upkeep'){const ev=Math.max(1,Number(o.every)||6),d=o.last?addMonths(o.last,ev):today();return{t:o.title,d,rr:'MONTHLY;INTERVAL='+ev,det:'Home upkeep in Kinly'}}}
 const tEnd=x=>{const[h,m]=x.tm.split(':').map(Number),e=new Date(parse(x.d).getTime());e.setHours(h+1,m);return ymd(fmt(e))+'T'+String(e.getHours()).padStart(2,'0')+String(e.getMinutes()).padStart(2,'0')+'00'},tStart=x=>ymd(x.d)+'T'+x.tm.replace(':','')+'00';
 function gcalUrl(x){const end=fmt(new Date(parse(x.d).getTime()+864e5));return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(x.t)+'&dates='+(x.tm?tStart(x)+'/'+tEnd(x):ymd(x.d)+'/'+ymd(end))+'&details='+encodeURIComponent(x.det)+(x.rr?'&recur='+encodeURIComponent('RRULE:FREQ='+x.rr):'')}
 const icsEsc=t=>String(t).replace(/[\;,]/g,m=>'\\'+m).replace(/\n/g,'\\n');
 function icsFor(list){const st=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
-  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Household Tracker//EN','CALSCALE:GREGORIAN',...list.flatMap(([k,x])=>['BEGIN:VEVENT','UID:'+k+'@household-tracker','DTSTAMP:'+st,...(x.tm?['DTSTART:'+tStart(x),'DTEND:'+tEnd(x)]:['DTSTART;VALUE=DATE:'+ymd(x.d),'DTEND;VALUE=DATE:'+ymd(fmt(new Date(parse(x.d).getTime()+864e5)))]),'SUMMARY:'+icsEsc(x.t),'DESCRIPTION:'+icsEsc(x.det),...(x.rr?['RRULE:FREQ='+x.rr]:[]),'END:VEVENT']),'END:VCALENDAR'].join('\r\n')}
+  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Kinly//EN','CALSCALE:GREGORIAN',...list.flatMap(([k,x])=>['BEGIN:VEVENT','UID:'+k+'@household-tracker','DTSTAMP:'+st,...(x.tm?['DTSTART:'+tStart(x),'DTEND:'+tEnd(x)]:['DTSTART;VALUE=DATE:'+ymd(x.d),'DTEND;VALUE=DATE:'+ymd(fmt(new Date(parse(x.d).getTime()+864e5)))]),'SUMMARY:'+icsEsc(x.t),'DESCRIPTION:'+icsEsc(x.det),...(x.rr?['RRULE:FREQ='+x.rr]:[]),'END:VEVENT']),'END:VCALENDAR'].join('\r\n')}
 function dlIcs(name,list){const u=URL.createObjectURL(new Blob([icsFor(list)],{type:'text/calendar'})),a=document.createElement('a');a.href=u;a.download=name+'.ics';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(u);a.remove()},2000)}
 function calBlock(c,id){const x=calInfo(c,id);if(!x)return'';return '<div class="calb"><span>'+svg('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',18)+'Add to calendar</span><a class="chip sm" target="_blank" rel="noopener noreferrer" href="'+esc(gcalUrl(x))+'">Google</a><button type="button" class="chip sm" data-a="icsone">Other (file)</button></div>'}
 function exportAll(){const me=myName(),L=[];for(const c of['bills','upkeep','chores'])for(const[id]of ents(c)){const o=S[c][id];if(c==='chores'&&(o.done||(me&&o.who&&o.who!==me)))continue;if(c==='bills'&&o.paid)continue;const x=calInfo(c,id);if(x)L.push([c+'-'+id,x])}
@@ -1515,7 +1515,7 @@ function onActivity(m){const ids=Object.keys(m);if(!seenAct){seenAct=new Set(ids
   if(fresh.some(o=>/^renamed the household/.test(o.text)))refreshHH();
   if(!fresh.length)return;const o=fresh[fresh.length-1],msg=o.who+' '+o.text+(fresh.length>1?' (+'+(fresh.length-1)+' more)':'');
   if(sheet&&sheet.c==='activity'){drawSheet();markRead()}else toast(msg,null);
-  if(document.hidden&&!pushIsOn()&&'Notification' in window&&Notification.permission==='granted')navigator.serviceWorker&&navigator.serviceWorker.ready.then(r=>r.showNotification('Household Tracker',{body:msg,tag:'hh-act',icon:'icon-192.png'})).catch(()=>{})}
+  if(document.hidden&&!pushIsOn()&&'Notification' in window&&Notification.permission==='granted')navigator.serviceWorker&&navigator.serviceWorker.ready.then(r=>r.showNotification('Kinly',{body:msg,tag:'hh-act',icon:'icon-192.png'})).catch(()=>{})}
 const ago=t=>{const m=Math.round((Date.now()-t)/60000);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':nice(new Date(t).toISOString().slice(0,10))};
 function actRows(L,r){return '<ul class="acts-l">'+L.map(([,o])=>{const mem=ents('members').find(([,x])=>x.title===o.who),col=mem&&mem[1].color||'#3a3a3a';
   return '<li class="'+((o.at||0)>r&&!mineAct(o)?'new':'')+'"><span class="av" style="background:'+esc(col)+';color:'+inkOn(col)+'">'+esc(String(o.who||'?').slice(0,1).toUpperCase())+'</span><p>'+esc((mineAct(o)?'You':o.who)+' '+o.text)+'<small>'+esc(ago(o.at||0))+'</small></p></li>'}).join('')+'</ul>'}
@@ -1536,7 +1536,7 @@ function notifCard(){let t,btn='';
   if(!SBMODE)t='Notifications work in the signed-in app (flaz26.github.io/household-tracker).';
   else if(!canPush())t=isIOS()&&!isApp()?'On iPhone, first add the app to your Home Screen (Share, then Add to Home Screen), then open it from there to turn notifications on.':'This browser cannot show notifications. Open the app in Chrome, or install it.';
   else if(pushIsOn()){t='On for this phone. You get a notification when someone else adds, buys, finishes or pays something.';btn='<button type="button" class="btn lite sm" data-a="pushtest">Send me a test</button><button type="button" class="btn lite sm" data-a="pushoff">Turn off</button>'}
-  else if(Notification.permission==='denied')t='Notifications are blocked for this app. Allow them in your phone settings (Apps, then Chrome or Household Tracker, then Notifications), then come back here.';
+  else if(Notification.permission==='denied')t='Notifications are blocked for this app. Allow them in your phone settings (Apps, then Chrome or Kinly, then Notifications), then come back here.';
   else{t='Get a notification when someone in your household adds, buys, finishes or pays something, even when the app is closed.';btn='<button type="button" class="btn lime" data-a="pushon">'+svg('<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',18)+'Turn on notifications</button>'}
   return '<div class="card"><p class="sub">'+svg('<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',18)+'Notifications</p><p class="empty" style="padding:0 0 '+(btn?'12px':'0')+'">'+esc(t)+'</p>'+(btn?'<div class="chips">'+btn+'</div>':'')+'</div>'}
 async function pushOnFn(){if(!SBMODE||!SBC||!HH||!canPush())return;
@@ -1544,11 +1544,11 @@ async function pushOnFn(){if(!SBMODE||!SBC||!HH||!canPush())return;
     const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(VAPID)});
     const j=sub.toJSON(),r=await SBC.from('push_subs').upsert({endpoint:j.endpoint,household_id:HH.id,user_id:ME.id,p256dh:j.keys.p256dh,auth:j.keys.auth},{onConflict:'endpoint'});if(r.error)throw r.error;
     localStorage.setItem(pushKey(),'1');toast('Notifications are on',null);if(sheet&&sheet.c==='activity')drawSheet();
-    reg.showNotification('Household Tracker',{body:'Notifications are on. You will hear what your household is up to.',icon:'icon-192.png',tag:'hh-test'})}
+    reg.showNotification('Kinly',{body:'Notifications are on. You will hear what your household is up to.',icon:'icon-192.png',tag:'hh-test'})}
   catch(e){toast(navigator.onLine?'Notifications could not be turned on. Try again.':'Connect to the internet to turn on notifications.',null)}render()}
 async function unsubPush(){try{if(!canPush())return;const reg=await navigator.serviceWorker.getRegistration();const sub=reg&&await reg.pushManager.getSubscription();if(sub){if(SBC)await SBC.from('push_subs').delete().eq('endpoint',sub.endpoint);await sub.unsubscribe()}}catch(e){}try{localStorage.removeItem(pushKey())}catch(e){}}
 async function pushOffFn(){await unsubPush();toast('Notifications are off',null);render()}
-async function pushTest(){try{const reg=await navigator.serviceWorker.ready;await reg.showNotification('Household Tracker',{body:'This is how household updates will look.',icon:'icon-192.png',tag:'hh-test'})}catch(e){toast('The test could not be shown',null)}}
+async function pushTest(){try{const reg=await navigator.serviceWorker.ready;await reg.showNotification('Kinly',{body:'This is how household updates will look.',icon:'icon-192.png',tag:'hh-test'})}catch(e){toast('The test could not be shown',null)}}
 
 /* ---------- price memory: every price the household records, per product (barcode, or name) ---------- */
 const normT=t=>String(t||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
@@ -2178,8 +2178,8 @@ async function sendCode(email){gs.email=email;gerr('',true);
   if(error){gs.busy=false;gerr(/rate|seconds/i.test(error.message)?'Too many emails just now. Wait a minute and try again.':/not authori[sz]ed|invalid/i.test(error.message)?'This email address can’t receive codes yet. Check it, or ask the owner to finish the email setup.':/sending|smtp|unexpected/i.test(error.message)?'The app’s email service is not working right now, so no code could be sent. Please try again later.':'Could not send the email. Check the address and your connection.');return}
   gs.step='code';gs.sentAt=Date.now();gerr('')}
 async function newInvite(){if(!SBC)return toast('Connect to the internet first',null);const {data,error}=await SBC.rpc('new_invite',{h:HH.id});if(error)return toast('Could not make a code. Try again.',null);invCode=data;render();toast('New invite code ready',null)}
-async function copyInvite(){const url=location.origin+location.pathname+'#join='+invCode,txt='Join our household on Household Tracker: '+url+' (invite code '+invCode+')';
-  try{if(navigator.share){await navigator.share({title:'Household Tracker',text:txt});return}}catch(e){if(e&&e.name==='AbortError')return}
+async function copyInvite(){const url=location.origin+location.pathname+'#join='+invCode,txt='Join our household on Kinly: '+url+' (invite code '+invCode+')';
+  try{if(navigator.share){await navigator.share({title:'Kinly',text:txt});return}}catch(e){if(e&&e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(txt);toast('Invite link copied',null)}catch(e){toast('Code: '+invCode,null)}}
 async function signOut(){await unsubPush();try{for(const k of Object.keys(localStorage))if(/^ht-(cache|outbox|hh|hhinfo|sbme|me)/.test(k))localStorage.removeItem(k)}catch(e){}
   try{SBC&&await SBC.auth.signOut()}catch(e){}location.replace(location.pathname)}
