@@ -7,6 +7,9 @@ Versions follow MAJOR.MINOR.PATCH:
 
 Every release before this one is kept on GitHub as a `backup/vX.Y.Z` branch, so the app can be rolled back.
 
+## 3.8.1
+- Fixed: the bottom bar's tabs were squashed to the left after the Me tab change; the five tabs now spread evenly and the highlight sits under the right one.
+
 ## 3.8.0
 - Simpler bottom bar: People and Account are now one tab called Me, so there are five tabs instead of six. Your household members, invite code and shops are on the Me tab, under your profile.
 
