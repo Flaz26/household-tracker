@@ -434,7 +434,7 @@ span.rb{display:block;flex:1;min-width:0}
 {
 /* ---------- updates: version.txt on the site names the newest version; when it differs, offer a refresh ---------- */
 try{history.scrollRestoration='manual'}catch(e){}
-const APPV='3.15.2';let updShown=false;
+const APPV='3.15.3';let updShown=false;
 async function checkUpdate(){if(updShown||location.protocol!=='https:'||!navigator.onLine||window.claude)return;
   try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();
     if(/^[0-9][0-9.\-]{3,30}$/.test(v)&&v!==APPV){updShown=true;$('upd').hidden=false}}catch(e){}}
@@ -734,15 +734,17 @@ function tourShow(i){if(tourI<0)tourFrom=tab;tourI=i;let w=$('tour');
   const [k,sel,t,d]=TOUR[i],last=i===TOUR.length-1;w.hidden=false;
   w.querySelector('.tn').textContent=(i+1)+'/'+TOUR.length;w.querySelector('h3').textContent=tr(t);w.querySelector('p').textContent=tr(d);
   const sk=w.querySelector('[data-t=skip]');sk.textContent=tr('Skip');sk.hidden=last;w.querySelector('[data-t=next]').textContent=tr(last?'Got it':'Next');
-  if(tab!==k)goTab(k);setTimeout(()=>{if(tourI!==i)return;const el=tourEl(1);if(el&&el.scrollIntoView)el.scrollIntoView({block:'nearest'});tourPos();const n=w.querySelector('[data-t=next]');n.focus({preventScroll:true})},180)}
+  if(tab!==k)goTab(k);setTimeout(()=>{if(tourI!==i)return;const el=tourEl(1);if(el&&el.scrollIntoView)el.scrollIntoView({block:'nearest'});tourPos();const n=w.querySelector('[data-t=next]');n.focus({preventScroll:true})},180);setTimeout(()=>{if(tourI===i)tourPos()},750)}
 function tourEl(x){if(tourI<0)return null;const [k,sel]=TOUR[tourI];if(!x)return k&&tourI>0?document.querySelector('#tabs a[data-v='+k+']'):null;
   if(sel)for(const q of sel.split(',')){let e=document.querySelector(q);if(e&&q==='[data-a=invnew]')e=e.closest('.card')||e;if(e&&e.getClientRects().length)return e}return null}
-function tourBox(el,vw,vh,pad){const r=el.getBoundingClientRect(),x=Math.max(4,r.left-pad),y=Math.max(4,r.top-pad);return{x,y,w:Math.min(vw-8,r.width+pad*2),h:Math.min(vh-8,r.height+pad*2)}}
-function hole(w,c,e){const r=w.querySelector('.'+c);if(!r)return;if(e){r.setAttribute('x',e.x);r.setAttribute('y',e.y);r.setAttribute('width',e.w);r.setAttribute('height',e.h)}else{r.setAttribute('width',0);r.setAttribute('height',0)}}
+function tourBox(el,vw,vh,pad,tab){let r=el.getBoundingClientRect(),L=r.left,T=r.top,R=r.right,B=r.bottom,rad=parseFloat(getComputedStyle(el).borderTopLeftRadius)||12;
+  if(tab){const bub=$('bub'),tb=$('tabbar');if(bub&&tb&&bub.offsetHeight>=50){const bw=bub.offsetWidth,cx=(L+R)/2,bt=tb.getBoundingClientRect().top+(parseFloat(getComputedStyle(bub).top)||0);L=Math.min(L,cx-bw/2);R=Math.max(R,cx+bw/2);T=Math.min(T,bt)}rad=24}
+  const x=Math.max(2,L-pad),y=Math.max(2,T-pad),w=Math.min(vw-4,R-L+pad*2),h=Math.min(vh-4,B-T+pad*2);return{x,y,w,h,rx:Math.min(rad+pad,h/2,w/2)}}
+function hole(w,c,e){const r=w.querySelector('.'+c);if(!r)return;if(e){r.setAttribute('x',e.x);r.setAttribute('y',e.y);r.setAttribute('width',e.w);r.setAttribute('height',e.h);r.setAttribute('rx',e.rx)}else{r.setAttribute('width',0);r.setAttribute('height',0)}}
 function tourPos(){if(tourI<0||tourRaf)return;tourRaf=requestAnimationFrame(()=>{tourRaf=0;const w=$('tour');if(!w||w.hidden)return;const sp=w.querySelector('.tspot'),sx=w.querySelector('.tspot.x'),cap=w.querySelector('.tcap'),ar=cap.querySelector('.tarr'),el=tourEl(),el2=tourEl(1),vw=innerWidth,vh=innerHeight;
-  cap.style.width=Math.min(320,vw-24)+'px';const ch=cap.offsetHeight,cw=cap.offsetWidth,put=(e,o)=>{o.style.cssText=e?'left:'+e.x+'px;top:'+e.y+'px;width:'+e.w+'px;height:'+e.h+'px':'display:none'};
+  cap.style.width=Math.min(320,vw-24)+'px';const ch=cap.offsetHeight,cw=cap.offsetWidth,put=(e,o)=>{o.style.cssText=e?'left:'+e.x+'px;top:'+e.y+'px;width:'+e.w+'px;height:'+e.h+'px;border-radius:'+e.rx+'px':'display:none'};
   if(!el){sp.style.cssText='left:50%;top:50%;width:0;height:0';put(null,sx);hole(w,'h1',null);hole(w,'h2',null);cap.style.left=(vw-cw)/2+'px';cap.style.top=Math.max(12,(vh-ch)/2)+'px';ar.hidden=true;return}
-  const m=tourBox(el,vw,vh,6),e2=el2&&el2!==el?tourBox(el2,vw,vh,8):null;if(e2)e2.h=Math.min(e2.h,150);put(m,sp);put(e2,sx);hole(w,'h1',m);hole(w,'h2',e2);
+  const m=tourBox(el,vw,vh,3,1),e2=el2&&el2!==el?tourBox(el2,vw,vh,3):null;if(e2)e2.h=Math.min(e2.h,150);put(m,sp);put(e2,sx);hole(w,'h1',m);hole(w,'h2',e2);
   let ty=Math.max(8,m.y-ch-16);const hit=e2&&ty<e2.y+e2.h&&ty+ch>e2.y;let up=false;if(hit){ty=Math.max(8,Math.min(vh-ch-8,e2.y<vh/2?m.y-ch-16:8));if(ty+ch>m.y-8)ty=Math.max(8,m.y-ch-16);}
   ty=Math.min(ty,vh-ch-8);const cx=Math.max(12,Math.min(vw-cw-12,m.x+m.w/2-cw/2));cap.style.left=cx+'px';cap.style.top=ty+'px';
   ar.hidden=ty+ch>m.y-2?true:false;ar.className='tarr dn';ar.style.left=Math.max(18,Math.min(cw-18,m.x+m.w/2-cx))+'px'})}

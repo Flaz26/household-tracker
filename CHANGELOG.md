@@ -7,6 +7,9 @@ Versions follow MAJOR.MINOR.PATCH:
 
 Every release before this one is kept on GitHub as a `backup/vX.Y.Z` branch, so the app can be rolled back.
 
+## 3.15.3
+- The tutorial spotlight now hugs the button or tab it explains, including the raised round icon on the bottom bar.
+
 ## 3.15.2
 - Fixed the tutorial spotlight: the part being explained now shows at full brightness instead of dimmed.
 
