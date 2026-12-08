@@ -7,6 +7,14 @@ Versions follow MAJOR.MINOR.PATCH:
 
 Every release before this one is kept on GitHub as a `backup/vX.Y.Z` branch, so the app can be rolled back.
 
+## 3.10.0
+- The last tab is now called Household (it holds your people, invite code and shops).
+- Clear, Sign out and Leave household now ask in the app itself, and say what you lose. Clearing the house list is in red.
+- Home now shows just your next step to get started. Tap "Show all steps" to see the rest.
+- Easier to read and tap: smallest text is bigger, buttons are easier to hit, and typing no longer zooms the screen on iPhones.
+- Ticking something off is quicker and snappier.
+- Clearer wording when the app is only saving on this phone.
+
 ## 3.9.0
 - Chores can now repeat more than once a day. Pick Daily, then tick Morning, Afternoon and/or Evening, for example to feed the pets twice a day. Ticking one moves the chore on to the next time slot.
 - Weekly chores can be set to always fall on chosen days, like every Monday and Thursday.
