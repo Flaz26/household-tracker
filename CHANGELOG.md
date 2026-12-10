@@ -7,6 +7,9 @@ Versions follow MAJOR.MINOR.PATCH:
 
 Every release before this one is kept on GitHub as a `backup/vX.Y.Z` branch, so the app can be rolled back.
 
+## 3.21.1
+- Tidier buttons after a barcode scan: Add to list and Add to pantry are full-width buttons, with a small Retake below.
+
 ## 3.21.0
 - After scanning a barcode you can choose Add to list or Add to pantry.
 - Fixed adding things in the Pantry: the keyboard's Go/Enter key now adds them too.
