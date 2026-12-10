@@ -7,8 +7,11 @@ Versions follow MAJOR.MINOR.PATCH:
 
 Every release before this one is kept on GitHub as a `backup/vX.Y.Z` branch, so the app can be rolled back.
 
+## 3.20.0
+- New Pantry tab in the bottom bar: everything you have at home in one place. Type to add, or tap Scan barcode.
+
 ## 3.19.0
-- Scan a barcode straight into "In the house": open it from Recipe help on the Shop tab and tap Scan barcode.
+- Scan a barcode straight into "In the house".
 
 ## 3.18.3
 - Overdue chores can be ticked off again. They were stuck on the Home screen.
