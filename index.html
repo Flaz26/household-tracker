@@ -237,12 +237,12 @@ textarea.ln{min-height:140px;font:13px/1.4 ui-monospace,monospace;border:1.5px s
 .hint button{border:0;background:none;color:var(--ink);font-weight:700;text-decoration:underline;padding:6px 2px;font-size:13px}
 @property --ni{syntax:'<number>';inherits:true;initial-value:0}
 .tabbar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,560px);z-index:5;transition:--ni .55s cubic-bezier(.5,0,.15,1)}
-.tb{background:var(--card);border-radius:28px 28px 0 0;height:calc(76px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);display:grid;grid-template-columns:repeat(5,1fr);align-items:center;
--webkit-mask:radial-gradient(circle 38px at calc(var(--ni) * 100% / 5 + 100% / 10) 0,#0000 37px,#000 38px);mask:radial-gradient(circle 38px at calc(var(--ni) * 100% / 5 + 100% / 10) 0,#0000 37px,#000 38px);box-shadow:0 -8px 30px rgba(0,0,0,.06)}
+.tb{background:var(--card);border-radius:28px 28px 0 0;height:calc(76px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);display:grid;grid-template-columns:repeat(6,1fr);align-items:center;
+-webkit-mask:radial-gradient(circle 38px at calc(var(--ni) * 100% / 6 + 100% / 12) 0,#0000 37px,#000 38px);mask:radial-gradient(circle 38px at calc(var(--ni) * 100% / 6 + 100% / 12) 0,#0000 37px,#000 38px);box-shadow:0 -8px 30px rgba(0,0,0,.06)}
 .tb a{display:grid;justify-items:center;gap:3px;font-size:11px;font-weight:600;color:var(--mute);text-decoration:none;min-height:60px;align-content:end;padding-bottom:6px}
 .tb a svg{transition:opacity .2s,transform .4s cubic-bezier(.3,1.3,.5,1)}
 .tb a.on{color:var(--ink);font-weight:800}.tb a.on svg{opacity:0;transform:translateY(-22px) scale(.5)}
-.bub{position:absolute;top:-24px;left:calc(var(--ni) * 100% / 5 + 100% / 10);width:54px;height:54px;margin-left:-27px;border-radius:50%;background:var(--lime);color:var(--lime-ink);display:grid;place-items:center;box-shadow:0 3px 8px color-mix(in srgb,var(--lime) 30%,transparent);pointer-events:none}
+.bub{position:absolute;top:-24px;left:calc(var(--ni) * 100% / 6 + 100% / 12);width:54px;height:54px;margin-left:-27px;border-radius:50%;background:var(--lime);color:var(--lime-ink);display:grid;place-items:center;box-shadow:0 3px 8px color-mix(in srgb,var(--lime) 30%,transparent);pointer-events:none}
 .bub.go{animation:blob .55s cubic-bezier(.5,0,.15,1)}
 @keyframes blob{35%{transform:scale(1.2,.8)}70%{transform:scale(.94,1.07)}}
 .bub svg{animation:morph .5s cubic-bezier(.3,1.5,.5,1) both}
@@ -372,16 +372,16 @@ button,.tb a,.chip,.day{-webkit-user-select:none;user-select:none;-webkit-touch-
   .tabbar{--row:76px}
   .app{max-width:1180px;padding:32px 40px 48px 144px}
   .tabbar{left:0;top:0;bottom:0;transform:none;width:104px}
-  .tb{height:100%;padding:0;border-radius:0 32px 32px 0;grid-template-columns:1fr;grid-template-rows:repeat(5,var(--row));align-content:center;-webkit-mask:none;mask:none;box-shadow:8px 0 30px rgba(0,0,0,.05)}
+  .tb{height:100%;padding:0;border-radius:0 32px 32px 0;grid-template-columns:1fr;grid-template-rows:repeat(6,var(--row));align-content:center;-webkit-mask:none;mask:none;box-shadow:8px 0 30px rgba(0,0,0,.05)}
   .tb a{min-height:var(--row);align-content:center;padding:0;gap:8px;font-size:13px;position:relative;z-index:1}
   .tb a.on svg{opacity:1;transform:none}
-  .bub{left:20px;margin-left:0;top:calc(50% - var(--row) * 2.5 + var(--ni) * var(--row) + var(--row) / 2 - 30px);width:64px;height:36px;border-radius:18px;box-shadow:none;z-index:0}
+  .bub{left:20px;margin-left:0;top:calc(50% - var(--row) * 3 + var(--ni) * var(--row) + var(--row) / 2 - 30px);width:64px;height:36px;border-radius:18px;box-shadow:none;z-index:0}
   .bub svg{display:none}
   .tb a.on{color:var(--lime-ink)}:root .tb a.on{color:var(--ink)}.tb a.on svg{color:var(--lime-ink)}
   
   #toast{bottom:40px;left:calc(50% + 52px)}
 }
-@media(orientation:landscape) and (max-height:520px) and (min-width:600px){.tabbar{--row:max(48px,calc((100dvh - 24px) / 5))}.tb a{gap:4px;font-size:13px}.bub{top:calc(50% - var(--row) * 2.5 + var(--ni) * var(--row) + var(--row) / 2 - 26px)}.app{padding:16px 24px 32px 128px}}
+@media(orientation:landscape) and (max-height:520px) and (min-width:600px){.tabbar{--row:max(48px,calc((100dvh - 24px) / 6))}.tb a{gap:4px;font-size:13px}.bub{top:calc(50% - var(--row) * 3 + var(--ni) * var(--row) + var(--row) / 2 - 26px)}.app{padding:16px 24px 32px 128px}}
 @media(min-width:720px){#view>div>.seg{max-width:520px}.sheet{padding-top:26px}}
 @media(min-width:1400px){.app{max-width:1500px}#view>div{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .wkn{display:flex;align-items:center;gap:10px;margin:0 0 12px}.wkn b{flex:1;text-align:center;font-size:17px}.wkn small{display:block;font-size:13px;font-weight:500;color:var(--mute)}
@@ -406,7 +406,7 @@ span.rb{display:block;flex:1;min-width:0}
 .glang{margin-top:18px}.glang .lng{margin:0}
 
 /* 3.1.0: six tabs, labels that never spill, a shadow in the main colour, and buttons whose text wraps instead of overflowing */
-.tb a{font-size:11px;padding-left:2px;padding-right:2px}
+.tb a{font-size:11px;padding-left:2px;padding-right:2px}@media(max-width:420px){.tb a{font-size:9.5px;letter-spacing:-.2px;padding-left:0;padding-right:0}}
 .tb a .tl{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tabbar{--navsh:light-dark(color-mix(in srgb,color-mix(in srgb,var(--lime),#000 50%) 45%,transparent),color-mix(in srgb,var(--lime) 35%,transparent));filter:drop-shadow(0 -1px 5px var(--navsh))}
 .tb{box-shadow:none}
@@ -525,12 +525,12 @@ if(TRX)trStart();
 const CHECK=svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>',16,3.2),ARROW=svg('<path d="M5 12h14M13 6l6 6-6 6"/>');
 const IBAR=svg('<path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2M8 8v8M11 8v8M14 8v8M17 8v8"/>',22,2);
 const ISLIP=svg('<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/>',22,2);
-const P={done:'<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16.5 9.5"/>',trash:'<path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5"/>',account:'<circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="10" r="3.2"/><path d="M6.3 18.6a6.5 6.5 0 0 1 11.4 0"/>',reviews:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',chores:'<path d="M4 7l2 2 4-4M4 16l2 2 4-4M14 7h6M14 16h6"/>',shopping:'<path d="M5 8h14l-1.2 11a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',money:'<rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10.5h18M16 15h2"/><path d="M6 6l9-3 1.5 3"/>',people:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/>',
+const P={pantry:'<path d="M8 3h8v3H8zM6.5 6h11a1.5 1.5 0 0 1 1.5 1.5V19a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V7.5A1.5 1.5 0 0 1 6.5 6zM5 12h14"/>',done:'<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16.5 9.5"/>',trash:'<path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5"/>',account:'<circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="10" r="3.2"/><path d="M6.3 18.6a6.5 6.5 0 0 1 11.4 0"/>',reviews:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',chores:'<path d="M4 7l2 2 4-4M4 16l2 2 4-4M14 7h6M14 16h6"/>',shopping:'<path d="M5 8h14l-1.2 11a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',money:'<rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10.5h18M16 15h2"/><path d="M6 6l9-3 1.5 3"/>',people:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/>',
   bills:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/>',spending:'<path d="M4 20V11M10 20V5M16 20v-6M22 20H2"/>',upkeep:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L4 16.8V20h3.2l5.3-5.3a4 4 0 0 0 5.2-5.4l-2.5 2.5-2.3-.6-.6-2.3z"/>',
   user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',addp:'<circle cx="10" cy="8" r="4"/><path d="M3 21a7 7 0 0 1 14 0M19 7v6M16 10h6"/>',share:'<path d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/>',data:'<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
   sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',cash:'<circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6v2M12 16v2"/>',link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'};
 const ic=(k,w,sw)=>svg(P[k],w||18,sw||2.1);
-const TABS=[['home','Home'],['chores','Chores'],['shopping','Shop'],['money','Money'],['account','Household']];
+const TABS=[['home','Home'],['chores','Chores'],['shopping','Shop'],['pantry','Pantry'],['money','Money'],['account','Household']];
 document.getElementById('tabs').innerHTML=TABS.map(([k,l])=>'<a href="#'+k+'" data-v="'+k+'">'+svg(P[k],24,1.8)+'<span class="tl">'+l+'</span></a>').join('');
 const ICON={auto:svg('<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>'),light:svg('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'),dark:svg('<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>')};
 
@@ -1155,11 +1155,13 @@ function cookCard(){const n=ents('pantry').length;
   return '<div class="card cook"><div class="grp">'+svg(IPOT,18)+'Recipe help</div><div class="scan" style="margin:0"><button class="btn lime" type="button" data-a="rimport">'+svg('<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>',18)+'Import a recipe</button><button class="btn vio" type="button" data-a="ideas">'+svg('<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',18)+'What can I cook?</button></div>'+
     '<button type="button" class="hhn pan" data-a="pantry"><b><small>In the house</small>'+(n?n+' thing'+(n>1?'s':''):'Nothing listed yet')+'</b><span class="glink">'+(n?'See and edit':'Add what you have')+'</span></button></div>'}
 /* the house list */
-function drawPantry(){const L=ents('pantry').sort((a,b)=>String(a[1].title).localeCompare(b[1].title));
-  $('sheet').innerHTML='<div class="grab"></div><h2>In the <b>house</b></h2><p class="fl" style="margin-top:0">What you have at home, so recipes know what to buy. Things you tick off on the shopping list and groceries from scanned slips are added by themselves.</p><div class="tipadd"><input class="ln" id="f-pt" name="pt" maxlength="60" placeholder="e.g. Rice, eggs, chicken" value="'+esc(sheet.d.pt||'')+'" autocomplete="off"><button type="button" class="btn lite sm" data-a="pantryadd">Add</button></div><button type="button" class="btn vio" data-a="scanpan" style="margin-top:10px">'+IBAR+'Scan barcode</button>'+
+function pantryBody(tabv){const L=ents('pantry').sort((a,b)=>String(a[1].title).localeCompare(b[1].title));
+  return (tabv?'<h2>In the <b>house</b></h2>':'<div class="grab"></div><h2>In the <b>house</b></h2>')+'<p class="fl" style="margin-top:0">What you have at home, so recipes know what to buy. Things you tick off on the shopping list and groceries from scanned slips are added by themselves.</p><div class="tipadd"><input class="ln" id="f-pt" name="pt" maxlength="60" placeholder="e.g. Rice, eggs, chicken" value="'+esc(tabv?'':sheet.d.pt||'')+'" autocomplete="off"><button type="button" class="btn lite sm" data-a="pantryadd">Add</button></div><button type="button" class="btn vio" data-a="scanpan" style="margin-top:10px">'+IBAR+'Scan barcode</button>'+
     (L.length?'<ul class="chkl">'+L.map(([id,o])=>'<li><span>✓</span><p>'+esc(o.title)+(o.qty?' · '+esc(o.qty):'')+'<small>'+(o.src==='shop'?'bought':o.src==='slip'?'from a slip':o.src==='scan'?'scanned':'added')+' '+esc(nice(new Date(o.at||Date.now()).toISOString().slice(0,10)))+'</small></p><button type="button" data-a="pantrydel" data-id="'+esc(id)+'" aria-label="'+esc(o.title)+' is used up">×</button></li>').join('')+'</ul><button type="button" class="glink" data-a="pantryclear" style="margin-top:10px">Clear the whole list</button>':'<p class="empty">Nothing yet. Type a few things, separated by commas.</p>')+
-    '<div class="acts"><button type="button" class="btn" data-a="cancel">Done</button></div>'}
-function pantryAdd(txt){const parts=String(txt||'').split(/,|\n/).map(x=>x.trim()).filter(Boolean);for(const x of parts)addPantry(x,'manual');sheet.d.pt='';drawSheet();if(parts.length)toast('Added '+parts.length,null)}
+    (tabv?'':'<div class="acts"><button type="button" class="btn" data-a="cancel">Done</button></div>')}
+function drawPantry(){$('sheet').innerHTML=pantryBody()}
+const pRedraw=()=>sheet&&sheet.c==='pantry'?drawSheet():render();
+function pantryAdd(txt){const parts=String(txt||'').split(/,|\n/).map(x=>x.trim()).filter(Boolean);for(const x of parts)addPantry(x,'manual');if(sheet&&sheet.d)sheet.d.pt='';pRedraw();if(parts.length)toast('Added '+parts.length,null)}
 /* import a recipe */
 function openImport(){if(!aiMode())return aiOff();sheet={c:'rimport',d:{url:'',text:''},step:'form'};drawSheet();showSheet()}
 function drawImport(){const s=sheet;if(s.step==='busy'){$('sheet').innerHTML='<div class="grab"></div><h2>Reading the <b>recipe</b></h2><div class="shot"><div style="flex:1"><b>Finding the ingredients…</b><small>This takes a few seconds.</small></div>'+KL('sm')+'</div><div class="acts"><button type="button" class="btn lite" data-a="cancel">Cancel</button></div>';return}
@@ -1761,7 +1763,7 @@ let panScan=0;
 function saveScan(){
   const s=sheet;if(s.state==='busy')return;
   if(s.mode==='bar'){const o=clean('shopping',s.d);if(!o.title){$('err').textContent='Give it a name first.';$('f-title').focus();return}
-    if(panScan){if(s.code)save('barcodes',s.code.replace(/[^0-9A-Za-z\-.]/g,''),{title:o.title,qty:o.qty||'',cat:o.cat,updated:Date.now()},true);addPantry(o.title,'scan',o.qty);closeSheet();sheet={c:'pantry',d:{}};drawSheet();showSheet();toast('Added '+o.title,null);return}
+    if(panScan){if(s.code)save('barcodes',s.code.replace(/[^0-9A-Za-z\-.]/g,''),{title:o.title,qty:o.qty||'',cat:o.cat,updated:Date.now()},true);addPantry(o.title,'scan',o.qty);closeSheet();if(tab!=='pantry'){sheet={c:'pantry',d:{}};drawSheet();showSheet()}else render();toast('Added '+o.title,null);return}
     if(s.code)save('barcodes',s.code.replace(/[^0-9A-Za-z\-.]/g,''),{title:o.title,qty:o.qty||'',cat:o.cat,...(String(s.d.brand||'').trim()?{brand:String(s.d.brand).trim().slice(0,40)}:{}),...((s.thumb||s.kimg)?{img:s.kimg||s.thumb}:{}),updated:Date.now()},true);
     if(String(s.d.price||'').trim()&&!toPrice(s.d.price)){$('err').textContent='That price does not look right.';$('f-price').focus();return}
     const code=s.code,pr=recordPrice(code,o.title,s.d.price,s.d.shop);closeSheet();addItem(o,code,pr);return}
@@ -1857,7 +1859,7 @@ function render(remote){
   const sx=$('strip')?$('strip').scrollLeft:null;
   const HP=helperOn();document.body.classList.toggle('helper',!!HP);
   if(HP){$('view').innerHTML='<div class="view">'+vHelper(HP)+'</div>';$('view').firstChild.classList.toggle('view',!remote);hdr();if(!remote)net();return}
-  $('view').innerHTML='<div class="view">'+(tab==='home'?vHome():tab==='chores'?vChores():tab==='shopping'?vShop():tab==='account'?vAccount():vMoney())+'</div>';
+  $('view').innerHTML='<div class="view">'+(tab==='home'?vHome():tab==='chores'?vChores():tab==='shopping'?vShop():tab==='pantry'?'<div class="card">'+pantryBody(1)+'</div>':tab==='account'?vAccount():vMoney())+'</div>';
   $('view').firstChild.classList.toggle('view',!remote);
   hdr();if(!remote)net();
   const sf=document.querySelector('#view .seg.four'),so=sf&&sf.querySelector('.on');if(so&&sf.scrollWidth>sf.clientWidth)sf.scrollLeft=so.offsetLeft-(sf.clientWidth-so.offsetWidth)/2;
@@ -1871,9 +1873,9 @@ document.addEventListener('click',e=>{
   if(a==='done')complete(c,id,b);
   else if(a==='sseg'){sseg=b.dataset.s;render()}
   else if(a==='pantry'){if(sheet&&sheet.c==='ideas'){sheet={c:'pantry',d:{}};drawSheet()}else{sheet={c:'pantry',d:{}};drawSheet();showSheet()}}
-  else if(a==='pantryadd')pantryAdd(sheet&&sheet.d.pt);
-  else if(a==='pantrydel'){const o=S.pantry[id];remove('pantry',id);drawSheet();toast(o.title+' removed',()=>{save('pantry',id,o,true);if(sheet&&sheet.c==='pantry')drawSheet()})}
-  else if(a==='pantryclear'){ask('Clear everything listed in the house? This cannot be undone.','Yes, clear it',()=>{bulk=true;try{for(const[i]of ents('pantry'))remove('pantry',i)}finally{bulk=false}drawSheet()})}
+  else if(a==='pantryadd')pantryAdd($('f-pt').value);
+  else if(a==='pantrydel'){const o=S.pantry[id];remove('pantry',id);pRedraw();toast(o.title+' removed',()=>{save('pantry',id,o,true);pRedraw()})}
+  else if(a==='pantryclear'){ask('Clear everything listed in the house? This cannot be undone.','Yes, clear it',()=>{bulk=true;try{for(const[i]of ents('pantry'))remove('pantry',i)}finally{bulk=false}pRedraw()})}
   else if(a==='rimport')openImport();
   else if(a==='rimg')pick('picRecipe');
   else if(a==='ideas')openIdeas();
