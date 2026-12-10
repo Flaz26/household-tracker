@@ -237,12 +237,12 @@ textarea.ln{min-height:140px;font:13px/1.4 ui-monospace,monospace;border:1.5px s
 .hint button{border:0;background:none;color:var(--ink);font-weight:700;text-decoration:underline;padding:6px 2px;font-size:13px}
 @property --ni{syntax:'<number>';inherits:true;initial-value:0}
 .tabbar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,560px);z-index:5;transition:--ni .55s cubic-bezier(.5,0,.15,1)}
-.tb{background:var(--card);border-radius:28px 28px 0 0;height:calc(76px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);display:grid;grid-template-columns:repeat(6,1fr);align-items:center;
--webkit-mask:radial-gradient(circle 38px at calc(var(--ni) * 100% / 6 + 100% / 12) 0,#0000 37px,#000 38px);mask:radial-gradient(circle 38px at calc(var(--ni) * 100% / 6 + 100% / 12) 0,#0000 37px,#000 38px);box-shadow:0 -8px 30px rgba(0,0,0,.06)}
+.tb{background:var(--card);border-radius:28px 28px 0 0;height:calc(76px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);display:grid;grid-template-columns:repeat(5,1fr);align-items:center;
+-webkit-mask:radial-gradient(circle 38px at calc(var(--ni) * 100% / 5 + 100% / 10) 0,#0000 37px,#000 38px);mask:radial-gradient(circle 38px at calc(var(--ni) * 100% / 5 + 100% / 10) 0,#0000 37px,#000 38px);box-shadow:0 -8px 30px rgba(0,0,0,.06)}
 .tb a{display:grid;justify-items:center;gap:3px;font-size:11px;font-weight:600;color:var(--mute);text-decoration:none;min-height:60px;align-content:end;padding-bottom:6px}
 .tb a svg{transition:opacity .2s,transform .4s cubic-bezier(.3,1.3,.5,1)}
 .tb a.on{color:var(--ink);font-weight:800}.tb a.on svg{opacity:0;transform:translateY(-22px) scale(.5)}
-.bub{position:absolute;top:-24px;left:calc(var(--ni) * 100% / 6 + 100% / 12);width:54px;height:54px;margin-left:-27px;border-radius:50%;background:var(--lime);color:var(--lime-ink);display:grid;place-items:center;box-shadow:0 3px 8px color-mix(in srgb,var(--lime) 30%,transparent);pointer-events:none}
+.bub{position:absolute;top:-24px;left:calc(var(--ni) * 100% / 5 + 100% / 10);width:54px;height:54px;margin-left:-27px;border-radius:50%;background:var(--lime);color:var(--lime-ink);display:grid;place-items:center;box-shadow:0 3px 8px color-mix(in srgb,var(--lime) 30%,transparent);pointer-events:none}
 .bub.go{animation:blob .55s cubic-bezier(.5,0,.15,1)}
 @keyframes blob{35%{transform:scale(1.2,.8)}70%{transform:scale(.94,1.07)}}
 .bub svg{animation:morph .5s cubic-bezier(.3,1.5,.5,1) both}
@@ -372,16 +372,16 @@ button,.tb a,.chip,.day{-webkit-user-select:none;user-select:none;-webkit-touch-
   .tabbar{--row:76px}
   .app{max-width:1180px;padding:32px 40px 48px 144px}
   .tabbar{left:0;top:0;bottom:0;transform:none;width:104px}
-  .tb{height:100%;padding:0;border-radius:0 32px 32px 0;grid-template-columns:1fr;grid-template-rows:repeat(6,var(--row));align-content:center;-webkit-mask:none;mask:none;box-shadow:8px 0 30px rgba(0,0,0,.05)}
+  .tb{height:100%;padding:0;border-radius:0 32px 32px 0;grid-template-columns:1fr;grid-template-rows:repeat(5,var(--row));align-content:center;-webkit-mask:none;mask:none;box-shadow:8px 0 30px rgba(0,0,0,.05)}
   .tb a{min-height:var(--row);align-content:center;padding:0;gap:8px;font-size:13px;position:relative;z-index:1}
   .tb a.on svg{opacity:1;transform:none}
-  .bub{left:20px;margin-left:0;top:calc(50% - var(--row) * 3 + var(--ni) * var(--row) + var(--row) / 2 - 30px);width:64px;height:36px;border-radius:18px;box-shadow:none;z-index:0}
+  .bub{left:20px;margin-left:0;top:calc(50% - var(--row) * 2.5 + var(--ni) * var(--row) + var(--row) / 2 - 30px);width:64px;height:36px;border-radius:18px;box-shadow:none;z-index:0}
   .bub svg{display:none}
   .tb a.on{color:var(--lime-ink)}:root .tb a.on{color:var(--ink)}.tb a.on svg{color:var(--lime-ink)}
   
   #toast{bottom:40px;left:calc(50% + 52px)}
 }
-@media(orientation:landscape) and (max-height:520px) and (min-width:600px){.tabbar{--row:max(48px,calc((100dvh - 24px) / 6))}.tb a{gap:4px;font-size:13px}.bub{top:calc(50% - var(--row) * 3 + var(--ni) * var(--row) + var(--row) / 2 - 26px)}.app{padding:16px 24px 32px 128px}}
+@media(orientation:landscape) and (max-height:520px) and (min-width:600px){.tabbar{--row:max(48px,calc((100dvh - 24px) / 5))}.tb a{gap:4px;font-size:13px}.bub{top:calc(50% - var(--row) * 2.5 + var(--ni) * var(--row) + var(--row) / 2 - 26px)}.app{padding:16px 24px 32px 128px}}
 @media(min-width:720px){#view>div>.seg{max-width:520px}.sheet{padding-top:26px}}
 @media(min-width:1400px){.app{max-width:1500px}#view>div{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .wkn{display:flex;align-items:center;gap:10px;margin:0 0 12px}.wkn b{flex:1;text-align:center;font-size:17px}.wkn small{display:block;font-size:13px;font-weight:500;color:var(--mute)}
@@ -406,7 +406,7 @@ span.rb{display:block;flex:1;min-width:0}
 .glang{margin-top:18px}.glang .lng{margin:0}
 
 /* 3.1.0: six tabs, labels that never spill, a shadow in the main colour, and buttons whose text wraps instead of overflowing */
-.tb a{font-size:11px;padding-left:2px;padding-right:2px}@media(max-width:420px){.tb a{font-size:9.5px;letter-spacing:-.2px;padding-left:0;padding-right:0}}
+.tb a{font-size:11px;padding-left:2px;padding-right:2px}
 .tb a .tl{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tabbar{--navsh:light-dark(color-mix(in srgb,color-mix(in srgb,var(--lime),#000 50%) 45%,transparent),color-mix(in srgb,var(--lime) 35%,transparent));filter:drop-shadow(0 -1px 5px var(--navsh))}
 .tb{box-shadow:none}
@@ -447,7 +447,7 @@ span.rb{display:block;flex:1;min-width:0}
 {
 /* ---------- updates: version.txt on the site names the newest version; when it differs, offer a refresh ---------- */
 try{history.scrollRestoration='manual'}catch(e){}
-const APPV='3.20.0';let updShown=false;
+const APPV='3.20.1';let updShown=false;
 async function checkUpdate(){if(updShown||location.protocol!=='https:'||!navigator.onLine||window.claude)return;
   try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();
     if(/^[0-9][0-9.\-]{3,30}$/.test(v)&&v!==APPV){updShown=true;$('upd').hidden=false}}catch(e){}}
@@ -530,7 +530,7 @@ const P={pantry:'<path d="M8 3h8v3H8zM6.5 6h11a1.5 1.5 0 0 1 1.5 1.5V19a2 2 0 0 
   user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',addp:'<circle cx="10" cy="8" r="4"/><path d="M3 21a7 7 0 0 1 14 0M19 7v6M16 10h6"/>',share:'<path d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/>',data:'<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
   sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',cash:'<circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6v2M12 16v2"/>',link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'};
 const ic=(k,w,sw)=>svg(P[k],w||18,sw||2.1);
-const TABS=[['home','Home'],['chores','Chores'],['shopping','Shop'],['pantry','Pantry'],['money','Money'],['account','Household']];
+const TABS=[['home','Home'],['chores','Chores'],['shopping','Food'],['money','Money'],['account','Household']];
 document.getElementById('tabs').innerHTML=TABS.map(([k,l])=>'<a href="#'+k+'" data-v="'+k+'">'+svg(P[k],24,1.8)+'<span class="tl">'+l+'</span></a>').join('');
 const ICON={auto:svg('<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>'),light:svg('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'),dark:svg('<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>')};
 
@@ -734,7 +734,7 @@ const tourKey=()=>'ht-tour-seen';
 const TOUR=[['home',0,'Welcome to your household','A quick look around. It takes under a minute, and you can skip it any time.'],
   ['home','.todayc,.guide,#view .ttl','Home','Your day at a glance. The Today card shows what needs doing. Switch between Days and Month to plan ahead.'],
   ['chores','#view .addb,#view .card','Chores','Add jobs and set them to repeat. Give each one a time: morning, afternoon or evening.'],
-  ['shopping','[data-a=scanbar]','Shop','Add what you need and tick it off in the shop. Tap the barcode button to scan a product.'],
+  ['shopping','[data-a=scanbar]','Food','Add what you need and tick it off in the shop. Tap the barcode button to scan a product.'],
   ['money','#view .seg','Money','Keep track of bills and spending, so nothing surprises you at month end.'],
   ['account','[data-a=invnew],[data-a=claim]','Household','See who is in your household and invite more people with a code.']];
 let tourI=-1,tourFrom='home',tourRaf=0;
@@ -879,7 +879,8 @@ function drawHist(){const s=sheet,o=S.chores[s.id];if(!o){closeSheet();return}co
   $('sheet').innerHTML=h}
 function vShop(){
   const E=ents('shopping'),got=E.filter(([,o])=>o.got).length;
-  const sg='<div class="seg" role="tablist">'+[['list','List',ic('shopping',16)],['meals','Meals',svg(IPOT,16)]].map(([k,l,i])=>'<button type="button" data-a="sseg" data-s="'+k+'" class="'+(sseg===k?'on':'')+'">'+i+l+'</button>').join('')+'</div>';
+  const sg='<div class="seg" role="tablist">'+[['list','List',ic('shopping',16)],['meals','Meals',svg(IPOT,16)],['pantry','Pantry',svg(P.pantry,16)]].map(([k,l,i])=>'<button type="button" data-a="sseg" data-s="'+k+'" class="'+(sseg===k?'on':'')+'">'+i+l+'</button>').join('')+'</div>';
+  if(sseg==='pantry')return '<div class="ttl"><h2>In the <b>house</b></h2></div>'+sg+'<div class="card">'+pantryBody(1)+'</div>';
   if(sseg==='meals')return '<div class="ttl"><h2>Meal <b>plan</b></h2></div>'+sg+vMeals();
   let h='<div class="ttl"><h2>Shopping <b>list</b></h2><span class="ttla">'+(got&&writable?'<button class="btn lite sm" type="button" data-a="clear">Clear '+got+' ticked</button>':'')+addBtn('shopping')+'</span></div>'+sg;
   if(writable){h+='<div class="scan"><button class="btn lime" type="button" data-a="scanbar">'+IBAR+'Scan barcode</button><button class="btn vio" type="button" data-a="scanslip">'+ISLIP+'Scan slip</button></div>';
@@ -1156,7 +1157,7 @@ function cookCard(){const n=ents('pantry').length;
     '<button type="button" class="hhn pan" data-a="pantry"><b><small>In the house</small>'+(n?n+' thing'+(n>1?'s':''):'Nothing listed yet')+'</b><span class="glink">'+(n?'See and edit':'Add what you have')+'</span></button></div>'}
 /* the house list */
 function pantryBody(tabv){const L=ents('pantry').sort((a,b)=>String(a[1].title).localeCompare(b[1].title));
-  return (tabv?'<h2>In the <b>house</b></h2>':'<div class="grab"></div><h2>In the <b>house</b></h2>')+'<p class="fl" style="margin-top:0">What you have at home, so recipes know what to buy. Things you tick off on the shopping list and groceries from scanned slips are added by themselves.</p><div class="tipadd"><input class="ln" id="f-pt" name="pt" maxlength="60" placeholder="e.g. Rice, eggs, chicken" value="'+esc(tabv?'':sheet.d.pt||'')+'" autocomplete="off"><button type="button" class="btn lite sm" data-a="pantryadd">Add</button></div><button type="button" class="btn vio" data-a="scanpan" style="margin-top:10px">'+IBAR+'Scan barcode</button>'+
+  return (tabv?'':'<div class="grab"></div><h2>In the <b>house</b></h2>')+'<p class="fl" style="margin-top:0">What you have at home, so recipes know what to buy. Things you tick off on the shopping list and groceries from scanned slips are added by themselves.</p><div class="tipadd"><input class="ln" id="f-pt" name="pt" maxlength="60" placeholder="e.g. Rice, eggs, chicken" value="'+esc(tabv?'':sheet.d.pt||'')+'" autocomplete="off"><button type="button" class="btn lite sm" data-a="pantryadd">Add</button></div><button type="button" class="btn vio" data-a="scanpan" style="margin-top:10px">'+IBAR+'Scan barcode</button>'+
     (L.length?'<ul class="chkl">'+L.map(([id,o])=>'<li><span>✓</span><p>'+esc(o.title)+(o.qty?' · '+esc(o.qty):'')+'<small>'+(o.src==='shop'?'bought':o.src==='slip'?'from a slip':o.src==='scan'?'scanned':'added')+' '+esc(nice(new Date(o.at||Date.now()).toISOString().slice(0,10)))+'</small></p><button type="button" data-a="pantrydel" data-id="'+esc(id)+'" aria-label="'+esc(o.title)+' is used up">×</button></li>').join('')+'</ul><button type="button" class="glink" data-a="pantryclear" style="margin-top:10px">Clear the whole list</button>':'<p class="empty">Nothing yet. Type a few things, separated by commas.</p>')+
     (tabv?'':'<div class="acts"><button type="button" class="btn" data-a="cancel">Done</button></div>')}
 function drawPantry(){$('sheet').innerHTML=pantryBody()}
@@ -1763,7 +1764,7 @@ let panScan=0;
 function saveScan(){
   const s=sheet;if(s.state==='busy')return;
   if(s.mode==='bar'){const o=clean('shopping',s.d);if(!o.title){$('err').textContent='Give it a name first.';$('f-title').focus();return}
-    if(panScan){if(s.code)save('barcodes',s.code.replace(/[^0-9A-Za-z\-.]/g,''),{title:o.title,qty:o.qty||'',cat:o.cat,updated:Date.now()},true);addPantry(o.title,'scan',o.qty);closeSheet();if(tab!=='pantry'){sheet={c:'pantry',d:{}};drawSheet();showSheet()}else render();toast('Added '+o.title,null);return}
+    if(panScan){if(s.code)save('barcodes',s.code.replace(/[^0-9A-Za-z\-.]/g,''),{title:o.title,qty:o.qty||'',cat:o.cat,updated:Date.now()},true);addPantry(o.title,'scan',o.qty);closeSheet();if(!(tab==='shopping'&&sseg==='pantry')){sheet={c:'pantry',d:{}};drawSheet();showSheet()}else render();toast('Added '+o.title,null);return}
     if(s.code)save('barcodes',s.code.replace(/[^0-9A-Za-z\-.]/g,''),{title:o.title,qty:o.qty||'',cat:o.cat,...(String(s.d.brand||'').trim()?{brand:String(s.d.brand).trim().slice(0,40)}:{}),...((s.thumb||s.kimg)?{img:s.kimg||s.thumb}:{}),updated:Date.now()},true);
     if(String(s.d.price||'').trim()&&!toPrice(s.d.price)){$('err').textContent='That price does not look right.';$('f-price').focus();return}
     const code=s.code,pr=recordPrice(code,o.title,s.d.price,s.d.shop);closeSheet();addItem(o,code,pr);return}
@@ -1859,7 +1860,7 @@ function render(remote){
   const sx=$('strip')?$('strip').scrollLeft:null;
   const HP=helperOn();document.body.classList.toggle('helper',!!HP);
   if(HP){$('view').innerHTML='<div class="view">'+vHelper(HP)+'</div>';$('view').firstChild.classList.toggle('view',!remote);hdr();if(!remote)net();return}
-  $('view').innerHTML='<div class="view">'+(tab==='home'?vHome():tab==='chores'?vChores():tab==='shopping'?vShop():tab==='pantry'?'<div class="card">'+pantryBody(1)+'</div>':tab==='account'?vAccount():vMoney())+'</div>';
+  $('view').innerHTML='<div class="view">'+(tab==='home'?vHome():tab==='chores'?vChores():tab==='shopping'?vShop():tab==='account'?vAccount():vMoney())+'</div>';
   $('view').firstChild.classList.toggle('view',!remote);
   hdr();if(!remote)net();
   const sf=document.querySelector('#view .seg.four'),so=sf&&sf.querySelector('.on');if(so&&sf.scrollWidth>sf.clientWidth)sf.scrollLeft=so.offsetLeft-(sf.clientWidth-so.offsetWidth)/2;
