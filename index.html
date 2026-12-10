@@ -447,7 +447,7 @@ span.rb{display:block;flex:1;min-width:0}
 {
 /* ---------- updates: version.txt on the site names the newest version; when it differs, offer a refresh ---------- */
 try{history.scrollRestoration='manual'}catch(e){}
-const APPV='3.18.3';let updShown=false;
+const APPV='3.19.0';let updShown=false;
 async function checkUpdate(){if(updShown||location.protocol!=='https:'||!navigator.onLine||window.claude)return;
   try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();
     if(/^[0-9][0-9.\-]{3,30}$/.test(v)&&v!==APPV){updShown=true;$('upd').hidden=false}}catch(e){}}
@@ -1136,7 +1136,7 @@ function applySlip(r,why){const tot=Number(r.total);
 const ingLine=x=>(x.qty?x.qty+' ':'')+x.name;
 const inHouse=t=>{const k=normT(t);if(k.length<2)return false;return ents('pantry').some(([,o])=>{const p=normT(o.title);return p===k||(' '+p+' ').includes(' '+k+' ')||(p.length>3&&(' '+k+' ').includes(' '+p+' '))})};
 const onListT=t=>{const k=normT(t);return ents('shopping').some(([,o])=>!o.got&&(normT(o.title)===k||(' '+normT(o.title)+' ').includes(' '+k+' ')))};
-function addPantry(title,src){const t=String(title||'').trim().slice(0,60);if(!t||ents('pantry').some(([,o])=>normT(o.title)===normT(t)))return;save('pantry',uid(),{title:t,at:Date.now(),src:src||'manual'},true)}
+function addPantry(title,src,qty){const t=String(title||'').trim().slice(0,60);if(!t||ents('pantry').some(([,o])=>normT(o.title)===normT(t)))return;save('pantry',uid(),{title:t,at:Date.now(),src:src||'manual',...(qty?{qty:String(qty).slice(0,20)}:{})},true)}
 function aiMode(){if(sample)return'claude';if(SBMODE&&SBC&&HH&&ME.id&&ME.role!=='helper'&&navigator.onLine)return'cloud';return''}
 const aiOff=()=>toast(SBMODE?'Recipe help needs an internet connection':'Recipe help works when you sign in to the app (or open it in Claude)',null);
 const GUIDE_SPEC='"guide": {"prep_minutes": number or null, "cook_minutes": number or null, "equipment": [pots, pans and tools needed, short], "steps": [{"text": one clear action a beginner can follow, with amounts, heat and how to tell it is ready, "minutes": minutes when the step involves cooking or waiting, else null, "tip": short tip or ""}], "tips": [2 to 4 short tips]}';
@@ -1156,8 +1156,8 @@ function cookCard(){const n=ents('pantry').length;
     '<button type="button" class="hhn pan" data-a="pantry"><b><small>In the house</small>'+(n?n+' thing'+(n>1?'s':''):'Nothing listed yet')+'</b><span class="glink">'+(n?'See and edit':'Add what you have')+'</span></button></div>'}
 /* the house list */
 function drawPantry(){const L=ents('pantry').sort((a,b)=>String(a[1].title).localeCompare(b[1].title));
-  $('sheet').innerHTML='<div class="grab"></div><h2>In the <b>house</b></h2><p class="fl" style="margin-top:0">What you have at home, so recipes know what to buy. Things you tick off on the shopping list and groceries from scanned slips are added by themselves.</p><div class="tipadd"><input class="ln" id="f-pt" name="pt" maxlength="60" placeholder="e.g. Rice, eggs, chicken" value="'+esc(sheet.d.pt||'')+'" autocomplete="off"><button type="button" class="btn lite sm" data-a="pantryadd">Add</button></div>'+
-    (L.length?'<ul class="chkl">'+L.map(([id,o])=>'<li><span>✓</span><p>'+esc(o.title)+'<small>'+(o.src==='shop'?'bought':o.src==='slip'?'from a slip':'added')+' '+esc(nice(new Date(o.at||Date.now()).toISOString().slice(0,10)))+'</small></p><button type="button" data-a="pantrydel" data-id="'+esc(id)+'" aria-label="'+esc(o.title)+' is used up">×</button></li>').join('')+'</ul><button type="button" class="glink" data-a="pantryclear" style="margin-top:10px">Clear the whole list</button>':'<p class="empty">Nothing yet. Type a few things, separated by commas.</p>')+
+  $('sheet').innerHTML='<div class="grab"></div><h2>In the <b>house</b></h2><p class="fl" style="margin-top:0">What you have at home, so recipes know what to buy. Things you tick off on the shopping list and groceries from scanned slips are added by themselves.</p><div class="tipadd"><input class="ln" id="f-pt" name="pt" maxlength="60" placeholder="e.g. Rice, eggs, chicken" value="'+esc(sheet.d.pt||'')+'" autocomplete="off"><button type="button" class="btn lite sm" data-a="pantryadd">Add</button></div><button type="button" class="btn vio" data-a="scanpan" style="margin-top:10px">'+IBAR+'Scan barcode</button>'+
+    (L.length?'<ul class="chkl">'+L.map(([id,o])=>'<li><span>✓</span><p>'+esc(o.title)+(o.qty?' · '+esc(o.qty):'')+'<small>'+(o.src==='shop'?'bought':o.src==='slip'?'from a slip':o.src==='scan'?'scanned':'added')+' '+esc(nice(new Date(o.at||Date.now()).toISOString().slice(0,10)))+'</small></p><button type="button" data-a="pantrydel" data-id="'+esc(id)+'" aria-label="'+esc(o.title)+' is used up">×</button></li>').join('')+'</ul><button type="button" class="glink" data-a="pantryclear" style="margin-top:10px">Clear the whole list</button>':'<p class="empty">Nothing yet. Type a few things, separated by commas.</p>')+
     '<div class="acts"><button type="button" class="btn" data-a="cancel">Done</button></div>'}
 function pantryAdd(txt){const parts=String(txt||'').split(/,|\n/).map(x=>x.trim()).filter(Boolean);for(const x of parts)addPantry(x,'manual');sheet.d.pt='';drawSheet();if(parts.length)toast('Added '+parts.length,null)}
 /* import a recipe */
@@ -1378,7 +1378,7 @@ const DEF=c=>c==='chores'?{title:'',who:'',repeat:'weekly',due:sel>=today()?sel:
 let sheetHist=false;let USECW=typeof CloseWatcher==='function';
 function showSheet(){$('sheet').classList.remove('full');$('sfull').classList.remove('on');$('sheet').classList.add('on');$('scrim').classList.add('on');if(!USECW&&!sheetHist){try{history.pushState({sheet:1},'');sheetHist=true}catch(e){}}}
 function openSheet(c,id){if(!writable)return;if(c==='members'&&!id&&!canManage()){toast('Only the household owner can add people',null);return}sheet={c,id:id||null,d:id?{...S[c][id]}:DEF(c)};drawSheet();showSheet();setTimeout(()=>{const t=$('sheet').querySelector('[name=title]');t&&!id&&t.focus()},330)}
-function closeSheet(fromBack){stopCook();if(sheetHist&&fromBack!==true){sheetHist=false;try{history.back()}catch(e){}}else if(fromBack===true)sheetHist=false;stopCam();if(sheet&&sheet.ctl)sheet.ctl.abort();if(sheet&&sheet.img)URL.revokeObjectURL(sheet.img);sheet=null;$('sheet').classList.remove('on','full');$('sheet').style.transform='';$('sfull').classList.remove('on');$('scrim').classList.remove('on');}
+function closeSheet(fromBack){panScan=0;stopCook();if(sheetHist&&fromBack!==true){sheetHist=false;try{history.back()}catch(e){}}else if(fromBack===true)sheetHist=false;stopCam();if(sheet&&sheet.ctl)sheet.ctl.abort();if(sheet&&sheet.img)URL.revokeObjectURL(sheet.img);sheet=null;$('sheet').classList.remove('on','full');$('sheet').style.transform='';$('sfull').classList.remove('on');$('scrim').classList.remove('on');}
 const chips=(k,opts,v)=>'<div class="chips">'+opts.map(([a,b])=>'<button type="button" class="chip'+(String(a)===String(v)?' on':'')+'" data-a="chip" data-k="'+k+'" data-v="'+esc(a)+'">'+esc(b)+'</button>').join('')+'</div>';
 const dateField=(k,v,label,past)=>{const t=today();return '<label class="fl">'+label+'</label>'+chips(k,past?[[t,'Today'],[addDays(t,-1),'Yesterday']]:[[t,'Today'],[addDays(t,1),'Tomorrow'],[addDays(t,7),'Next week']],v)+'<input class="ln" type="date" name="'+k+'" value="'+esc(v)+'" aria-label="'+label+' date">'};
 const inp=(n,label,v,ph,extra)=>'<label class="fl" for="f-'+n+'">'+label+'</label><input class="ln" id="f-'+n+'" name="'+n+'" value="'+esc(v)+'" placeholder="'+esc(ph||'')+'" autocomplete="off"'+(extra||'')+'>';
@@ -1677,7 +1677,7 @@ function drawScan(){
   if(bar){h+=fields('shopping',s.d)}
   else{h+=fields('expenses',s.d);
     if(s.match.length)h+='<label class="fl">On your shopping list</label><button type="button" class="chip'+(s.tickOff?' on':'')+'" data-a="tickoff">'+(s.tickOff?'Tick off ':'Leave ')+s.match.length+' item'+(s.match.length>1?'s':'')+': '+esc(s.match.map(i=>S.shopping[i]&&S.shopping[i].title).filter(Boolean).slice(0,4).join(', '))+(s.match.length>4?'…':'')+'</button>'}
-  h+='<div class="err" id="err"></div><div class="acts'+(bar?'':' three')+'">'+(bar?'':'<button type="button" class="del" data-a="cancel">'+ic('trash',17)+'Discard</button>')+'<button type="button" class="del" style="color:var(--pink)" data-a="'+(bar?'scanbar':'scanslip')+'">Retake</button><button class="btn">'+(bar?'Add to list':'Save to spending')+' '+ARROW+'</button></div>';
+  h+='<div class="err" id="err"></div><div class="acts'+(bar?'':' three')+'">'+(bar?'':'<button type="button" class="del" data-a="cancel">'+ic('trash',17)+'Discard</button>')+'<button type="button" class="del" style="color:var(--pink)" data-a="'+(bar?(panScan?'scanpan':'scanbar'):'scanslip')+'">Retake</button><button class="btn">'+(bar?(panScan?'Add to the house':'Add to list'):'Save to spending')+' '+ARROW+'</button></div>';
   $('sheet').innerHTML=h;
 }
 
@@ -1757,9 +1757,11 @@ function drawLive(){
   $('camv').addEventListener('click',focusAt);const fr=$('focusr');fr&&fr.addEventListener('input',e=>setFocus(e.target.value))}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&cam){closeSheet()}});
 
+let panScan=0;
 function saveScan(){
   const s=sheet;if(s.state==='busy')return;
   if(s.mode==='bar'){const o=clean('shopping',s.d);if(!o.title){$('err').textContent='Give it a name first.';$('f-title').focus();return}
+    if(panScan){if(s.code)save('barcodes',s.code.replace(/[^0-9A-Za-z\-.]/g,''),{title:o.title,qty:o.qty||'',cat:o.cat,updated:Date.now()},true);addPantry(o.title,'scan',o.qty);closeSheet();sheet={c:'pantry',d:{}};drawSheet();showSheet();toast('Added '+o.title,null);return}
     if(s.code)save('barcodes',s.code.replace(/[^0-9A-Za-z\-.]/g,''),{title:o.title,qty:o.qty||'',cat:o.cat,...(String(s.d.brand||'').trim()?{brand:String(s.d.brand).trim().slice(0,40)}:{}),...((s.thumb||s.kimg)?{img:s.kimg||s.thumb}:{}),updated:Date.now()},true);
     if(String(s.d.price||'').trim()&&!toPrice(s.d.price)){$('err').textContent='That price does not look right.';$('f-price').focus();return}
     const code=s.code,pr=recordPrice(code,o.title,s.d.price,s.d.shop);closeSheet();addItem(o,code,pr);return}
@@ -1935,6 +1937,7 @@ document.addEventListener('click',e=>{
   else if(a==='chip'){const k=b.dataset.k;sheet.d[k]=k==='every'?Number(b.dataset.v):b.dataset.v;drawSheet()}
   else if(a==='tickoff'){sheet.tickOff=!sheet.tickOff;drawSheet()}
   else if(a==='cancel')closeSheet();
+  else if(a==='scanpan'){closeSheet();panScan=1;startLive()}
   else if(a==='scanbar'){if(sheet)closeSheet();startLive()}
   else if(a==='snap')snapLive();
   else if(a==='delprice'){const pid=b.dataset.id,old=S.prices[pid];if(old){remove('prices',pid);if(sheet){sheet.phOpen=true;drawSheet()}toast('Price deleted',()=>save('prices',pid,old))}}
