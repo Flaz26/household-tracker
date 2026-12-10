@@ -7,6 +7,10 @@ Versions follow MAJOR.MINOR.PATCH:
 
 Every release before this one is kept on GitHub as a `backup/vX.Y.Z` branch, so the app can be rolled back.
 
+## 3.18.3
+- Overdue chores can be ticked off again. They were stuck on the Home screen.
+- Short sheets, like Import a recipe, can now be swiped up to fill the screen.
+
 ## 3.18.2
 - Hiding the keyboard (back button or gesture) while filling in a sheet, like Scan slip, now only hides the keyboard. The sheet stays open and your details are kept.
 
