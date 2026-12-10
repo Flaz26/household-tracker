@@ -447,7 +447,7 @@ span.rb{display:block;flex:1;min-width:0}
 {
 /* ---------- updates: version.txt on the site names the newest version; when it differs, offer a refresh ---------- */
 try{history.scrollRestoration='manual'}catch(e){}
-const APPV='3.20.1';let updShown=false;
+const APPV='3.21.0';let updShown=false;
 async function checkUpdate(){if(updShown||location.protocol!=='https:'||!navigator.onLine||window.claude)return;
   try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();
     if(/^[0-9][0-9.\-]{3,30}$/.test(v)&&v!==APPV){updShown=true;$('upd').hidden=false}}catch(e){}}
@@ -1157,7 +1157,7 @@ function cookCard(){const n=ents('pantry').length;
     '<button type="button" class="hhn pan" data-a="pantry"><b><small>In the house</small>'+(n?n+' thing'+(n>1?'s':''):'Nothing listed yet')+'</b><span class="glink">'+(n?'See and edit':'Add what you have')+'</span></button></div>'}
 /* the house list */
 function pantryBody(tabv){const L=ents('pantry').sort((a,b)=>String(a[1].title).localeCompare(b[1].title));
-  return (tabv?'':'<div class="grab"></div><h2>In the <b>house</b></h2>')+'<p class="fl" style="margin-top:0">What you have at home, so recipes know what to buy. Things you tick off on the shopping list and groceries from scanned slips are added by themselves.</p><div class="tipadd"><input class="ln" id="f-pt" name="pt" maxlength="60" placeholder="e.g. Rice, eggs, chicken" value="'+esc(tabv?'':sheet.d.pt||'')+'" autocomplete="off"><button type="button" class="btn lite sm" data-a="pantryadd">Add</button></div><button type="button" class="btn vio" data-a="scanpan" style="margin-top:10px">'+IBAR+'Scan barcode</button>'+
+  return (tabv?'':'<div class="grab"></div><h2>In the <b>house</b></h2>')+'<p class="fl" style="margin-top:0">What you have at home, so recipes know what to buy. Things you tick off on the shopping list and groceries from scanned slips are added by themselves.</p>'+(tabv?'<form id="pf" class="tipadd" autocomplete="off">':'<div class="tipadd">')+'<input class="ln" id="f-pt" name="pt" maxlength="60" placeholder="e.g. Rice, eggs, chicken" value="'+esc(tabv?'':sheet.d.pt||'')+'" autocomplete="off"><button type="button" class="btn lite sm" data-a="pantryadd">Add</button>'+(tabv?'</form>':'</div>')+'<button type="button" class="btn vio" data-a="scanpan" style="margin-top:10px">'+IBAR+'Scan barcode</button>'+
     (L.length?'<ul class="chkl">'+L.map(([id,o])=>'<li><span>✓</span><p>'+esc(o.title)+(o.qty?' · '+esc(o.qty):'')+'<small>'+(o.src==='shop'?'bought':o.src==='slip'?'from a slip':o.src==='scan'?'scanned':'added')+' '+esc(nice(new Date(o.at||Date.now()).toISOString().slice(0,10)))+'</small></p><button type="button" data-a="pantrydel" data-id="'+esc(id)+'" aria-label="'+esc(o.title)+' is used up">×</button></li>').join('')+'</ul><button type="button" class="glink" data-a="pantryclear" style="margin-top:10px">Clear the whole list</button>':'<p class="empty">Nothing yet. Type a few things, separated by commas.</p>')+
     (tabv?'':'<div class="acts"><button type="button" class="btn" data-a="cancel">Done</button></div>')}
 function drawPantry(){$('sheet').innerHTML=pantryBody()}
@@ -1680,7 +1680,7 @@ function drawScan(){
   if(bar){h+=fields('shopping',s.d)}
   else{h+=fields('expenses',s.d);
     if(s.match.length)h+='<label class="fl">On your shopping list</label><button type="button" class="chip'+(s.tickOff?' on':'')+'" data-a="tickoff">'+(s.tickOff?'Tick off ':'Leave ')+s.match.length+' item'+(s.match.length>1?'s':'')+': '+esc(s.match.map(i=>S.shopping[i]&&S.shopping[i].title).filter(Boolean).slice(0,4).join(', '))+(s.match.length>4?'…':'')+'</button>'}
-  h+='<div class="err" id="err"></div><div class="acts'+(bar?'':' three')+'">'+(bar?'':'<button type="button" class="del" data-a="cancel">'+ic('trash',17)+'Discard</button>')+'<button type="button" class="del" style="color:var(--pink)" data-a="'+(bar?(panScan?'scanpan':'scanbar'):'scanslip')+'">Retake</button><button class="btn">'+(bar?(panScan?'Add to the house':'Add to list'):'Save to spending')+' '+ARROW+'</button></div>';
+  h+='<div class="err" id="err"></div><div class="acts three">'+(bar?'':'<button type="button" class="del" data-a="cancel">'+ic('trash',17)+'Discard</button>')+'<button type="button" class="del" style="color:var(--pink)" data-a="'+(bar?(panScan?'scanpan':'scanbar'):'scanslip')+'">Retake</button>'+(bar?'<button type="button" class="del" style="color:var(--pink)" data-a="scanalt">'+(panScan?'Add to list':'Add to pantry')+'</button>':'')+'<button class="btn">'+(bar?(panScan?'Add to pantry':'Add to list'):'Save to spending')+' '+ARROW+'</button></div>';
   $('sheet').innerHTML=h;
 }
 
@@ -1761,10 +1761,10 @@ function drawLive(){
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&cam){closeSheet()}});
 
 let panScan=0;
-function saveScan(){
-  const s=sheet;if(s.state==='busy')return;
+function saveScan(toPan){
+  if(toPan===undefined||typeof toPan!=='boolean')toPan=!!panScan;const s=sheet;if(s.state==='busy')return;
   if(s.mode==='bar'){const o=clean('shopping',s.d);if(!o.title){$('err').textContent='Give it a name first.';$('f-title').focus();return}
-    if(panScan){if(s.code)save('barcodes',s.code.replace(/[^0-9A-Za-z\-.]/g,''),{title:o.title,qty:o.qty||'',cat:o.cat,updated:Date.now()},true);addPantry(o.title,'scan',o.qty);closeSheet();if(!(tab==='shopping'&&sseg==='pantry')){sheet={c:'pantry',d:{}};drawSheet();showSheet()}else render();toast('Added '+o.title,null);return}
+    if(toPan){if(s.code)save('barcodes',s.code.replace(/[^0-9A-Za-z\-.]/g,''),{title:o.title,qty:o.qty||'',cat:o.cat,updated:Date.now()},true);addPantry(o.title,'scan',o.qty);closeSheet();if(!(tab==='shopping'&&sseg==='pantry')){sheet={c:'pantry',d:{}};drawSheet();showSheet()}else render();toast('Added '+o.title,null);return}
     if(s.code)save('barcodes',s.code.replace(/[^0-9A-Za-z\-.]/g,''),{title:o.title,qty:o.qty||'',cat:o.cat,...(String(s.d.brand||'').trim()?{brand:String(s.d.brand).trim().slice(0,40)}:{}),...((s.thumb||s.kimg)?{img:s.kimg||s.thumb}:{}),updated:Date.now()},true);
     if(String(s.d.price||'').trim()&&!toPrice(s.d.price)){$('err').textContent='That price does not look right.';$('f-price').focus();return}
     const code=s.code,pr=recordPrice(code,o.title,s.d.price,s.d.shop);closeSheet();addItem(o,code,pr);return}
@@ -1868,6 +1868,7 @@ function render(remote){
   const st=$('strip');if(st){if(sx!==null&&remote)st.scrollLeft=sx;else{const on=st.querySelector('.on');if(on)st.scrollLeft=on.offsetLeft-(st.clientWidth-on.offsetWidth)/2}}
 }
 function route(){const h={today:'home',me:'account',people:'account'}[location.hash.slice(1)]||location.hash.slice(1);tab=TABS.some(([k])=>k===h)?h:'home';render();scrollTo(0,0)}
+document.addEventListener('submit',e=>{if(e.target.id==='pf'){e.preventDefault();pantryAdd($('f-pt').value)}});
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-a]');if(!b)return;const{a,c,id}=b.dataset;
   if(helperOn()&&!HOK.has(a)&&!(a==='chip'&&sheet&&sheet.c==='hunlock'))return;
@@ -1940,6 +1941,7 @@ document.addEventListener('click',e=>{
   else if(a==='chip'){const k=b.dataset.k;sheet.d[k]=k==='every'?Number(b.dataset.v):b.dataset.v;drawSheet()}
   else if(a==='tickoff'){sheet.tickOff=!sheet.tickOff;drawSheet()}
   else if(a==='cancel')closeSheet();
+  else if(a==='scanalt')saveScan(!panScan);
   else if(a==='scanpan'){closeSheet();panScan=1;startLive()}
   else if(a==='scanbar'){if(sheet)closeSheet();startLive()}
   else if(a==='snap')snapLive();

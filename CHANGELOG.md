@@ -7,6 +7,10 @@ Versions follow MAJOR.MINOR.PATCH:
 
 Every release before this one is kept on GitHub as a `backup/vX.Y.Z` branch, so the app can be rolled back.
 
+## 3.21.0
+- After scanning a barcode you can choose Add to list or Add to pantry.
+- Fixed adding things in the Pantry: the keyboard's Go/Enter key now adds them too.
+
 ## 3.20.1
 - Fewer tabs: Shop and Pantry are now one **Food** tab with List, Meals and Pantry inside.
 
