@@ -447,7 +447,7 @@ span.rb{display:block;flex:1;min-width:0}
 {
 /* ---------- updates: version.txt on the site names the newest version; when it differs, offer a refresh ---------- */
 try{history.scrollRestoration='manual'}catch(e){}
-const APPV='3.19.0';let updShown=false;
+const APPV='3.20.0';let updShown=false;
 async function checkUpdate(){if(updShown||location.protocol!=='https:'||!navigator.onLine||window.claude)return;
   try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();
     if(/^[0-9][0-9.\-]{3,30}$/.test(v)&&v!==APPV){updShown=true;$('upd').hidden=false}}catch(e){}}
