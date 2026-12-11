@@ -7,6 +7,9 @@ Versions follow MAJOR.MINOR.PATCH:
 
 Every release before this one is kept on GitHub as a `backup/vX.Y.Z` branch, so the app can be rolled back.
 
+## 3.22.0
+- New barcode button at the top, next to the bell. Tap it to scan from any screen.
+
 ## 3.21.1
 - Tidier buttons after a barcode scan: Add to list and Add to pantry are full-width buttons, with a small Retake below.
 
