@@ -7,6 +7,9 @@ Versions follow MAJOR.MINOR.PATCH:
 
 Every release before this one is kept on GitHub as a `backup/vX.Y.Z` branch, so the app can be rolled back.
 
+## 3.22.2
+- The Scan barcode sheet now goes full screen when you swipe up. It was a few pixels too short to scroll, so it never triggered.
+
 ## 3.22.1
 - The Scan barcode sheet can be swiped up to fill the screen, even when you start on the camera.
 
