@@ -197,7 +197,7 @@ textarea.ln{min-height:140px;font:13px/1.4 ui-monospace,monospace;border:1.5px s
 .tick svg{position:relative}
 .row.done .tick:before{background:var(--lime);border-color:var(--lime)}.row.done .tick{color:var(--lime-ink)}
 .row.done .rb b{text-decoration:line-through;color:var(--mute)}
-.rb{flex:1;border:0;background:none;text-align:left;padding:8px 0}
+.dtop{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:700;color:var(--mute)}.rb{flex:1;border:0;background:none;text-align:left;padding:8px 0}
 .rb b{display:block;font-weight:600;overflow-wrap:anywhere}.rb small{color:var(--mute);font-size:13px}
 .pill{flex:none;font-size:13px;font-weight:700;padding:5px 10px;border-radius:99px;background:var(--bg);white-space:nowrap}
 .pill.today{background:var(--lime);color:var(--lime-ink)}.pill.late{background:var(--rose);color:var(--rose-ink,#fff)}
@@ -448,7 +448,7 @@ span.rb{display:block;flex:1;min-width:0}
 {
 /* ---------- updates: version.txt on the site names the newest version; when it differs, offer a refresh ---------- */
 try{history.scrollRestoration='manual'}catch(e){}
-const APPV='3.23.0';let updShown=false;
+const APPV='3.23.1';let updShown=false;
 async function checkUpdate(){if(updShown||location.protocol!=='https:'||!navigator.onLine||window.claude)return;
   try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();
     if(/^[0-9][0-9.\-]{3,30}$/.test(v)&&v!==APPV){updShown=true;$('upd').hidden=false}}catch(e){}}
@@ -836,9 +836,10 @@ function ring(p){const r=26,C=2*Math.PI*r;return '<svg class="ring" viewBox="0 0
 function ev(j,pt){const{c,id,o,d}=j,late=d<today(),ro=pt!==undefined;
   const sub=c==='chores'?(tOf(o)?tOf(o)+' · ':'')+(o.who||'Anyone')+' · '+repLbl(o):c==='bills'?money(o.amount):'Every '+(o.every||6)+' months';
   return '<li class="ev'+(late?' late':'')+'"><button class="dot" type="button" data-a="done" data-c="'+c+'" data-id="'+esc(id)+'" aria-label="Mark '+esc(o.title)+' done"'+(writable&&!ro?'':' disabled')+'></button><button class="evb" type="button" data-a="edit" data-c="'+c+'" data-id="'+esc(id)+'"><b translate="no">'+esc(o.title)+'</b><small>'+esc(ro&&pt?pt+' · '+sub.replace(tOf(o)+' · ',''):sub)+(late?' · '+esc(when(d)[0]):'')+'</small></button><span class="tag '+(late?'k-late':'k-'+c)+'">'+KIND[c]+'</span></li>'}
-function row(c,id,o,meta,right,isDone,noTick){
-  return '<li class="row'+(isDone?' done':'')+'">'+(noTick?'':'<button class="tick" type="button" data-a="done" data-c="'+c+'" data-id="'+esc(id)+'" aria-label="Mark done"'+(writable?'':' disabled')+'>'+CHECK+'</button>')+'<button class="rb" type="button" data-a="edit" data-c="'+c+'" data-id="'+esc(id)+'"'+(noTick?' style="padding-left:6px"':'')+'><b translate="no">'+esc(o.title)+'</b><small>'+meta+'</small></button>'+right+'</li>'}
+function row(c,id,o,meta,right,isDone,noTick,top){
+  return '<li class="row'+(isDone?' done':'')+'">'+(noTick?'':'<button class="tick" type="button" data-a="done" data-c="'+c+'" data-id="'+esc(id)+'" aria-label="Mark done"'+(writable?'':' disabled')+'>'+CHECK+'</button>')+'<button class="rb" type="button" data-a="edit" data-c="'+c+'" data-id="'+esc(id)+'"'+(noTick?' style="padding-left:6px"':'')+'>'+(top||'')+'<b translate="no">'+esc(o.title)+'</b><small>'+meta+'</small></button>'+right+'</li>'}
 const whoDot=(n,lbl)=>{if(!n||members().length<2)return'';const m=memberBy(n);return '<span class="who" title="'+esc(tr(lbl)+' '+n)+'" aria-label="'+esc(tr(lbl)+' '+n)+'">'+avatar(n,m&&m[1].color,'dotc')+'</span>'};
+const dateTop=o=>'<span class="dtop"><span>'+esc(when(o.due)[0])+'</span><span>'+esc(tOf(o))+'</span></span>';
 const duePill=d=>{const[w,k]=when(d);return '<span class="pill '+k+'">'+esc(w)+'</span>'};
 
 function vChores(){
@@ -848,14 +849,14 @@ function vChores(){
   if(cseg==='done')return h+vDone();
   const E=ents('chores'),t=today();
   if(!E.length)return h+'<div class="card"><p class="empty">No chores yet. Add the jobs that keep coming round, like bins, laundry or watering, and give each one a person.</p><button class="btn lime" data-a="add" data-c="chores" type="button">Add a chore '+ARROW+'</button></div>';
-  const meta=o=>esc((tOf(o)?tOf(o)+' · ':'')+repLbl(o)+(o.lastDone?' · last done '+nice(o.lastDone):'')+(o.ask?' · waiting for '+o.ask.to+' to OK':'')+((o.checklist||[]).length?' · ☑ '+o.checklist.length+' to check':'')+(avgStars(o)?' · ★ '+avgStars(o):''));
+  const meta=o=>esc(repLbl(o)+(o.lastDone?' · last done '+nice(o.lastDone):'')+(o.ask?' · waiting for '+o.ask.to+' to OK':'')+((o.checklist||[]).length?' · ☑ '+o.checklist.length+' to check':'')+(avgStars(o)?' · ★ '+avgStars(o):''));
   const now=E.filter(([,o])=>!o.done&&(!o.due||o.due<=t)),later=E.filter(([,o])=>!o.done&&o.due&&o.due>t).sort((a,b)=>String(a[1].due).localeCompare(b[1].due)||byTime(a[1],b[1])),doneT=doneToday().length;
   if(!now.length)h+='<div class="card allclear"><p class="empty" style="padding:0"><b>Nothing left for today.</b> '+(doneT?'<span>'+doneT+' done today.</span> ':'')+'<span>See finished chores under Done.</span></p></div>';
   const by={};for(const[id,o]of now)(by[o.who||'Anyone']=by[o.who||'Anyone']||[]).push([id,o]);
   for(const who of Object.keys(by).sort((a,b)=>a==='Anyone'?1:b==='Anyone'?-1:a.localeCompare(b))){
     const L=by[who].sort((a,b)=>String(a[1].due).localeCompare(b[1].due)||byTime(a[1],b[1])),n=L.length;
-    const mb=memberBy(who);h+='<div class="card"><div class="grp">'+(mb?avatar(who,mb[1].color):who==='Anyone'?'<span class="ini">'+ic('people',16)+'</span>':'<span class="ini">'+esc(who[0].toUpperCase())+'</span>')+esc(who)+(who===myName()?'<span class="you">You</span>':'')+'<small>'+n+' to do</small></div><ul class="rows">'+L.map(([id,o])=>row('chores',id,o,meta(o),duePill(o.due),false)).join('')+'</ul></div>'}
-  if(later.length)h+='<details class="card later"><summary>Coming up <small>'+later.length+'</small></summary><ul class="rows">'+later.map(([id,o])=>row('chores',id,o,esc((o.who||'Anyone')+' · ')+meta(o),duePill(o.due),false)).join('')+'</ul></details>';
+    const mb=memberBy(who);h+='<div class="card"><div class="grp">'+(mb?avatar(who,mb[1].color):who==='Anyone'?'<span class="ini">'+ic('people',16)+'</span>':'<span class="ini">'+esc(who[0].toUpperCase())+'</span>')+esc(who)+(who===myName()?'<span class="you">You</span>':'')+'<small>'+n+' to do</small></div><ul class="rows">'+L.map(([id,o])=>row('chores',id,o,meta(o),'',false,0,dateTop(o))).join('')+'</ul></div>'}
+  if(later.length)h+='<details class="card later"><summary>Coming up <small>'+later.length+'</small></summary><ul class="rows">'+later.map(([id,o])=>row('chores',id,o,esc((o.who||'Anyone')+' · ')+meta(o),'',false,0,dateTop(o))).join('')+'</ul></details>';
   return h;
 }
 /* finished chores: a list of everything done, and each chore's history */
@@ -1474,7 +1475,7 @@ function submitSheet(){
         else{o.ask={to:o.who,by:myName()||'Someone',at:Date.now()};o.who='';pn=' · '+o.ask.to+' has a lot already, so they are asked to OK it'}}}
     if(o.who&&o.ask)delete o.ask}
   const nid=id||uid();if(!id)o.created=Date.now();
-  if(c==='chores'&&id&&o.due>=today())o.done=false;
+  if(c==='chores'&&id&&o.due>=today()){const p=S.chores[id]||{};o.done=!!(o.repeat==='none'&&p.lastDone&&o.due===p.due&&p.repeat!=='none')}
   if(c==='members'){if(ents('members').some(([i,x])=>i!==id&&String(x.title).toLowerCase()===o.title.toLowerCase())){$('err').textContent='There is already a member called '+o.title+'.';return}
     const old=id&&S.members[id]&&S.members[id].title;if(old&&old!==o.title)for(const[i,x]of ents('chores'))if(x.who===old)save('chores',i,{...x,who:o.title},true)}
   save(c,nid,o);if(c==='members')syncRole(o);buzz();closeSheet();if(c==='expenses')pn+=parts(o).map(([k])=>budgetWarn(k)).join('');toast((id?'Saved':KIND[c]+' added')+pn,id?null:()=>remove(c,nid));
