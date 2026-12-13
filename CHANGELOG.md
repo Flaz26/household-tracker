@@ -6,6 +6,9 @@ Versions follow MAJOR.MINOR.PATCH:
 - **Patch** (1.2.1): bug fixes and hotfixes.
 
 Every release before this one is kept on GitHub as a `backup/vX.Y.Z` branch, so the app can be rolled back.
+## 3.22.5
+- The shopping list's "Pantry" group is now called "Cupboard", so it's not mixed up with the Pantry tab (what you have at home).
+
 ## 3.22.4
 - Fixed the loading screen sometimes appearing again right after the app opened.
 

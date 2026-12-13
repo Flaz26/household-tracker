@@ -448,7 +448,7 @@ span.rb{display:block;flex:1;min-width:0}
 {
 /* ---------- updates: version.txt on the site names the newest version; when it differs, offer a refresh ---------- */
 try{history.scrollRestoration='manual'}catch(e){}
-const APPV='3.22.4';let updShown=false;
+const APPV='3.22.5';let updShown=false;
 async function checkUpdate(){if(updShown||location.protocol!=='https:'||!navigator.onLine||window.claude)return;
   try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();
     if(/^[0-9][0-9.\-]{3,30}$/.test(v)&&v!==APPV){updShown=true;$('upd').hidden=false}}catch(e){}}
@@ -895,7 +895,7 @@ function vShop(){
   if(!E.length)return h+'<div class="card"><p class="empty">The list is empty. Scan a barcode or type what you ran out of, then tick items off in the shop.</p></div>';
   const E1=shopF?E0.filter(([,o])=>!o.store||o.store===shopF):E0;if(shopF)h+='<p class="hint">Showing items for '+esc(shopF)+' and items for any shop.</p>';
   for(const a of AISLES){const g=E1.filter(([,o])=>(AISLES.includes(o.cat)?o.cat:'Other')===a).sort((x,y)=>(!!x[1].got-!!y[1].got)||String(x[1].title).localeCompare(y[1].title));
-    if(g.length)h+='<div class="card"><div class="grp">'+esc(a)+'<small>'+g.filter(([,o])=>!o.got).length+'</small></div><ul class="rows">'+g.map(([id,o])=>row('shopping',id,o,[esc(o.qty||''),o.store&&!shopF?'@ '+esc(o.store):'',o.meal?'for '+esc(o.meal):'',rowPrice(o)].filter(Boolean).join(' · '),whoDot(o.got?o.gotBy:o.by,o.got?'Bought by':'Added by'),o.got)).join('')+'</ul></div>'}
+    if(g.length)h+='<div class="card"><div class="grp">'+esc(a==='Pantry'?'Cupboard':a)+'<small>'+g.filter(([,o])=>!o.got).length+'</small></div><ul class="rows">'+g.map(([id,o])=>row('shopping',id,o,[esc(o.qty||''),o.store&&!shopF?'@ '+esc(o.store):'',o.meal?'for '+esc(o.meal):'',rowPrice(o)].filter(Boolean).join(' · '),whoDot(o.got?o.gotBy:o.by,o.got?'Bought by':'Added by'),o.got)).join('')+'</ul></div>'}
   return h;
 }
 function vMoney(){
@@ -1401,7 +1401,7 @@ function fields(c,d){let h='';
     if(d.repeat==='daily')h+='<label class="fl">Times a day</label><div class="chips">'+SLOTS.map(([v,l])=>'<button type="button" class="chip'+((d.times||[]).includes(v)?' on':'')+'" data-a="tog" data-k="times" data-v="'+v+'">'+l+'</button>').join('')+'</div>';
     if(d.repeat!=='daily'||!(d.times||[]).length)h+='<label class="fl">Time</label>'+chips('time',[['','Any time'],...SLOTS],d.time||'')+'<input class="ln" type="time" name="time" value="'+esc(d.time||'')+'" aria-label="Time of day">';
     const cl=sheet&&sheet.id&&S.chores[sheet.id]&&S.chores[sheet.id].checklist||[];if(cl.length)h+='<label class="fl">Improvement points (ticked off each time before it counts as done)</label><ul class="chkl">'+cl.map(x=>'<li><span>☑</span><p>'+esc(x.text)+'<small>from '+esc(x.by||'someone')+'</small></p>'+(canDropTip(x)?'<button type="button" data-a="tipdel" data-id="'+esc(x.id)+'" aria-label="Remove this point">×</button>':'')+'</li>').join('')+'</ul>'}
-  if(c==='shopping')h+=inp('title','Item',d.title,'Milk')+inp('qty','How many',d.qty,'2 L')+(sheet&&sheet.mode==='bar'?inp('brand','Brand (optional)',d.brand,'Clover'):'')+'<label class="fl">Aisle</label>'+chips('cat',AISLES.map(a=>[a,a]),d.cat)+priceFields(d,sheet&&(sheet.code||(sheet.id&&S.shopping[sheet.id]&&S.shopping[sheet.id].code)))+(storeOpts().length?'<label class="fl">Buy at</label>'+chips('store',[['','Any shop'],...storeOpts().map(x=>[x,x])],d.store||''):'')+(sheet?whereBlock(sheet):'');
+  if(c==='shopping')h+=inp('title','Item',d.title,'Milk')+inp('qty','How many',d.qty,'2 L')+(sheet&&sheet.mode==='bar'?inp('brand','Brand (optional)',d.brand,'Clover'):'')+'<label class="fl">Aisle</label>'+chips('cat',AISLES.map(a=>[a,a==='Pantry'?'Cupboard':a]),d.cat)+priceFields(d,sheet&&(sheet.code||(sheet.id&&S.shopping[sheet.id]&&S.shopping[sheet.id].code)))+(storeOpts().length?'<label class="fl">Buy at</label>'+chips('store',[['','Any shop'],...storeOpts().map(x=>[x,x])],d.store||''):'')+(sheet?whereBlock(sheet):'');
   if(c==='bills')h+=inp('title','What',d.title,'Electricity')+inp('amount','Amount'+(cur?' ('+esc(cur)+')':''),d.amount,'0.00',AMT)+'<label class="fl">Repeats</label>'+chips('repeat',[['monthly','Monthly'],['yearly','Yearly'],['once','Once']],d.repeat)+dateField('due',d.due,'Due');
   if(c==='members')h+=inp('title','Name',d.title,'e.g. Sam')+'<label class="fl">Role</label>'+chips('role',ROLES.map(r=>[r,r]),d.role)+'<label class="fl">Colour</label><div class="chips">'+SWATCH.map(([v,n])=>'<button type="button" class="sw'+(v===d.color?' on':'')+'" style="background:'+v+'" data-a="chip" data-k="color" data-v="'+v+'" aria-label="'+n+'"></button>').join('')+'</div>';
   if(c==='members')h+=memberTools(sheet&&sheet.c==='members'?sheet.id:null,d);
