@@ -6,6 +6,10 @@ Versions follow MAJOR.MINOR.PATCH:
 - **Patch** (1.2.1): bug fixes and hotfixes.
 
 Every release before this one is kept on GitHub as a `backup/vX.Y.Z` branch, so the app can be rolled back.
+## 3.23.1
+- A one-off chore you tick no longer comes back under Coming up for next week.
+- Chore rows now show the date on top with the time on the right, and the chore name below.
+
 ## 3.23.0
 - New ring on Home showing today's chores: how many are done, and who did them.
 
