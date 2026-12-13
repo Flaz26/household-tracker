@@ -6,6 +6,9 @@ Versions follow MAJOR.MINOR.PATCH:
 - **Patch** (1.2.1): bug fixes and hotfixes.
 
 Every release before this one is kept on GitHub as a `backup/vX.Y.Z` branch, so the app can be rolled back.
+## 3.22.4
+- Fixed the loading screen sometimes appearing again right after the app opened.
+
 ## 3.22.3
 - "Nothing left for today" on Chores is easy to read again (it was grey on purple).
 
