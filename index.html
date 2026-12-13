@@ -448,7 +448,7 @@ span.rb{display:block;flex:1;min-width:0}
 {
 /* ---------- updates: version.txt on the site names the newest version; when it differs, offer a refresh ---------- */
 try{history.scrollRestoration='manual'}catch(e){}
-const APPV='3.22.3';let updShown=false;
+const APPV='3.22.4';let updShown=false;
 async function checkUpdate(){if(updShown||location.protocol!=='https:'||!navigator.onLine||window.claude)return;
   try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();
     if(/^[0-9][0-9.\-]{3,30}$/.test(v)&&v!==APPV){updShown=true;$('upd').hidden=false}}catch(e){}}
@@ -1788,7 +1788,7 @@ const memberBy=name=>ents('members').find(([,o])=>o.title===name);
 const avatar=(name,color,cls)=>'<span class="'+(cls||'dotc')+'" style="background:'+esc(color||'#3a3a3a')+';color:'+inkOn(color||'#3a3a3a')+'">'+esc((name||'?')[0].toUpperCase())+'</span>';
 /* ---------- loading screen: shown while opening and while signing in, at least ~1.2 s so the animation can play ---------- */
 const KL=c=>'<svg class="kl '+c+'" viewBox="183 190 701 653.4" aria-hidden="true"><g class="c1"><polygon class="a p1" points="533.4,190 533.4,312 245,597 183,535"/><polygon class="b p2" points="533.5,190 533.5,312 821.8,597 883.9,535"/></g><g class="c2"><polygon class="b p3" points="533.4,437 533.4,558.7 245,843.3 183,782.4"/><polygon class="a p4" points="533.5,437 533.5,558.7 821.8,843.3 883.8,782.4"/></g><polygon class="d a" points="481.3,740.7 585.1,740.6 585.1,843.4 481.2,843.3"/></svg>';
-let spAt=performance.now(),spT=setTimeout(()=>hideSplash(true),9000),spSkip=false,spPend=false;$('splash').addEventListener('click',()=>{spSkip=true;if(spPend)hideSplash(true)});
+let spAt=performance.now(),spT=setTimeout(()=>hideSplash(true),9000),spSkip=false,spPend=false;$('splash').addEventListener('click',()=>{spSkip=true;if(spPend)hideSplash(true)});try{if(sessionStorage.getItem('ht-nosplash')){sessionStorage.removeItem('ht-nosplash');hideSplash(true)}}catch(e){}
 function hideSplash(now){const e=$('splash');if(!e||e.classList.contains('out'))return;spPend=true;const wait=(now||spSkip)?0:Math.max(0,1200-(performance.now()-spAt));
   clearTimeout(spT);spT=setTimeout(()=>{if(!sheet)scrollTo(0,0);e.classList.add('out');e.setAttribute('aria-hidden','true')},wait)}
 function showSplash(){const e=$('splash');if(!e)return;spAt=performance.now();spSkip=spPend=false;e.classList.remove('out');e.removeAttribute('aria-hidden');const n=hhShort();$('sp-hh').textContent=n?'The '+n+' household':'';clearTimeout(spT);spT=setTimeout(()=>hideSplash(true),9000)}
@@ -2194,7 +2194,7 @@ function clearJoin(){gs.join='';try{sessionStorage.removeItem('ht-join')}catch(e
 function enter(){ME.isOwner=HH.owner===ME.id;ME.role=HH.role||'member';NS='-'+HH.id;loadOutbox();
   try{localStorage.setItem('ht-hh',HH.id);localStorage.setItem('ht-hhinfo',JSON.stringify(HH))}catch(e){}
   db=sbDb(HH.id);writable=true;gate(false);status('');hdr();render();subscribeAll();
-  if(SBC)SBC.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT')location.reload()})}
+  if(SBC&&!enter.w){enter.w=1;SBC.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT'){try{sessionStorage.setItem('ht-nosplash','1')}catch(e){}location.reload()}})}}
 function offlineStart(){try{const me=JSON.parse(localStorage.getItem('ht-sbme')||'null'),hh=JSON.parse(localStorage.getItem('ht-hhinfo')||'null');
   if(!me||!hh)return false;ME={...me,isOwner:false};HH=hh;enter();net();return true}catch(e){return false}}
 addEventListener('online',async()=>{if(!SBMODE||!HH)return;
