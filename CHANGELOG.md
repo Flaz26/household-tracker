@@ -6,6 +6,9 @@ Versions follow MAJOR.MINOR.PATCH:
 - **Patch** (1.2.1): bug fixes and hotfixes.
 
 Every release before this one is kept on GitHub as a `backup/vX.Y.Z` branch, so the app can be rolled back.
+## 3.24.2
+- The notification and the "1" on the app icon now clear once you open Kinly.
+
 ## 3.24.1
 - Bigger tap targets on small buttons and chips, larger tab labels, and a clearer outline when typing in a box.
 
