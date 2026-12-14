@@ -448,7 +448,7 @@ span.rb{display:block;flex:1;min-width:0}
 {
 /* ---------- updates: version.txt on the site names the newest version; when it differs, offer a refresh ---------- */
 try{history.scrollRestoration='manual'}catch(e){}
-const APPV='3.23.1';let updShown=false;
+const APPV='3.24.0';let updShown=false;
 async function checkUpdate(){if(updShown||location.protocol!=='https:'||!navigator.onLine||window.claude)return;
   try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();
     if(/^[0-9][0-9.\-]{3,30}$/.test(v)&&v!==APPV){updShown=true;$('upd').hidden=false}}catch(e){}}
@@ -777,7 +777,13 @@ function tourEnd(){tourI=-1;const w=$('tour');if(w)w.hidden=true;try{localStorag
     if(!st.on){if(Math.abs(dy)>12&&Math.abs(dy)>Math.abs(dx)){st=null;return}if(Math.abs(dx)<14)return;st.on=true;st.li.style.transition='none'}
     st.dx=st.noTick?Math.min(0,dx):dx;st.li.style.transform='translateX('+(st.dx*.85)+'px)';st.li.classList.toggle('swr',st.dx>TH);st.li.classList.toggle('swl',st.dx<-TH)},{passive:true});
   document.addEventListener('touchend',end);document.addEventListener('touchcancel',()=>{if(st){st.dx=0;end()}});
-  document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#view .row')&&document.querySelector('#view .row[style*="translateX"]'))e.stopPropagation()},true)})();
+  document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#view .row')&&document.querySelector('#view .row[style*="translateX"]'))e.stopPropagation()},true)
+  /* swipe sideways on Food to move between List / Meals / Pantry (rows that swipe to tick/delete keep their own swipe) */
+  let f=null;const O=['list','meals','pantry'];
+  document.addEventListener('touchstart',e=>{const t=e.target;f=null;if(tab!=='shopping'||sheet||e.touches.length>1||!t.closest||t.closest('#hd,#tabbar,input,textarea,select,.row:has([data-a=edit])'))return;f={x:e.touches[0].clientX,y:e.touches[0].clientY}},{passive:true});
+  document.addEventListener('touchend',e=>{if(!f)return;const dx=e.changedTouches[0].clientX-f.x,dy=e.changedTouches[0].clientY-f.y;f=null;
+    if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*2)return;const i=O.indexOf(sseg)+(dx<0?1:-1);if(i>=0&&i<3){sseg=O[i];render()}});
+  })();
 
 function todayCard(){const t=today(),me=myName(),mine=me&&scope==='mine';
   const cj=jobs().filter(j=>j.c==='chores'&&open(j.c,j.o)&&j.d<=t&&(!mine||j.o.who===me||!j.o.who)),late=cj.filter(j=>j.d<t).length;
