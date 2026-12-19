@@ -448,7 +448,7 @@ span.rb{display:block;flex:1;min-width:0}
 {
 /* ---------- updates: version.txt on the site names the newest version; when it differs, offer a refresh ---------- */
 try{history.scrollRestoration='manual'}catch(e){}
-const APPV='3.24.2';let updShown=false;
+const APPV='3.25.0';let updShown=false;
 async function checkUpdate(){if(updShown||location.protocol!=='https:'||!navigator.onLine||window.claude)return;
   try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();
     if(/^[0-9][0-9.\-]{3,30}$/.test(v)&&v!==APPV){updShown=true;$('upd').hidden=false}}catch(e){}}
@@ -1394,7 +1394,7 @@ function vUpkeep(){let h='';{
 }
 
 /* ---------- sheet (add / edit) ---------- */
-const DEF=c=>c==='chores'?{title:'',who:'',repeat:'weekly',due:sel>=today()?sel:today()}:c==='shopping'?{title:'',qty:'',cat:'Pantry'}:c==='bills'?{title:'',amount:'',repeat:'monthly',due:today()}:c==='expenses'?{title:'',amount:'',date:today(),cat:'Groceries'}:c==='members'?{title:'',role:'Adult',color:SWATCH[ents('members').length%SWATCH.length][0]}:{title:'',every:6,last:today()};
+const DEF=c=>c==='chores'?{title:'',who:'',repeat:'weekly',due:sel>=today()?sel:today(),hasDue:''}:c==='shopping'?{title:'',qty:'',cat:'Pantry'}:c==='bills'?{title:'',amount:'',repeat:'monthly',due:today()}:c==='expenses'?{title:'',amount:'',date:today(),cat:'Groceries'}:c==='members'?{title:'',role:'Adult',color:SWATCH[ents('members').length%SWATCH.length][0]}:{title:'',every:6,last:today()};
 let sheetHist=false;let USECW=typeof CloseWatcher==='function';
 function showSheet(){$('sheet').classList.remove('full');$('sfull').classList.remove('on');$('sheet').classList.add('on');$('scrim').classList.add('on');if(!USECW&&!sheetHist){try{history.pushState({sheet:1},'');sheetHist=true}catch(e){}}}
 function openSheet(c,id){if(!writable)return;if(c==='members'&&!id&&!canManage()){toast('Only the household owner can add people',null);return}sheet={c,id:id||null,d:id?{...S[c][id]}:DEF(c)};drawSheet();showSheet();setTimeout(()=>{const t=$('sheet').querySelector('[name=title]');t&&!id&&t.focus()},330)}
@@ -1411,7 +1411,10 @@ function fields(c,d){let h='';
     h+=inp('title','What',d.title,'Take out the bins')+'<label class="fl" for="f-who">Who does it</label><div class="chips">'+(me?wc(me,dot(me)+'Me'):wc('@me','<span class="cd" style="background:var(--lime);color:var(--lime-ink)">'+ic('user',13,2.6)+'</span>Me'))+ppl.map(p=>wc(p,dot(p)+esc(p))).join('')+wc('','<span class="cd any"></span>Anyone')+'</div>';
     if(d.who==='@me')h+=inp('myname','Your name, so the chore can be yours',d.myname||ME.name||'','e.g. Gerhard',' autocomplete="given-name"');
     else h+='<input class="ln" id="f-who" name="who" value="'+esc(known(d.who)?'':d.who)+'" placeholder="Or type another name" aria-label="Someone else">';
-    h+='<label class="fl">Repeats</label>'+chips('repeat',[['none','Once'],['daily','Daily'],['weekly','Weekly'],['monthly','Monthly']],d.repeat)+dateField('due',d.due,'Due');
+    h+='<label class="fl">Repeats</label>'+chips('repeat',[['none','Once'],['daily','Daily'],['weekly','Weekly'],['monthly','Monthly']],d.repeat);
+    const hd=d.hasDue!==undefined?d.hasDue:d.due?'1':'';
+    if(d.repeat==='none')h+='<label class="ckl"><input type="checkbox" name="hasDue"'+(hd?' checked':'')+'> Needs a due date</label>';
+    if(d.repeat!=='none'||hd)h+=dateField('due',d.due||today(),'Due');
     if(d.repeat==='weekly')h+='<label class="fl">On these days</label><div class="chips">'+[1,2,3,4,5,6,0].map(n=>'<button type="button" class="chip'+((d.days||[]).map(Number).includes(n)?' on':'')+'" data-a="tog" data-k="days" data-v="'+n+'">'+esc(wdName(n))+'</button>').join('')+'</div>';
     if(d.repeat==='daily')h+='<label class="fl">Times a day</label><div class="chips">'+SLOTS.map(([v,l])=>'<button type="button" class="chip'+((d.times||[]).includes(v)?' on':'')+'" data-a="tog" data-k="times" data-v="'+v+'">'+l+'</button>').join('')+'</div>';
     if(d.repeat!=='daily'||!(d.times||[]).length)h+='<label class="fl">Time</label>'+chips('time',[['','Any time'],...SLOTS],d.time||'')+'<input class="ln" type="time" name="time" value="'+esc(d.time||'')+'" aria-label="Time of day">';
@@ -1443,7 +1446,7 @@ function clean(c,d){const o={...d};o.title=String(o.title||'').trim();
   if(c==='bills'||c==='expenses')o.amount=Math.max(0,Math.round((Number(o.amount)||0)*100)/100);
   if(c==='expenses'){delete o.open;cleanItems(o)}
   if(c==='upkeep')o.every=Math.max(1,Math.round(Number(o.every)||6));
-  if(c==='chores'){o.who=String(o.who||'').trim();delete o.myname;if(!TIME_OK(o.time))delete o.time
+  if(c==='chores'){o.who=String(o.who||'').trim();delete o.myname;if(o.repeat==='none'&&(o.hasDue!==undefined?!o.hasDue:!o.due))delete o.due;delete o.hasDue;if(!TIME_OK(o.time))delete o.time
     const ts=timesOf(o),w=wdays(o);delete o.times;delete o.days;
     if(ts.length){o.times=ts;if(ts.length>1)o.time=ts[0];else o.time=ts[0],delete o.times}
     if(w.length){o.days=w;if(isDate(o.due)&&!w.includes(parse(o.due).getDay())){for(let i=1;i<=7;i++){const x=addDays(o.due,i);if(w.includes(parse(x).getDay())){o.due=x;break}}}}}
@@ -2036,7 +2039,7 @@ document.addEventListener('click',e=>{
 for(const[i,f]of[['picPhoto',addPhoto],['camBar',onBarPhoto],['picBar',onBarPhoto],['camSlip',onSlipPhoto],['picSlip',onSlipPhoto],['picRecipe',onRecipeImg]])$(i).addEventListener('change',e=>f(e.target.files&&e.target.files[0]));
 $('sheet').addEventListener('input',e=>{const ck=e.target.dataset&&e.target.dataset.ck;if(ck&&hexOk(e.target.value)){setColor(ck,e.target.value.toLowerCase());const x=$('cx-'+ck);if(x)x.textContent=e.target.value;return}
   const n=e.target.name;if(sheet&&sheet.d&&n){if(n==='txt'){sheet.d.txt=e.target.value;return}sheet.d[n]=e.target.type==='checkbox'?(e.target.checked?'1':''):e.target.value;if(sheet.c==='rres'&&n==='keep')sheet.keep=sheet.d.keep;if(sheet.c==='rres'&&n==='on'&&isDate(e.target.value)&&e.target.value>=today()){sheet.on=e.target.value;const st=$('sheet').scrollTop;drawSheet();$('sheet').scrollTop=st;return}if(n==='price'){const dl=$('deal');if(dl)dl.textContent=dealText()}for(const ch of $('sheet').querySelectorAll('.chip[data-k="'+n+'"]'))ch.classList.toggle('on',ch.dataset.v===String(e.target.value))}});
-$('sheet').addEventListener('change',e=>{const ii=e.target.dataset&&e.target.dataset.ii;if(ii!=null&&sheet&&sheet.d.items&&sheet.d.items[ii]){const st=$('sheet').scrollTop;sheet.d.items[ii]={...sheet.d.items[ii],c:e.target.value};sheet.d.open=1;drawSheet();$('sheet').scrollTop=st;return}if(e.target.dataset&&e.target.dataset.ck&&sheet&&sheet.c==='theme')drawSheet()});
+$('sheet').addEventListener('change',e=>{const ii=e.target.dataset&&e.target.dataset.ii;if(ii!=null&&sheet&&sheet.d.items&&sheet.d.items[ii]){const st=$('sheet').scrollTop;sheet.d.items[ii]={...sheet.d.items[ii],c:e.target.value};sheet.d.open=1;drawSheet();$('sheet').scrollTop=st;return}if(e.target.dataset&&e.target.dataset.ck&&sheet&&sheet.c==='theme')drawSheet();if(e.target.name==='hasDue'&&sheet){sheet.d.due=sheet.d.due||today();drawSheet()}});
 $('sheet').addEventListener('submit',e=>{e.preventDefault();submitSheet()});
 document.addEventListener('submit',e=>{if(e.target.id==='askme'){e.preventDefault();const n=e.target.n.value.trim();if(n){addMe(n);toast('Welcome, '+n,null)}return}
   if(e.target.id==='addstore'){e.preventDefault();const v=e.target.st.value.trim().slice(0,40);if(v&&!myStores.some(x=>x.toLowerCase()===v.toLowerCase())){setStores([...myStores,v]);render()}return}
