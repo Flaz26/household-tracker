@@ -39,6 +39,7 @@ h1{margin:0;font-size:clamp(30px,8vw,40px);line-height:1.05;font-weight:300;lett
 .thm{flex:none;display:flex;gap:2px;background:var(--card);border-radius:99px;padding:4px}
 .thm button{width:36px;height:36px;border-radius:50%;border:0;background:none;color:var(--mute);display:grid;place-items:center}
 .thm button.on{background:var(--inv);color:var(--invt)}
+.isw{display:flex;flex-wrap:wrap;gap:8px}.isw button{width:44px;height:44px;border-radius:50%;border:2px solid transparent;box-shadow:inset 0 0 0 2px var(--card)}.isw button:first-child{width:auto;padding:0 14px;border-radius:99px;background:var(--bg);color:var(--ink);font-weight:600}.isw button.on{border-color:var(--inv)}
 .thm.wide{display:flex;width:100%;background:var(--bg)}.thm.wide button{flex:1;width:auto;height:44px;border-radius:99px;display:flex;gap:6px;justify-content:center;align-items:center;font-weight:600;font-size:14px}
 .hbtns{display:flex;gap:8px;flex:none}
 #splash{position:fixed;inset:0;z-index:60;display:grid;place-items:center;cursor:pointer;overflow:hidden}
@@ -448,7 +449,7 @@ span.rb{display:block;flex:1;min-width:0}
 {
 /* ---------- updates: version.txt on the site names the newest version; when it differs, offer a refresh ---------- */
 try{history.scrollRestoration='manual'}catch(e){}
-const APPV='3.25.0';let updShown=false;
+const APPV='3.26.0';let updShown=false;
 async function checkUpdate(){if(updShown||location.protocol!=='https:'||!navigator.onLine||window.claude)return;
   try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();
     if(/^[0-9][0-9.\-]{3,30}$/.test(v)&&v!==APPV){updShown=true;$('upd').hidden=false}}catch(e){}}
@@ -553,11 +554,14 @@ const themePicker=()=>'<div class="thm wide" role="group" aria-label="Colour mod
 /* ---------- custom colours: accents for both modes, backgrounds per mode; text colours are derived for contrast ---------- */
 /* the app icon: the preset nearest your main colour (the phone keeps one icon per installed app) */
 const ICONS={lime:'#aeff03',ocean:'#38bdf8',sunset:'#ff7a45',berry:'#ff4d8d',lavender:'#a78bfa',gold:'#ffc531',h0v:'#fa2e2e',h0d:'#ae1313',h20v:'#fa722e',h20d:'#ae4713',h40v:'#fab62e',h40d:'#ae7b13',h60v:'#fafa2e',h60d:'#aeae13',h80v:'#b6fa2e',h80d:'#7bae13',h100v:'#72fa2e',h100d:'#47ae13',h120v:'#2efa2e',h120d:'#13ae13',h140v:'#2efa72',h140d:'#13ae47',h160v:'#2efab6',h160d:'#13ae7b',h180v:'#2efafa',h180d:'#13aeae',h200v:'#2eb6fa',h200d:'#137bae',h220v:'#2e72fa',h220d:'#1347ae',h240v:'#2e2efa',h240d:'#1313ae',h260v:'#722efa',h260d:'#4713ae',h280v:'#b62efa',h280d:'#7b13ae',h300v:'#fa2efa',h300d:'#ae13ae',h320v:'#fa2eb6',h320d:'#ae137b',h340v:'#fa2e72',h340d:'#ae1347'};
-function iconName(){const a=(typeof custom==='object'&&custom&&/^#[0-9a-f]{6}$/i.test(custom.accent||''))?custom.accent:'#aeff03',c=[1,3,5].map(i=>parseInt(a.slice(i,i+2),16));
+let icol=(()=>{try{return localStorage.getItem('ht-icol')||''}catch(e){return ''}})();
+function iconName(){if(ICONS[icol])return icol;const a=(typeof custom==='object'&&custom&&/^#[0-9a-f]{6}$/i.test(custom.accent||''))?custom.accent:'#aeff03',c=[1,3,5].map(i=>parseInt(a.slice(i,i+2),16));
   let best='lime',bd=1e9;for(const[k,v]of Object.entries(ICONS)){const d=[1,3,5].reduce((t,i,j)=>t+(parseInt(v.slice(i,i+2),16)-c[j])**2,0);if(d<bd){bd=d;best=k}}return best}
 // Always the same manifest address, so Chrome sees colour changes as an update of the installed app (the service worker fills in the icons).
 const MF='manifest-lime.webmanifest';
-function setAppIcon(){const n=iconName(),put=(rel,href)=>{let l=document.querySelector('link[rel="'+rel+'"]');if(!l){l=document.createElement('link');l.rel=rel;document.head.appendChild(l)}if(l.getAttribute('href')!==href)l.href=href};
+let istyle=(()=>{try{return localStorage.getItem('ht-istyle')||''}catch(e){return ''}})();
+const iconFull=()=>iconName()+(istyle?'_'+istyle:'');
+function setAppIcon(){const n=iconFull(),put=(rel,href)=>{let l=document.querySelector('link[rel="'+rel+'"]');if(!l){l=document.createElement('link');l.rel=rel;document.head.appendChild(l)}if(l.getAttribute('href')!==href)l.href=href};
   put('icon','icons/'+n+'-192.png');put('apple-touch-icon','icons/'+n+'-192.png');try{document.cookie='hticon='+n+';path='+location.pathname.replace(/[^/]*$/,'')+';max-age=31536000;SameSite=Lax'}catch(e){}try{const c=navigator.serviceWorker&&navigator.serviceWorker.controller;if(c)c.postMessage({icon:n})}catch(e){}}
 const PRESETS=[['Lime','#aeff03','#7c4dff','#12d6b0'],['Ocean','#38bdf8','#f59e0b','#22c55e'],['Sunset','#ff7a45','#3b82f6','#14b8a6'],['Berry','#ff4d8d','#06b6d4','#a3e635'],['Lavender','#a78bfa','#f472b6','#34d399'],['Gold','#ffc531','#6366f1','#10b981']];
 const DEFC={accent:'#aeff03',money:'#7c4dff',upkeep:'#12d6b0',overdue:'#e8285a'};
@@ -1953,6 +1957,8 @@ document.addEventListener('click',e=>{
   else if(a==='mon'){const n=addMonths(spM+'-01',Number(b.dataset.d)).slice(0,7);if(n<=today().slice(0,7)){spM=n;render()}}
   else if(a==='spending'){seg='spending';spM=today().slice(0,7);goTab('money')}
   else if(a==='theme')setTheme(b.dataset.t,true);
+  else if(a==='icol'){icol=b.dataset.c;try{localStorage.setItem('ht-icol',icol)}catch(e){}setAppIcon();render()}
+  else if(a==='istyle'){istyle=b.dataset.s;try{localStorage.setItem('ht-istyle',istyle)}catch(e){}setAppIcon();render()}
   else if(a==='type'){sheet={c,id:null,d:{...DEF(c),title:sheet.d.title}};drawSheet()}
   else if(a==='chip'&&sheet&&sheet.c==='rres'&&(b.dataset.k==='on'||b.dataset.k==='cookBy')){sheet[b.dataset.k]=b.dataset.v;drawSheet()}
   else if(a==='tog'&&sheet&&sheet.d){const k=b.dataset.k,v=k==='days'?Number(b.dataset.v):b.dataset.v,l=(sheet.d[k]||[]).slice(),i=l.indexOf(v);if(i<0)l.push(v);else l.splice(i,1);sheet.d[k]=l;drawSheet()}
@@ -2065,7 +2071,7 @@ $('scrim').onclick=closeSheet;
 addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(exitOpen())exitStay();else if(sheet&&!cw)closeSheet()});
 $('tundo').onclick=()=>{if(undo)undo();undo=null;$('toast').classList.remove('on')};
 addEventListener('hashchange',route);
-const homeIcon=()=>'<div class="hsi"><img src="icons/'+iconName()+'-192.png" alt="" width="52" height="52"><div><b>Home-screen icon</b><small>Takes on your main colour.</small></div></div><details class="hsd"><summary>Change it on your phone</summary><p><b>Android</b><br>Open the app from your home screen. Chrome notices the new colour and offers to update the icon: tap Update when it asks. If it has not changed after a day, remove the app from your home screen, open the site in Chrome and install it again from the Account tab.</p><p><b>iPhone</b><br>The icon stays the way it was when you added it. To change it, remove the app from your home screen, open the site in Safari, tap Share, then Add to Home Screen.</p></details>';
+const homeIcon=()=>'<div class="hsi"><img src="icons/'+iconFull()+'-192.png" alt="" width="52" height="52"><div><b>Home-screen icon</b><small>Takes on your main colour.</small></div></div><p class="sub" style="margin-top:14px">Icon colour</p>'+'<div class="isw" role="group" aria-label="Icon colour"><button type="button" data-a="icol" data-c="" class="'+(!icol?'on':'')+'">Auto</button>'+Object.keys(ICONS).filter(k=>!/^h\d+d$/.test(k)).map(k=>'<button type="button" data-a="icol" data-c="'+k+'" aria-label="'+k+'" class="'+(k===icol?'on':'')+'" style="background:'+ICONS[k]+'"></button>').join('')+'</div>'+'<p class="sub" style="margin-top:14px">Icon style</p><div class="thm wide" role="group" aria-label="Icon style">'+[['','Classic'],['v','Violet'],['k','Black']].map(o=>'<button type="button" data-a="istyle" data-s="'+o[0]+'" class="'+(o[0]===istyle?'on':'')+'" aria-pressed="'+(o[0]===istyle)+'">'+o[1]+'</button>').join('')+'</div><details class="hsd"><summary>Change it on your phone</summary><p><b>Android</b><br>Open the app from your home screen. Chrome notices the new colour and offers to update the icon: tap Update when it asks. If it has not changed after a day, remove the app from your home screen, open the site in Chrome and install it again from the Account tab.</p><p><b>iPhone</b><br>The icon stays the way it was when you added it. To change it, remove the app from your home screen, open the site in Safari, tap Share, then Add to Home Screen.</p></details>';
 let installEvt=null;const isApp=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;if(!$('gate').hidden)drawGate();else render()});
 addEventListener('appinstalled',()=>{installEvt=null;toast('Installed. Open it from your home screen.',null);render()});

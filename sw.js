@@ -1,22 +1,22 @@
 /* Offline support: keeps the app shell, font and barcode library so the app opens without signal. */
-const CACHE = 'household-v65';
+const CACHE = 'household-v66';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 /* Home-screen icon: the page always links the same manifest address (the one the app was installed with),
    and this fills in the icons for the household's current main colour, so Android can update the installed icon. */
-const ICON_OK = /^(lime|ocean|sunset|berry|lavender|gold|h\d{1,3}[vd])$/;
+const ICON_OK = /^(lime|ocean|sunset|berry|lavender|gold|h\d{1,3}[vd])(_[vk])?$/;
 async function iconNow() {
   try { if (self.cookieStore) { const c = await self.cookieStore.get('hticon'); if (c && ICON_OK.test(c.value)) return c.value; } } catch (x) {}
   try { const r = await caches.match('./__icon'); if (r) { const t = await r.text(); if (ICON_OK.test(t)) return t; } } catch (x) {}
   return 'lime';
 }
 async function manifestNow() {
-  const n = await iconNow(), url = './manifest-' + n + '.webmanifest';
+  const n = await iconNow(), base = n.split('_')[0], url = './manifest-' + base + '.webmanifest';
   let res = await caches.match(url);
   if (!res) { try { res = await fetch(url); if (res.ok) { const c = res.clone(); caches.open(CACHE).then(x => x.put(url, c)); } } catch (x) {} }
   if (!res || !res.ok) return fetch('./manifest-lime.webmanifest');
-  return new Response(await res.text(), { headers: { 'content-type': 'application/manifest+json' } });
+  return new Response((await res.text()).split('icons/' + base + '-').join('icons/' + n + '-'), { headers: { 'content-type': 'application/manifest+json' } });
 }
 self.addEventListener('message', e => {
   const n = e.data && e.data.icon;

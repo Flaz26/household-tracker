@@ -1215,5 +1215,9 @@
 "Food": "Ukudla",
 "Chores today": "Imisebenzi yanamuhla",
 "done": "isiphelile",
-  "Needs a due date": "Idinga usuku lokugcina"
+  "Needs a due date": "Idinga usuku lokugcina",
+  "Icon style": "Isitayela sesithonjana",
+  "Classic": "Esijwayelekile",
+  "Black": "Mnyama",
+  "Icon colour": "Umbala wesithonjana"
 }
