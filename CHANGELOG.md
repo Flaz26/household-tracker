@@ -6,6 +6,9 @@ Versions follow MAJOR.MINOR.PATCH:
 - **Patch** (1.2.1): bug fixes and hotfixes.
 
 Every release before this one is kept on GitHub as a `backup/vX.Y.Z` branch, so the app can be rolled back.
+## 3.26.0
+- Pick your own home-screen icon: choose its colour and a Classic, Violet or Black look. It is saved on this phone.
+
 ## 3.25.0
 - One-off chores no longer need a due date. Tick "Needs a due date" only when you want one.
 

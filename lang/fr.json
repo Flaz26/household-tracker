@@ -1177,5 +1177,9 @@
 "Food": "Cuisine",
 "Chores today": "Tâches du jour",
 "done": "faites",
-  "Needs a due date": "Besoin d’une échéance"
+  "Needs a due date": "Besoin d’une échéance",
+  "Icon style": "Style de l'icône",
+  "Classic": "Classique",
+  "Black": "Noir",
+  "Icon colour": "Couleur de l'icône"
 }

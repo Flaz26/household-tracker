@@ -1178,5 +1178,9 @@
 "Food": "Kos",
 "Chores today": "Take vandag",
 "done": "klaar",
-  "Needs a due date": "Het ’n sperdatum nodig"
+  "Needs a due date": "Het ’n sperdatum nodig",
+  "Icon style": "Ikoonstyl",
+  "Classic": "Klassiek",
+  "Black": "Swart",
+  "Icon colour": "Ikoonkleur"
 }

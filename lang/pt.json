@@ -1177,5 +1177,9 @@
 "Food": "Comida",
 "Chores today": "Tarefas de hoje",
 "done": "feitas",
-  "Needs a due date": "Precisa de prazo"
+  "Needs a due date": "Precisa de prazo",
+  "Icon style": "Estilo do ícone",
+  "Classic": "Clássico",
+  "Black": "Preto",
+  "Icon colour": "Cor do ícone"
 }

@@ -1215,5 +1215,9 @@
 "Food": "Ukutya",
 "Chores today": "Imisebenzi yanamhlanje",
 "done": "igqityiwe",
-  "Needs a due date": "Ifuna umhla wokugqibela"
+  "Needs a due date": "Ifuna umhla wokugqibela",
+  "Icon style": "Isimbo sesithonjana",
+  "Classic": "Esiqhelekileyo",
+  "Black": "Mnyama",
+  "Icon colour": "Umbala wesithonjana"
 }
