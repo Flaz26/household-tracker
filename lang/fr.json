@@ -598,8 +598,8 @@
 "Pick n Pay near me": "Pick n Pay près de chez moi",
 "Pick the chore you would do instead. They get a request to accept.": "Choisissez la tâche que vous feriez à la place. L’autre personne reçoit une demande à accepter.",
 "Pick the shops you like": "Choisissez vos magasins préférés",
-"Pick your shops on the Me tab to see them here.": "Choisissez vos magasins dans l’onglet Moi pour les voir ici.",
-"Pick your shops on the Me tab to see them here. Prices are what your household paid.": "Choisissez vos magasins dans l’onglet Moi pour les voir ici. Les prix sont ceux payés par votre foyer.",
+"Pick your shops on the Household tab to see them here.": "Choisissez vos magasins dans l’onglet Foyer pour les voir ici.",
+"Pick your shops on the Household tab to see them here. Prices are what your household paid.": "Choisissez vos magasins dans l’onglet Foyer pour les voir ici. Les prix sont ceux payés par votre foyer.",
 "Plan it for tonight": "Prévoir pour ce soir",
 "Plan it for {0}": "Prévoir pour {0}",
 "Plan when to cook it": "Prévoir quand la cuisiner",
@@ -1195,5 +1195,11 @@
   "Reminders on this phone": "Rappels sur ce téléphone",
   "A quick walkthrough": "Une visite rapide",
   "Put it on your home screen": "Mettez-la sur l’écran d’accueil",
-  "Sync, currency and calendar": "Synchro, devise et calendrier"
+  "Sync, currency and calendar": "Synchro, devise et calendrier",
+  "One-off": "Ponctuelle",
+  "{0} cooks": "{0} cuisine",
+  "{0} ingredient": "{0} ingrédient",
+  "{0} thing": "{0} chose",
+  "In {0} days": "Dans {0} jours",
+  "The Android app cannot show notifications yet.": "L’app Android ne peut pas encore afficher de notifications."
 }

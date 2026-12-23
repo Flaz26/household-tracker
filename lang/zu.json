@@ -636,8 +636,8 @@
 "Pick n Pay near me": "I-Pick n Pay eseduze nami",
 "Pick the chore you would do instead. They get a request to accept.": "Khetha umsebenzi ongawenza esikhundleni salokho. Bazothola isicelo sokwamukela.",
 "Pick the shops you like": "Khetha izitolo ozithandayo",
-"Pick your shops on the Me tab to see them here.": "Khetha izitolo zakho kuthebhu ethi Mina ukuze uzibone lapha.",
-"Pick your shops on the Me tab to see them here. Prices are what your household paid.": "Khetha izitolo zakho kuthebhu ethi Mina ukuze uzibone lapha. Amanani yilokho umndeni wakho okukhokhile.",
+"Pick your shops on the Household tab to see them here.": "Khetha izitolo zakho kuthebhu ethi Umndeni ukuze uzibone lapha.",
+"Pick your shops on the Household tab to see them here. Prices are what your household paid.": "Khetha izitolo zakho kuthebhu ethi Umndeni ukuze uzibone lapha. Amanani yilokho umndeni wakho okukhokhile.",
 "Plan it for tonight": "Yihlele kusihlwa",
 "Plan it for {0}": "Yihlele ngo-{0}",
 "Plan when to cook it": "Hlela ukuthi uzoyipheka nini",
@@ -1233,5 +1233,11 @@
   "Reminders on this phone": "Izikhumbuzo kule foni",
   "A quick walkthrough": "Uhambo olufushane",
   "Put it on your home screen": "Yifake esikrinini sasekhaya",
-  "Sync, currency and calendar": "Ukuvumelanisa, imali nekhalenda"
+  "Sync, currency and calendar": "Ukuvumelanisa, imali nekhalenda",
+  "One-off": "Kanye nje",
+  "{0} cooks": "{0} uyapheka",
+  "{0} ingredient": "isithako esi-{0}",
+  "{0} thing": "into e-{0}",
+  "In {0} days": "Ezinsukwini ezi-{0}",
+  "The Android app cannot show notifications yet.": "I-app ye-Android ayikwazi okwamanje ukubonisa izaziso."
 }

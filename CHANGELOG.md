@@ -6,6 +6,16 @@ Versions follow MAJOR.MINOR.PATCH:
 - **Patch** (1.2.1): bug fixes and hotfixes.
 
 Every release before this one is kept on GitHub as a `backup/vX.Y.Z` branch, so the app can be rolled back.
+## 3.27.2
+- Changes made while a sync was busy are no longer lost, and a failed sync now tries again by itself.
+- Un-ticking a paid once-off bill also takes it out of Spending, so it is not counted twice.
+- Bills due on the 29th, 30th or 31st keep that day after a short month.
+- Un-ticking a chore no longer leaves it counted as done today.
+- Chores without a due date are counted on Home and no longer say "Today".
+- The app moves on to the new day by itself when it was left open overnight.
+- Household pages: the title sits next to the back arrow, with no extra heading above it.
+- Android app 1.3: the back button goes back one step, "Scan slip" opens the camera, and calendar files and spreadsheets save to Downloads.
+
 ## 3.27.1
 - "Install the app on this phone" no longer shows in Get started when you already use the Android app.
 
