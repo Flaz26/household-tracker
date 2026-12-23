@@ -6,6 +6,9 @@ Versions follow MAJOR.MINOR.PATCH:
 - **Patch** (1.2.1): bug fixes and hotfixes.
 
 Every release before this one is kept on GitHub as a `backup/vX.Y.Z` branch, so the app can be rolled back.
+## 3.26.1
+- The tutorial no longer pops up on the sign-in screen. It shows once you are in.
+
 ## 3.26.0
 - Pick your own home-screen icon: choose its colour and a Classic, Violet or Black look. It is saved on this phone.
 
