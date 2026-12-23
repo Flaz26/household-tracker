@@ -449,7 +449,7 @@ span.rb{display:block;flex:1;min-width:0}
 {
 /* ---------- updates: version.txt on the site names the newest version; when it differs, offer a refresh ---------- */
 try{history.scrollRestoration='manual'}catch(e){}
-const APPV='3.26.0';let updShown=false;
+const APPV='3.26.1';let updShown=false;
 async function checkUpdate(){if(updShown||location.protocol!=='https:'||!navigator.onLine||window.claude)return;
   try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();
     if(/^[0-9][0-9.\-]{3,30}$/.test(v)&&v!==APPV){updShown=true;$('upd').hidden=false}}catch(e){}}
@@ -745,7 +745,7 @@ const TOUR=[['home',0,'Welcome to your household','A quick look around. It takes
   ['money','#view .seg','Money','Keep track of bills and spending, so nothing surprises you at month end.'],
   ['account','[data-a=invnew],[data-a=claim]','Household','See who is in your household and invite more people with a code.']];
 let tourI=-1,tourFrom='home',tourRaf=0;
-function tourMaybe(){if(tourI>=0||!writable||!$('gate').hidden||helperOn())return;let done='',pend='';try{done=localStorage.getItem(tourKey());pend=localStorage.getItem('ht-tour-new')}catch(e){}
+function tourMaybe(){if(tourI>=0||!writable||!$('gate').hidden||(SBMODE&&!HH)||helperOn())return;let done='',pend='';try{done=localStorage.getItem(tourKey());pend=localStorage.getItem('ht-tour-new')}catch(e){}
   if(done)return;if(pend||(!ents('chores').length&&!ents('shopping').length&&!ents('staples').length)){try{localStorage.setItem(tourKey(),'1');localStorage.removeItem('ht-tour-new')}catch(e){}tourFrom='home';tourShow(0)}else{try{localStorage.setItem(tourKey(),'1')}catch(e){}}}
 function tourShow(i){if(tourI<0)tourFrom=tab;tourI=i;let w=$('tour');
   if(!w){w=document.createElement('div');w.id='tour';w.innerHTML='<svg class="tdim" width="100%" height="100%" aria-hidden="true"><defs><mask id="tmask"><rect width="100%" height="100%" fill="#fff"/><rect class="h1" rx="18" fill="#000"/><rect class="h2" rx="16" fill="#000"/></mask></defs><rect width="100%" height="100%" fill="rgba(0,0,0,.8)" mask="url(#tmask)"/></svg><div class="tspot"></div><div class="tspot x"></div><div class="tcap" role="dialog" aria-modal="true" aria-labelledby="tourt"><i class="tarr"></i><div class="tn"></div><h3 id="tourt"></h3><p></p><div class="tb2"><button class="glink" type="button" data-t="skip"></button><button class="btn lime" type="button" data-t="next"></button></div></div>';
