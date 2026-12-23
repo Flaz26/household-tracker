@@ -5,6 +5,8 @@ import android.app.Activity;
 import android.content.Intent;
 import android.graphics.Color;
 import android.net.Uri;
+import android.app.AlertDialog;
+import android.content.res.Configuration;
 import android.os.Bundle;
 import android.view.View;
 import android.webkit.*;
@@ -15,6 +17,34 @@ public class MainActivity extends Activity {
   WebView web;
   ValueCallback<Uri[]> picker;
   PermissionRequest pending;
+
+  class Bridge {
+    @JavascriptInterface public boolean dark() {
+      return (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
+    }
+  }
+
+  @Override public void onConfigurationChanged(Configuration c) {
+    super.onConfigurationChanged(c);
+    web.evaluateJavascript("if(window.applyTheme)applyTheme()", null);
+  }
+
+  /** Asks the site for the newest APK number and offers the download when ours is older. */
+  void checkUpdate() {
+    new Thread(() -> {
+      try {
+        java.net.HttpURLConnection c = (java.net.HttpURLConnection) new java.net.URL(HOME + "apk/version.json").openConnection();
+        c.setConnectTimeout(8000); c.setReadTimeout(8000);
+        java.io.BufferedReader r = new java.io.BufferedReader(new java.io.InputStreamReader(c.getInputStream()));
+        int latest = new org.json.JSONObject(r.readLine()).getInt("code");
+        int mine = getPackageManager().getPackageInfo(getPackageName(), 0).versionCode;
+        if (latest > mine) runOnUiThread(() -> new AlertDialog.Builder(this)
+          .setTitle("New version").setMessage("A new version of the Kinly app is ready.")
+          .setPositiveButton("Update", (d, w) -> startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(HOME + "apk/Kinly.apk"))))
+          .setNegativeButton("Later", null).show());
+      } catch (Exception e) { /* offline or no file yet: try next time */ }
+    }).start();
+  }
 
   @Override protected void onCreate(Bundle b) {
     super.onCreate(b);
@@ -47,7 +77,9 @@ public class MainActivity extends Activity {
         return true;
       }
     });
+    web.addJavascriptInterface(new Bridge(), "KinlyApp");
     web.loadUrl(HOME);
+    checkUpdate();
   }
 
   @Override public void onRequestPermissionsResult(int c, String[] p, int[] g) {

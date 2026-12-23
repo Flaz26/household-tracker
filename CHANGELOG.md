@@ -6,6 +6,13 @@ Versions follow MAJOR.MINOR.PATCH:
 - **Patch** (1.2.1): bug fixes and hotfixes.
 
 Every release before this one is kept on GitHub as a `backup/vX.Y.Z` branch, so the app can be rolled back.
+## 3.27.0
+- The Household tab is now a tidy list of named icons (People, Invite, Look and feel, Notifications and more). Tap one to open it full screen, and use the back arrow to return.
+- The Android app no longer shows install tips meant for Chrome.
+
+## 3.26.2
+- Auto colour mode now follows your phone's dark mode in the Android app.
+
 ## 3.26.1
 - The tutorial no longer pops up on the sign-in screen. It shows once you are in.
 
