@@ -40,6 +40,7 @@ h1{margin:0;font-size:clamp(30px,8vw,40px);line-height:1.05;font-weight:300;lett
 .thm button{width:36px;height:36px;border-radius:50%;border:0;background:none;color:var(--mute);display:grid;place-items:center}
 .thm button.on{background:var(--inv);color:var(--invt)}
 .isw{display:flex;flex-wrap:wrap;gap:8px}.isw button{width:44px;height:44px;border-radius:50%;border:2px solid transparent;box-shadow:inset 0 0 0 2px var(--card)}.isw button:first-child{width:auto;padding:0 14px;border-radius:99px;background:var(--bg);color:var(--ink);font-weight:600}.isw button.on{border-color:var(--inv)}
+.hmenu{display:grid;gap:8px;margin-top:14px}.hmenu button{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:10px 14px;border:0;border-radius:18px;background:var(--card);color:var(--ink);text-align:left}.hmenu button>svg:first-child{flex:none;width:26px;height:26px}.hmenu button>span{flex:1;min-width:0}.hmenu b{display:block;font-size:16px}.hmenu small{display:block;color:var(--mute);font-size:13px}.hmenu button>svg:last-child{flex:none;color:var(--mute)}.hback{display:flex;align-items:center;gap:6px}.hbk{width:44px;height:44px;border:0;border-radius:50%;background:var(--card);color:var(--ink);display:grid;place-items:center}
 .thm.wide{display:flex;width:100%;background:var(--bg)}.thm.wide button{flex:1;width:auto;height:44px;border-radius:99px;display:flex;gap:6px;justify-content:center;align-items:center;font-weight:600;font-size:14px}
 .hbtns{display:flex;gap:8px;flex:none}
 #splash{position:fixed;inset:0;z-index:60;display:grid;place-items:center;cursor:pointer;overflow:hidden}
@@ -449,7 +450,7 @@ span.rb{display:block;flex:1;min-width:0}
 {
 /* ---------- updates: version.txt on the site names the newest version; when it differs, offer a refresh ---------- */
 try{history.scrollRestoration='manual'}catch(e){}
-const APPV='3.26.2';let updShown=false;
+const APPV='3.27.0';let updShown=false;
 async function checkUpdate(){if(updShown||location.protocol!=='https:'||!navigator.onLine||window.claude)return;
   try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();
     if(/^[0-9][0-9.\-]{3,30}$/.test(v)&&v!==APPV){updShown=true;$('upd').hidden=false}}catch(e){}}
@@ -743,7 +744,7 @@ const TOUR=[['home',0,'Welcome to your household','A quick look around. It takes
   ['chores','#view .addb,#view .card','Chores','Add jobs and set them to repeat. Give each one a time: morning, afternoon or evening.'],
   ['shopping','[data-a=scanbar]','Food','Add what you need and tick it off in the shop. Tap the barcode button to scan a product.'],
   ['money','#view .seg','Money','Keep track of bills and spending, so nothing surprises you at month end.'],
-  ['account','[data-a=invnew],[data-a=claim]','Household','See who is in your household and invite more people with a code.']];
+  ['account','.hmenu','Household','See who is in your household and invite more people with a code.']];
 let tourI=-1,tourFrom='home',tourRaf=0;
 function tourMaybe(){if(tourI>=0||!writable||!$('gate').hidden||(SBMODE&&!HH)||helperOn())return;let done='',pend='';try{done=localStorage.getItem(tourKey());pend=localStorage.getItem('ht-tour-new')}catch(e){}
   if(done)return;if(pend||(!ents('chores').length&&!ents('shopping').length&&!ents('staples').length)){try{localStorage.setItem(tourKey(),'1');localStorage.removeItem('ht-tour-new')}catch(e){}tourFrom='home';tourShow(0)}else{try{localStorage.setItem(tourKey(),'1')}catch(e){}}}
@@ -1837,17 +1838,26 @@ function vMe(){
   if(SBMODE&&ME.isOwner&&!ROLEMAP)loadRoles();
   if(SBMODE&&ME.isOwner&&!invCode&&SBC&&!vMe.asked){vMe.asked=true;SBC.from('household_invites').select('code,expires_at').eq('household_id',HH.id).gt('expires_at',new Date().toISOString()).limit(1).then(({data})=>{if(data&&data[0]){invCode=data[0].code;if(tab==='account')render()}})}
   const m=myMember(),M=members(),mg=canManage()&&writable;
-  let h='<div class="card"><div class="grp">'+ic('people',20)+'Household<small>'+M.length+' '+(M.length===1?'person':'people')+'</small></div>';
+  let h='@@people<div class="card"><div class="grp">'+ic('people',20)+'Household<small>'+M.length+' '+(M.length===1?'person':'people')+'</small></div>';
   h+='<div class="hhn"><b><small>Household name</small>'+(hhShort()?'The '+esc(hhShort())+' household':'Not named yet')+'</b>'+(canRename()?'<button type="button" class="btn lite sm" data-a="hhname">'+(hhShort()?'Rename':'Name it')+'</button>':'')+'</div>';
   h+=M.length?'<ul class="rows">'+M.map(([id,o])=>{const n=ents('chores').filter(([,c])=>c.who===o.title&&!c.done).length,mine=m&&m[0]===id,ed=mg||mine;return '<li class="row">'+avatar(o.title,o.color)+'<button class="rb" type="button"'+(ed?' data-a="edit" data-c="members" data-id="'+esc(id)+'"':' disabled style="color:inherit"')+'><b>'+esc(o.title)+(mine?'<span class="you">You</span>':o.uid?'<span class="app2">On the app</span>':'')+'</b><small>'+esc((o.role||'Member')+' · '+n+' open chore'+(n===1?'':'s'))+'</small></button>'+(ed?'<span style="color:var(--mute)">'+svg('<path d="M9 6l6 6-6 6"/>')+'</span>':'')+'</li>'}).join('')+'</ul>':'<p class="empty">No one yet. Add everyone who shares the chores, including people without a phone.</p>';
   if(mg)h+='<button class="btn lime" type="button" data-a="add" data-c="members" style="margin-top:10px;width:100%">'+ic('addp',20)+'Add a person</button>';
   else h+='<p class="note">Only the household owner can add or remove people. You can change your own name and colour.</p>';
   h+='</div>';
-  if(SBMODE){
+  h+='@@invite';if(SBMODE){
     if(ME.isOwner)h+='<div class="card"><p class="sub">'+ic('share')+'Invite someone to the app</p><p class="empty" style="padding:0 0 8px">Share this code or link. They sign in, enter the code, then tap their name under “Which one is you?”.</p>'+(invCode?'<div class="invite"><b>'+esc(invCode)+'</b><small style="color:var(--mute)">valid 14 days</small></div><div class="bk"><button class="btn lime sm" type="button" data-a="invlink">'+ic('link',18)+'Copy invite link</button><button class="btn lite sm" type="button" data-a="invnew">New code</button></div>':'<button class="btn lime" type="button" data-a="invnew" style="width:100%">'+ic('share',18)+'Create an invite code</button>')+'<p class="note" style="margin:10px 0 0">Making a new code cancels the old one. Removing a person also takes away their access.</p></div>';
   }else h+='<div class="card"><p class="sub">'+ic('share')+'Get them on their own phone</p>'+[['1','Add them above','so you can give them chores straight away.'],['2','Tap Share in Claude','at the top of this page, type their email and choose Contributor.'],['3','They open the link','sign in to Claude, and tap their name under “Which one is you?”.']].map(([n,b,t])=>'<div class="mi"><span>'+n+'</span><p><b>'+b+'</b> '+t+'</p></div>').join('')+'</div>';
-  h+=storesCard()+helperCard();
+  h+='@@shops'+storesCard()+helperCard();
   return h}
+/* Household tab: a list of named icon rows; each opens its own full screen with a back arrow */
+let asub='';
+const HUB=[['you','Your details','user','Your name, colour and account'],['people','People','people','Who is in the household'],['invite','Invite','share','Add someone with a code'],['shops','Shops and helper','shopping','Your shops and chore helper'],['look','Look and feel','look','Colours, dark mode and language'],['notif','Notifications','bell','Reminders on this phone'],['tour','Tutorial','reviews','A quick walkthrough'],['install','Install','data','Put it on your home screen'],['data','Your data','data','Sync, currency and calendar']];
+function hubView(h){const parts=h.split('@@'),head=parts.shift(),sec={};for(const p of parts){const k=p.match(/^[a-z]+/)[0];sec[k]=p.slice(k.length)}
+  const ok=HUB.filter(([k])=>sec[k]&&sec[k].replace(/<[^>]+>/g,'').trim());
+  const cur=ok.find(([k])=>k===asub);
+  if(cur)return '<div class="ttl hback"><button type="button" class="hbk" data-a="asub" data-s="" aria-label="Back">'+svg('<path d="M15 5l-7 7 7 7"/>',24)+'</button><h2>'+cur[1]+'</h2></div>'+sec[cur[0]];
+  const ic2=k=>k==='look'?ICON[theme]:k==='bell'?svg('<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21a2 2 0 0 0 4 0"/>'):ic(k);
+  return head+'<div class="hmenu">'+ok.map(([k,n,i,t])=>'<button type="button" data-a="asub" data-s="'+k+'">'+ic2(i)+'<span><b>'+n+'</b><small>'+t+'</small></span>'+svg('<path d="M9 5l7 7-7 7"/>',18)+'</button>').join('')+'</div>'}
 function vAccount(){
   const m=myMember(),nm=myName(),mon=today().slice(0,7),M=members();
   const mine=ents('chores').filter(([,o])=>nm&&o.who===nm),open_=mine.filter(([,o])=>!o.done).length,ticked=mine.filter(([,o])=>String(o.lastDone||'').slice(0,7)===mon).length;
@@ -1855,16 +1865,16 @@ function vAccount(){
   h+=ME.id&&ME.avatarUrl?'<span class="avl"><img alt="" src="'+esc(ME.avatarUrl)+'"></span>':avatar(nm||'You',m&&m[1].color||(custom.accent||'#aeff03'),'avl');
   h+='<div><h3>'+esc(nm||'You')+'</h3><p>'+esc(ME.email||(ME.id?'Signed in with Claude':'Not signed in. Lists are saved on this device only.'))+'</p>'+(ME.isOwner?'<span class="badge">Owner</span>':'')+(m?'<span class="badge" style="background:var(--p2);color:var(--pink);margin-left:6px">'+esc(m[1].role||'Member')+'</span>':'')+'</div></div>';
   h+='<div class="stats"><div><b>'+open_+'</b><small>chores on you</small></div><div><b>'+ticked+'</b><small>ticked this month</small></div></div></section>';
-    if(M.length&&writable)h+='<div class="card"><p class="sub">'+ic('user')+'Which one is you?</p><div class="chips">'+M.filter(([id,o])=>!o.uid||(m&&m[0]===id)).map(([id,o])=>'<button type="button" class="chip'+(m&&m[0]===id?' on':'')+'" data-a="claim" data-id="'+esc(id)+'"><span class="cd" style="background:'+esc(o.color)+';color:'+inkOn(o.color)+'">'+esc(o.title[0].toUpperCase())+'</span>'+esc(o.title)+'</button>').join('')+'</div></div>';
+    h+='@@you';if(M.length&&writable)h+='<div class="card"><p class="sub">'+ic('user')+'Which one is you?</p><div class="chips">'+M.filter(([id,o])=>!o.uid||(m&&m[0]===id)).map(([id,o])=>'<button type="button" class="chip'+(m&&m[0]===id?' on':'')+'" data-a="claim" data-id="'+esc(id)+'"><span class="cd" style="background:'+esc(o.color)+';color:'+inkOn(o.color)+'">'+esc(o.title[0].toUpperCase())+'</span>'+esc(o.title)+'</button>').join('')+'</div></div>';
   if(SBMODE)h+='<div class="card"><p class="sub">'+ic('user')+'Your account</p><p class="empty" style="padding:0 0 10px">Signed in as '+esc(ME.email||'you')+'. Only you can see your email.</p><div class="bk"><button class="btn lite sm" type="button" data-a="signout">Sign out</button>'+(ME.isOwner?'':'<button class="btn lite sm" type="button" data-a="leave" style="color:var(--rose)">Leave household</button>')+'</div></div>';
-  h+='<div class="card"><p class="sub">'+ICON[theme]+'Appearance</p>'+langSelect()+themePicker()+'<p class="sub" style="margin-top:18px">'+svg('<circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.3" fill="currentColor"/><circle cx="12" cy="7.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="10" r="1.3" fill="currentColor"/><path d="M12 21a2.5 2.5 0 0 1 0-5h2a3 3 0 0 0 3-3"/>')+'Colours</p>'+palette()+'<button class="btn lite" type="button" data-a="colors" style="width:100%">'+svg('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>')+'Customise your colours</button>'+(Object.keys(custom).length?'<button class="hintb" type="button" data-a="resetc">Reset to the original colours</button>':'')+homeIcon()+'</div>';
+  h+='@@look<div class="card"><p class="sub">'+ICON[theme]+'Appearance</p>'+langSelect()+themePicker()+'<p class="sub" style="margin-top:18px">'+svg('<circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.3" fill="currentColor"/><circle cx="12" cy="7.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="10" r="1.3" fill="currentColor"/><path d="M12 21a2.5 2.5 0 0 1 0-5h2a3 3 0 0 0 3-3"/>')+'Colours</p>'+palette()+'<button class="btn lite" type="button" data-a="colors" style="width:100%">'+svg('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>')+'Customise your colours</button>'+(Object.keys(custom).length?'<button class="hintb" type="button" data-a="resetc">Reset to the original colours</button>':'')+(window.KinlyApp?'':homeIcon())+'</div>';
   h+=vMe();
-  h+='<div class="card"><p class="sub">'+ic('reviews')+'Tutorial</p><p class="empty" style="padding:0 0 10px">A quick walkthrough of the app.</p><button class="btn lite sm" type="button" data-a="tour">Show tutorial again</button></div>';
-  h+=notifCard();
-  h+=installCard();
-  h+='<div class="card"><p class="sub">'+ic('data')+'Your data</p><p class="empty" style="padding:0">'+(db?(navigator.onLine?'Synced with your household.':'Offline. Changes sync when you reconnect.')+(outbox.length?' '+outbox.length+' waiting.':''):'Saved on this device only.')+' A backup lets you move your lists to another device or app.</p><div class="bk"><button class="btn lite sm" type="button" data-a="backup">Copy backup</button>'+(writable?'<button class="btn lite sm" type="button" data-a="restore">Restore backup</button>':'')+'<button class="btn lite sm" type="button" data-a="icsall">'+svg('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',16)+'Add all to calendar</button></div></div>';
+  h+='@@tour<div class="card"><p class="sub">'+ic('reviews')+'Tutorial</p><p class="empty" style="padding:0 0 10px">A quick walkthrough of the app.</p><button class="btn lite sm" type="button" data-a="tour">Show tutorial again</button></div>';
+  h+='@@notif'+notifCard();
+  h+='@@install'+installCard();
+  h+='@@data<div class="card"><p class="sub">'+ic('data')+'Your data</p><p class="empty" style="padding:0">'+(db?(navigator.onLine?'Synced with your household.':'Offline. Changes sync when you reconnect.')+(outbox.length?' '+outbox.length+' waiting.':''):'Saved on this device only.')+' A backup lets you move your lists to another device or app.</p><div class="bk"><button class="btn lite sm" type="button" data-a="backup">Copy backup</button>'+(writable?'<button class="btn lite sm" type="button" data-a="restore">Restore backup</button>':'')+'<button class="btn lite sm" type="button" data-a="icsall">'+svg('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',16)+'Add all to calendar</button></div></div>';
   h+='<label class="cur">Currency symbol <input id="cur" maxlength="4" value="'+esc(cur)+'" placeholder="R"></label>'+'<p class="ver">Version '+APPV+' · <a href="https://github.com/Flaz26/household-tracker/blob/main/CHANGELOG.md" target="_blank" rel="noopener">What’s new</a></p>';
-  return h}
+  return hubView(h)}
 
 function addMe(n){const ex=ents('members').find(([,o])=>String(o.title).toLowerCase()===n.toLowerCase()&&!o.uid);if(ex){claim(ex[0],true);return ex[1].title}
   const id=uid(),used=ents('members').map(([,o])=>o.color),col=(SWATCH.find(([v])=>!used.includes(v))||SWATCH[0])[0];
@@ -1892,7 +1902,7 @@ function render(remote){
   tourMaybe();
   const st=$('strip');if(st){if(sx!==null&&remote)st.scrollLeft=sx;else{const on=st.querySelector('.on');if(on)st.scrollLeft=on.offsetLeft-(st.clientWidth-on.offsetWidth)/2}}
 }
-function route(){const h={today:'home',me:'account',people:'account'}[location.hash.slice(1)]||location.hash.slice(1);tab=TABS.some(([k])=>k===h)?h:'home';render();scrollTo(0,0)}
+function route(){const h={today:'home',me:'account',people:'account'}[location.hash.slice(1)]||location.hash.slice(1);tab=TABS.some(([k])=>k===h)?h:'home';asub='';render();scrollTo(0,0)}
 document.addEventListener('submit',e=>{if(e.target.id==='pf'){e.preventDefault();pantryAdd($('f-pt').value)}});
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-a]');if(!b)return;const{a,c,id}=b.dataset;
@@ -1992,6 +2002,7 @@ document.addEventListener('click',e=>{
   else if(a==='mcopy'){const o=S.meters[id];if(o&&o.token){try{navigator.clipboard.writeText(o.token.replace(/\s/g,''));toast('Token copied',null)}catch(e){}}}
   else if(a==='gometer'){seg='meters';e.preventDefault();goTab('money')}
   else if(a==='tour')tourShow(0);
+  else if(a==='asub'){asub=b.dataset.s;render();scrollTo(0,0)}
   else if(a==='guideall'){guideAll=!guideAll;render()}
   else if(a==='guideoff'){try{localStorage.setItem(guideKey(),'1')}catch(e){}render();toast('Guide hidden',null)}
   else if(a==='go'){goTab(b.dataset.v)}
@@ -2072,7 +2083,7 @@ addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(exitOpen())exitStay
 $('tundo').onclick=()=>{if(undo)undo();undo=null;$('toast').classList.remove('on')};
 addEventListener('hashchange',route);
 const homeIcon=()=>'<div class="hsi"><img src="icons/'+iconFull()+'-192.png" alt="" width="52" height="52"><div><b>Home-screen icon</b><small>Takes on your main colour.</small></div></div><p class="sub" style="margin-top:14px">Icon colour</p>'+'<div class="isw" role="group" aria-label="Icon colour"><button type="button" data-a="icol" data-c="" class="'+(!icol?'on':'')+'">Auto</button>'+Object.keys(ICONS).filter(k=>!/^h\d+d$/.test(k)).map(k=>'<button type="button" data-a="icol" data-c="'+k+'" aria-label="'+k+'" class="'+(k===icol?'on':'')+'" style="background:'+ICONS[k]+'"></button>').join('')+'</div>'+'<p class="sub" style="margin-top:14px">Icon style</p><div class="thm wide" role="group" aria-label="Icon style">'+[['','Classic'],['v','Violet'],['k','Black']].map(o=>'<button type="button" data-a="istyle" data-s="'+o[0]+'" class="'+(o[0]===istyle?'on':'')+'" aria-pressed="'+(o[0]===istyle)+'">'+o[1]+'</button>').join('')+'</div><details class="hsd"><summary>Change it on your phone</summary><p><b>Android</b><br>Open the app from your home screen. Chrome notices the new colour and offers to update the icon: tap Update when it asks. If it has not changed after a day, remove the app from your home screen, open the site in Chrome and install it again from the Account tab.</p><p><b>iPhone</b><br>The icon stays the way it was when you added it. To change it, remove the app from your home screen, open the site in Safari, tap Share, then Add to Home Screen.</p></details>';
-let installEvt=null;const isApp=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+let installEvt=null;const isApp=()=>!!window.KinlyApp||matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;if(!$('gate').hidden)drawGate();else render()});
 addEventListener('appinstalled',()=>{installEvt=null;toast('Installed. Open it from your home screen.',null);render()});
 async function installApp(){if(installEvt){installEvt.prompt();try{await installEvt.userChoice}catch(e){}installEvt=null;render();return}
@@ -2088,6 +2099,7 @@ document.addEventListener('click',e=>{if(e.defaultPrevented||e.button||e.ctrlKey
 let cw=null;
 const typing=()=>{const a=document.activeElement;return a&&a!==document.body&&$('sheet').contains(a)&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)?a:null};
 function onBack(){if($('sheet').classList.contains('on')){const a=typing();if(a){a.blur();armBack();return}closeSheet(true);armBack();return}
+  if(tab==='account'&&asub){asub='';render();scrollTo(0,0);armBack();return}
   if(tab!=='home'&&$('gate').hidden){goTab('home');armBack();return}
   exitAsk()} // nothing armed now: one more back closes the app
 function armBack(){if(!USECW||cw||exitOpen())return;try{cw=new CloseWatcher();cw.onclose=()=>{cw=null;onBack()}}catch(e){cw=null;USECW=false;addGuard()}} // can't make one: use history guards instead
