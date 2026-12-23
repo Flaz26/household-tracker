@@ -450,7 +450,7 @@ span.rb{display:block;flex:1;min-width:0}
 {
 /* ---------- updates: version.txt on the site names the newest version; when it differs, offer a refresh ---------- */
 try{history.scrollRestoration='manual'}catch(e){}
-const APPV='3.27.0';let updShown=false;
+const APPV='3.27.1';let updShown=false;
 async function checkUpdate(){if(updShown||location.protocol!=='https:'||!navigator.onLine||window.claude)return;
   try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();
     if(/^[0-9][0-9.\-]{3,30}$/.test(v)&&v!==APPV){updShown=true;$('upd').hidden=false}}catch(e){}}
@@ -1867,7 +1867,7 @@ function vAccount(){
   h+='<div class="stats"><div><b>'+open_+'</b><small>chores on you</small></div><div><b>'+ticked+'</b><small>ticked this month</small></div></div></section>';
     h+='@@you';if(M.length&&writable)h+='<div class="card"><p class="sub">'+ic('user')+'Which one is you?</p><div class="chips">'+M.filter(([id,o])=>!o.uid||(m&&m[0]===id)).map(([id,o])=>'<button type="button" class="chip'+(m&&m[0]===id?' on':'')+'" data-a="claim" data-id="'+esc(id)+'"><span class="cd" style="background:'+esc(o.color)+';color:'+inkOn(o.color)+'">'+esc(o.title[0].toUpperCase())+'</span>'+esc(o.title)+'</button>').join('')+'</div></div>';
   if(SBMODE)h+='<div class="card"><p class="sub">'+ic('user')+'Your account</p><p class="empty" style="padding:0 0 10px">Signed in as '+esc(ME.email||'you')+'. Only you can see your email.</p><div class="bk"><button class="btn lite sm" type="button" data-a="signout">Sign out</button>'+(ME.isOwner?'':'<button class="btn lite sm" type="button" data-a="leave" style="color:var(--rose)">Leave household</button>')+'</div></div>';
-  h+='@@look<div class="card"><p class="sub">'+ICON[theme]+'Appearance</p>'+langSelect()+themePicker()+'<p class="sub" style="margin-top:18px">'+svg('<circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.3" fill="currentColor"/><circle cx="12" cy="7.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="10" r="1.3" fill="currentColor"/><path d="M12 21a2.5 2.5 0 0 1 0-5h2a3 3 0 0 0 3-3"/>')+'Colours</p>'+palette()+'<button class="btn lite" type="button" data-a="colors" style="width:100%">'+svg('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>')+'Customise your colours</button>'+(Object.keys(custom).length?'<button class="hintb" type="button" data-a="resetc">Reset to the original colours</button>':'')+(window.KinlyApp?'':homeIcon())+'</div>';
+  h+='@@look<div class="card"><p class="sub">'+ICON[theme]+'Appearance</p>'+langSelect()+themePicker()+'<p class="sub" style="margin-top:18px">'+svg('<circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.3" fill="currentColor"/><circle cx="12" cy="7.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="10" r="1.3" fill="currentColor"/><path d="M12 21a2.5 2.5 0 0 1 0-5h2a3 3 0 0 0 3-3"/>')+'Colours</p>'+palette()+'<button class="btn lite" type="button" data-a="colors" style="width:100%">'+svg('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>')+'Customise your colours</button>'+(Object.keys(custom).length?'<button class="hintb" type="button" data-a="resetc">Reset to the original colours</button>':'')+(inApk()?'':homeIcon())+'</div>';
   h+=vMe();
   h+='@@tour<div class="card"><p class="sub">'+ic('reviews')+'Tutorial</p><p class="empty" style="padding:0 0 10px">A quick walkthrough of the app.</p><button class="btn lite sm" type="button" data-a="tour">Show tutorial again</button></div>';
   h+='@@notif'+notifCard();
@@ -2083,7 +2083,8 @@ addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(exitOpen())exitStay
 $('tundo').onclick=()=>{if(undo)undo();undo=null;$('toast').classList.remove('on')};
 addEventListener('hashchange',route);
 const homeIcon=()=>'<div class="hsi"><img src="icons/'+iconFull()+'-192.png" alt="" width="52" height="52"><div><b>Home-screen icon</b><small>Takes on your main colour.</small></div></div><p class="sub" style="margin-top:14px">Icon colour</p>'+'<div class="isw" role="group" aria-label="Icon colour"><button type="button" data-a="icol" data-c="" class="'+(!icol?'on':'')+'">Auto</button>'+Object.keys(ICONS).filter(k=>!/^h\d+d$/.test(k)).map(k=>'<button type="button" data-a="icol" data-c="'+k+'" aria-label="'+k+'" class="'+(k===icol?'on':'')+'" style="background:'+ICONS[k]+'"></button>').join('')+'</div>'+'<p class="sub" style="margin-top:14px">Icon style</p><div class="thm wide" role="group" aria-label="Icon style">'+[['','Classic'],['v','Violet'],['k','Black']].map(o=>'<button type="button" data-a="istyle" data-s="'+o[0]+'" class="'+(o[0]===istyle?'on':'')+'" aria-pressed="'+(o[0]===istyle)+'">'+o[1]+'</button>').join('')+'</div><details class="hsd"><summary>Change it on your phone</summary><p><b>Android</b><br>Open the app from your home screen. Chrome notices the new colour and offers to update the icon: tap Update when it asks. If it has not changed after a day, remove the app from your home screen, open the site in Chrome and install it again from the Account tab.</p><p><b>iPhone</b><br>The icon stays the way it was when you added it. To change it, remove the app from your home screen, open the site in Safari, tap Share, then Add to Home Screen.</p></details>';
-let installEvt=null;const isApp=()=>!!window.KinlyApp||matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+let installEvt=null;const inApk=()=>!!window.KinlyApp||/; wv\)/.test(navigator.userAgent); // Android app: every APK version runs in a WebView
+const isApp=()=>inApk()||matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;if(!$('gate').hidden)drawGate();else render()});
 addEventListener('appinstalled',()=>{installEvt=null;toast('Installed. Open it from your home screen.',null);render()});
 async function installApp(){if(installEvt){installEvt.prompt();try{await installEvt.userChoice}catch(e){}installEvt=null;render();return}
@@ -2129,7 +2130,7 @@ addEventListener('popstate',()=>{if(USECW)return;
   goTab('home');if(d>1){jumping=true;history.go(-(d-1))}}); // keep one guard, so the next back asks
 armBack();
 $('exityes').onclick=e=>{e.stopPropagation();exitApp()};$('exitno').onclick=e=>{e.stopPropagation();exitStay()};$('exitq').onclick=e=>{if(e.target===e.currentTarget){e.stopPropagation();exitStay()}};
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTheme);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTheme);window.applyTheme=applyTheme; // the Android app calls this when the phone switches mode
 /* installable Android app when the page is hosted on its own https site (not inside Claude's frame) */
 try{if(window.top===window&&(location.protocol==='https:'||location.hostname==='localhost')){const l=document.createElement('link');l.rel='manifest';l.id='mf';setAppIcon();l.href=MF;document.head.appendChild(l);
   if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}}catch(e){}

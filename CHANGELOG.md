@@ -6,6 +6,9 @@ Versions follow MAJOR.MINOR.PATCH:
 - **Patch** (1.2.1): bug fixes and hotfixes.
 
 Every release before this one is kept on GitHub as a `backup/vX.Y.Z` branch, so the app can be rolled back.
+## 3.27.1
+- "Install the app on this phone" no longer shows in Get started when you already use the Android app.
+
 ## 3.27.0
 - The Household tab is now a tidy list of named icons (People, Invite, Look and feel, Notifications and more). Tap one to open it full screen, and use the back arrow to return.
 - The Android app no longer shows install tips meant for Chrome.
