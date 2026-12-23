@@ -40,7 +40,7 @@ h1{margin:0;font-size:clamp(30px,8vw,40px);line-height:1.05;font-weight:300;lett
 .thm button{width:36px;height:36px;border-radius:50%;border:0;background:none;color:var(--mute);display:grid;place-items:center}
 .thm button.on{background:var(--inv);color:var(--invt)}
 .isw{display:flex;flex-wrap:wrap;gap:8px}.isw button{width:44px;height:44px;border-radius:50%;border:2px solid transparent;box-shadow:inset 0 0 0 2px var(--card)}.isw button:first-child{width:auto;padding:0 14px;border-radius:99px;background:var(--bg);color:var(--ink);font-weight:600}.isw button.on{border-color:var(--inv)}
-.hmenu{display:grid;gap:8px;margin-top:14px}.hmenu button{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:10px 14px;border:0;border-radius:18px;background:var(--card);color:var(--ink);text-align:left}.hmenu button>svg:first-child{flex:none;width:26px;height:26px}.hmenu button>span{flex:1;min-width:0}.hmenu b{display:block;font-size:16px}.hmenu small{display:block;color:var(--mute);font-size:13px}.hmenu button>svg:last-child{flex:none;color:var(--mute)}.hback{display:flex;align-items:center;gap:6px}.hbk{width:44px;height:44px;border:0;border-radius:50%;background:var(--card);color:var(--ink);display:grid;place-items:center}
+.hmenu{display:grid;gap:8px;margin-top:14px}.hmenu button{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:10px 14px;border:0;border-radius:18px;background:var(--card);color:var(--ink);text-align:left}.hmenu button>svg:first-child{flex:none;width:26px;height:26px}.hmenu button>span{flex:1;min-width:0}.hmenu b{display:block;font-size:16px}.hmenu small{display:block;color:var(--mute);font-size:13px}.hmenu button>svg:last-child{flex:none;color:var(--mute)}.ttl.hback{justify-content:flex-start;align-items:center;flex-wrap:nowrap}.hsub #hhTitle{display:none}.hbk{width:44px;height:44px;border:0;border-radius:50%;background:var(--card);color:var(--ink);display:grid;place-items:center}
 .thm.wide{display:flex;width:100%;background:var(--bg)}.thm.wide button{flex:1;width:auto;height:44px;border-radius:99px;display:flex;gap:6px;justify-content:center;align-items:center;font-weight:600;font-size:14px}
 .hbtns{display:flex;gap:8px;flex:none}
 #splash{position:fixed;inset:0;z-index:60;display:grid;place-items:center;cursor:pointer;overflow:hidden}
@@ -422,7 +422,7 @@ span.rb{display:block;flex:1;min-width:0}
 .scan .btn,.cook .scan .btn{white-space:normal;line-height:1.15;padding:8px 10px}
 .thm.wide button{height:auto;min-height:44px;padding:4px 8px;line-height:1.1;text-align:center}
 .rb small{display:block;overflow-wrap:anywhere}
-@media(max-width:375px){.tb a{font-size:12px}}
+@media(max-width:375px){.tb a{letter-spacing:-.03em}.tb a.on{font-weight:700}}
 </style></head><body>
 <div id="splash" role="status" aria-label="Loading"><div class="sp-bg"></div><div class="sp-in"><div class="sp-l"><svg class="kl " viewBox="183 190 701 653.4" width="132" height="123" aria-hidden="true"><g class="c1"><polygon class="a p1" points="533.4,190 533.4,312 245,597 183,535"/><polygon class="b p2" points="533.5,190 533.5,312 821.8,597 883.9,535"/></g><g class="c2"><polygon class="b p3" points="533.4,437 533.4,558.7 245,843.3 183,782.4"/><polygon class="a p4" points="533.5,437 533.5,558.7 821.8,843.3 883.8,782.4"/></g><polygon class="d a" points="481.3,740.7 585.1,740.6 585.1,843.4 481.2,843.3"/></svg></div>
 <p class="sp-name" translate="no">Kin<b>ly</b></p><p class="sp-hh" id="sp-hh"></p></div></div>
@@ -450,7 +450,7 @@ span.rb{display:block;flex:1;min-width:0}
 {
 /* ---------- updates: version.txt on the site names the newest version; when it differs, offer a refresh ---------- */
 try{history.scrollRestoration='manual'}catch(e){}
-const APPV='3.27.1';let updShown=false;
+const APPV='3.27.2';let updShown=false;
 async function checkUpdate(){if(updShown||location.protocol!=='https:'||!navigator.onLine||window.claude)return;
   try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();
     if(/^[0-9][0-9.\-]{3,30}$/.test(v)&&v!==APPV){updShown=true;$('upd').hidden=false}}catch(e){}}
@@ -466,8 +466,8 @@ const fmt=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const today=()=>fmt(new Date());
 const parse=s=>{const[y,m,d]=String(s||today()).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
 const addDays=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return fmt(d)};
-const addMonths=(s,n)=>{const d=parse(s),day=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+n);const last=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();d.setDate(Math.min(day,last));return fmt(d)};
-const step=(s,r)=>r==='daily'?addDays(s,1):r==='weekly'?addDays(s,7):r==='monthly'?addMonths(s,1):r==='yearly'?addMonths(s,12):s;
+const addMonths=(s,n,dom)=>{const d=parse(s),day=dom||d.getDate();d.setDate(1);d.setMonth(d.getMonth()+n);const last=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();d.setDate(Math.min(day,last));return fmt(d)};
+const step=(s,r,dom)=>r==='daily'?addDays(s,1):r==='weekly'?addDays(s,7):r==='monthly'?addMonths(s,1,dom):r==='yearly'?addMonths(s,12,dom):s;
 const diff=s=>Math.round((parse(s)-parse(today()))/864e5);
 const nice=s=>parse(s).toLocaleDateString(LOC,{day:'numeric',month:'short'});
 const monthName=m=>parse(m+'-01').toLocaleDateString(LOC,{month:'long',year:'numeric'});
@@ -623,7 +623,7 @@ function occ(d,J){const t=today(),out=[];
     if(j.d===d){out.push({j,t:tOf(o),real:true});if(rep&&ts.length>1)for(const x of ts)if(x>(o.time||''))out.push({j,t:x});continue}
     if(!rep||d<=j.d||d<=t&&j.d<t||d<t)continue;
     const n=Math.round((parse(d)-parse(j.d))/864e5),w=wdays(o);
-    const ok=o.repeat==='daily'||o.repeat==='weekly'&&(w.length?w.includes(parse(d).getDay()):n%7===0)||o.repeat==='monthly'&&parse(d).getDate()===parse(j.d).getDate();
+    const ok=o.repeat==='daily'||o.repeat==='weekly'&&(w.length?w.includes(parse(d).getDay()):n%7===0)||o.repeat==='monthly'&&d===addMonths(j.d,(+d.slice(0,4)-+j.d.slice(0,4))*12+ +d.slice(5,7)-+j.d.slice(5,7));
     if(!ok)continue;
     if(ts.length>1)for(const x of ts)out.push({j,t:x});else out.push({j,t:ts[0]||tOf(o)})}
   return out.sort((a,b)=>(a.t||'99').localeCompare(b.t||'99'))}
@@ -634,14 +634,15 @@ let NS='',outbox=[];const loadOutbox=()=>{try{outbox=JSON.parse(localStorage.get
 function keepLocal(){try{localStorage.setItem(db?'ht-cache'+NS:'ht-data',JSON.stringify(S));localStorage.setItem('ht-outbox'+NS,JSON.stringify(outbox))}catch(e){}}
 const retryable=e=>e&&(e.code==='unavailable'||e.code==='resource_exhausted'||e.code==='revoked');
 const write=op=>{const r=db.collection(op.c).doc(op.id);return op.o?r.set(op.o):r.delete()};
-function queue(op){outbox=outbox.filter(x=>!(x.c===op.c&&x.id===op.id));outbox.push(op);keepLocal();net()}
+function queue(op){outbox=outbox.filter(x=>!(x.c===op.c&&x.id===op.id));outbox.push(op);keepLocal();net();retrySoon()}
+let retryT=null;function retrySoon(){if(!retryT)retryT=setTimeout(()=>{retryT=null;flush()},10000)}
 async function push(op){if(!db){keepLocal();return}
   if(outbox.length||!navigator.onLine){queue(op);return}
   try{await write(op);keepLocal()}catch(e){if(retryable(e))queue(op);else fail(e)}}
 let flushing=false;
 async function flush(){if(!db||flushing||!outbox.length||!navigator.onLine)return;flushing=true;
-  while(outbox.length){try{await write(outbox[0])}catch(e){if(retryable(e))break;fail(e)}outbox.shift();keepLocal()}
-  flushing=false;net()}
+  while(outbox.length){const op=outbox[0];try{await write(op)}catch(e){if(retryable(e))break;fail(e)}outbox=outbox.filter(x=>x!==op);keepLocal()} // the queue may have changed while waiting
+  flushing=false;net();if(outbox.length)retrySoon()}
 function net(){const off=!navigator.onLine,n=outbox.length;$('net').textContent=off?'Offline. '+(n?n+' change'+(n>1?'s':'')+' will sync when you reconnect.':'Showing your saved lists.'):(n?'Syncing '+n+' change'+(n>1?'s':'')+'…':'')}
 addEventListener('online',()=>{net();flush()});addEventListener('offline',net);
 function save(c,id,o,quiet){const pv=S[c][id];if(c==='shopping'&&!pv&&!o.by&&myName())o={...o,by:myName()};S[c][id]=o;if(!quiet)render();push({c,id,o});logAct(c,pv,o)}
@@ -655,15 +656,15 @@ function complete(c,id,el,force){
   const o=S[c][id];if(!o||!writable)return;const before={...o},t=today();let msg,extra=null;
   if(c==='chores'&&!o.done&&!force&&checksLeft(o).length){openChecks(id);return}
   if(el)el.classList.add('pop');buzz();
-  if(c==='chores'){if(o.done){const hs=(o.hist||[]).slice();if(hs.length&&hs[hs.length-1].d===t)hs.pop();save(c,id,{...o,done:false,hist:hs});return}
+  if(c==='chores'){if(o.done){const hs=(o.hist||[]).slice();if(hs.length&&hs[hs.length-1].d===t)hs.pop();const pv=hs[hs.length-1]||{};save(c,id,{...o,done:false,hist:hs,lastDone:pv.d||'',lastBy:pv.by||''});return}
     const hist=[...(o.hist||[]),{d:t,by:myName()||'',at:Date.now(),due:o.due||''}].slice(-100);
     if(o.repeat&&o.repeat!=='none'){const nd=nextDue(o),nx=nd.due,no={...o,due:nx,lastDone:t,lastBy:myName()||'',ticked:[],hist};if(nd.time)no.time=nd.time;save(c,id,no);msg='Nice. Next: '+nice(nx)+(nd.time&&timesOf(o).length>1?' '+nd.time:'')}
     else{save(c,id,{...o,done:true,lastDone:t,lastBy:myName()||'',ticked:[],hist});msg='Chore done'}}
   else if(c==='shopping'){if(!o.got)addPantry(o.title,'shop');save(c,id,{...o,got:!o.got,gotBy:!o.got?myName():''});return}
-  else if(c==='bills'){if(o.paid){save(c,id,{...o,paid:false});return}
+  else if(c==='bills'){if(o.paid){for(const[i,x]of ents('expenses'))if(x.billId===id&&x.date===o.paidOn)remove('expenses',i);save(c,id,{...o,paid:false,paidOn:''});return}
     const amt=Number(o.amount)||0;extra=uid();save('expenses',extra,{title:o.title,amount:amt,date:t,cat:'Bills',billId:id,created:Date.now()},true);
     if(o.repeat==='once'){save(c,id,{...o,paid:true,paidOn:t,paidAmt:amt});msg='Paid and added to spending'}
-    else{const nx=step(o.due,o.repeat);save(c,id,{...o,due:nx,paidOn:t,paidAmt:amt});msg='Paid. Next due '+nice(nx)}}
+    else{const dom=o.dom||parse(o.due).getDate(),nx=step(o.due,o.repeat,dom);save(c,id,{...o,due:nx,dom,paidOn:t,paidAmt:amt});msg='Paid. Next due '+nice(nx)}}
   else if(c==='upkeep'){save(c,id,{...o,last:t,doneOn:t});msg='Done. Next in '+(Number(o.every)||6)+' months'}
   toast(msg,()=>{save(c,id,before);if(extra)remove('expenses',extra)});
 }
@@ -792,7 +793,7 @@ function tourEnd(){tourI=-1;const w=$('tour');if(w)w.hidden=true;try{localStorag
   })();
 
 function todayCard(){const t=today(),me=myName(),mine=me&&scope==='mine';
-  const cj=jobs().filter(j=>j.c==='chores'&&open(j.c,j.o)&&j.d<=t&&(!mine||j.o.who===me||!j.o.who)),late=cj.filter(j=>j.d<t).length;
+  const cj=jobs().filter(j=>j.c==='chores'&&open(j.c,j.o)&&(!j.d||j.d<=t)&&(!mine||j.o.who===me||!j.o.who)),late=cj.filter(j=>j.d<t).length;
   const shop=ents('shopping').filter(([,o])=>!o.got).length,wk=addDays(t,7);
   const bills=ents('bills').filter(([,o])=>!o.paid&&o.due&&o.due<=wk).length;
   if(!cj.length&&!shop&&!bills)return'';
@@ -851,7 +852,7 @@ function ev(j,pt){const{c,id,o,d}=j,late=d<today(),ro=pt!==undefined;
 function row(c,id,o,meta,right,isDone,noTick,top){
   return '<li class="row'+(isDone?' done':'')+'">'+(noTick?'':'<button class="tick" type="button" data-a="done" data-c="'+c+'" data-id="'+esc(id)+'" aria-label="Mark done"'+(writable?'':' disabled')+'>'+CHECK+'</button>')+'<button class="rb" type="button" data-a="edit" data-c="'+c+'" data-id="'+esc(id)+'"'+(noTick?' style="padding-left:6px"':'')+'>'+(top||'')+'<b translate="no">'+esc(o.title)+'</b><small>'+meta+'</small></button>'+right+'</li>'}
 const whoDot=(n,lbl)=>{if(!n||members().length<2)return'';const m=memberBy(n);return '<span class="who" title="'+esc(tr(lbl)+' '+n)+'" aria-label="'+esc(tr(lbl)+' '+n)+'">'+avatar(n,m&&m[1].color,'dotc')+'</span>'};
-const dateTop=o=>'<span class="dtop"><span>'+esc(when(o.due)[0])+'</span><span>'+esc(tOf(o))+'</span></span>';
+const dateTop=o=>'<span class="dtop"><span>'+esc(o.due?when(o.due)[0]:'')+'</span><span>'+esc(tOf(o))+'</span></span>';
 const duePill=d=>{const[w,k]=when(d);return '<span class="pill '+k+'">'+esc(w)+'</span>'};
 
 function vChores(){
@@ -892,7 +893,7 @@ function openHist(id){if(!S.chores[id])return;sheet={c:'hist',id};drawSheet();sh
 function drawHist(){const s=sheet,o=S.chores[s.id];if(!o){closeSheet();return}const H=choreHist(o).slice().sort((a,b)=>b.d.localeCompare(a.d)||(b.at||0)-(a.at||0));
   const cnt={};for(const x of H)if(x.by)cnt[x.by]=(cnt[x.by]||0)+1;const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]);
   const onTime=H.filter(x=>x.due&&x.d<=x.due).length,timed=H.filter(x=>x.due).length,rv=(o.reviews||[]);
-  let h='<div class="grab"></div><h2 translate="no">'+esc(o.title)+'</h2><p class="hintp" style="margin-top:0">'+spans([o.who||'Anyone',o.repeat&&o.repeat!=='none'?cap(o.repeat):'Once',o.done?'':'next '+nice(o.due)])+'</p>';
+  let h='<div class="grab"></div><h2 translate="no">'+esc(o.title)+'</h2><p class="hintp" style="margin-top:0">'+spans([o.who||'Anyone',o.repeat&&o.repeat!=='none'?cap(o.repeat):'Once',o.done||!o.due?'':'next '+nice(o.due)])+'</p>';
   h+='<div class="hstat"><div><b>'+H.length+'</b><small>times done</small></div>'+(timed?'<div><b>'+Math.round(onTime/timed*100)+'%</b><small>on time</small></div>':'')+(avgStars(o)?'<div><b>★ '+avgStars(o)+'</b><small>rating</small></div>':'')+'</div>';
   if(top.length>1)h+='<p class="fl">Who did it</p><div class="gm">'+top.map(([p,n])=>'<span>'+esc(p)+' · '+n+'</span>').join('')+'</div>';
   h+='<p class="fl">History</p>'+(H.length?'<ul class="chkl hl">'+H.map(x=>{const late=x.due&&x.due<x.d?Math.round((parse(x.d)-parse(x.due))/864e5):0,rr=rv.filter(y=>y&&y.of===x.d);
@@ -928,7 +929,7 @@ function vMoney(){
     h+='<div class="panel sum"><p>Bills still to pay this month</p><div class="big">'+esc(money(owe))+'</div><div class="sbar"><i style="width:'+p+'%;background:var(--violet)"></i></div><p>'+esc(money(paid))+' paid so far · '+p+'%</p></div>';
     if(!E.length)h+='<div class="card"><p class="empty">No bills yet. Add rent, utilities, insurance and subscriptions. Paying one adds it to Spending.</p><button class="btn lime" data-a="add" data-c="bills" type="button">Add a bill '+ARROW+'</button></div>';
     else{E.sort((a,b)=>(!!a[1].paid-!!b[1].paid)||String(a[1].due).localeCompare(b[1].due));
-      h+='<div class="card"><ul class="rows">'+E.map(([id,o])=>row('bills',id,o,esc((o.repeat==='once'?'One-off':cap(o.repeat))+(o.paid?'':' · '+when(o.due)[0])),'<span class="amt">'+esc(money(o.amount))+'</span>',o.paid)).join('')+'</ul></div>'}
+      h+='<div class="card"><ul class="rows">'+E.map(([id,o])=>row('bills',id,o,spans([o.repeat==='once'?'One-off':cap(o.repeat),o.paid?'':when(o.due)[0]]),'<span class="amt">'+esc(money(o.amount))+'</span>',o.paid)).join('')+'</ul></div>'}
   }else if(seg==='meters'){h+=vMeters()
   }else if(seg==='spending'){
     const L=spent(spM).sort((a,b)=>String(b[1].date).localeCompare(a[1].date)),tot=L.reduce((s,[,o])=>s+(Number(o.amount)||0),0),last=addMonths(spM+'-01',-1).slice(0,7),prev=spent(last).reduce((s,[,o])=>s+(Number(o.amount)||0),0);
@@ -977,7 +978,7 @@ function vMeals(){const t=today(),ws=addDays(t,mW*7),days=[...Array(7)].map((_,i
   let h='<div class="wkn"><button type="button" class="ib" data-a="mweek" data-v="-1" aria-label="Previous week">'+svg('<path d="M15 6l-6 6 6 6"/>')+'</button><b>'+esc(lbl)+'<small>'+esc(nice(ws))+' – '+esc(nice(days[6]))+'</small></b><button type="button" class="ib" data-a="mweek" data-v="1" aria-label="Next week">'+svg('<path d="M9 6l6 6-6 6"/>')+'</button></div>';
   if(writable)h=cookCard()+h;
   h+='<div class="card"><ul class="rows meals">'+days.map(d=>{const m=S.meals[d],past=d<t,n=(m&&m.ingr||[]).length;
-    return '<li class="row'+(d===t?' tday':'')+(past?' done':'')+'"><span class="mday"><small>'+esc(dayName(d))+'</small><b>'+parse(d).getDate()+'</b></span><button class="rb" type="button" data-a="meal" data-v="'+d+'"'+(writable?'':' disabled')+'><b>'+(m?esc(m.title):'<span class="mplan">'+(writable?'+ Plan a meal':'Nothing planned')+'</span>')+'</b><small>'+esc(m?[d===t?'Tonight':'',m.cook?m.cook+' cooks':'',n?n+' ingredient'+(n>1?'s':''):''].filter(Boolean).join(' · '):d===t?'Tonight':'')+'</small></button></li>'}).join('')+'</ul></div>';
+    return '<li class="row'+(d===t?' tday':'')+(past?' done':'')+'"><span class="mday"><small>'+esc(dayName(d))+'</small><b>'+parse(d).getDate()+'</b></span><button class="rb" type="button" data-a="meal" data-v="'+d+'"'+(writable?'':' disabled')+'><b>'+(m?esc(m.title):'<span class="mplan">'+(writable?'+ Plan a meal':'Nothing planned')+'</span>')+'</b><small>'+spans(m?[d===t?'Tonight':'',m.cook?m.cook+' cooks':'',n?n+' ingredient'+(n>1?'s':''):'']:[d===t?'Tonight':''])+'</small></button></li>'}).join('')+'</ul></div>';
   const fut=days.filter(d=>d>=t),need=mealNeed(fut),planned=fut.some(d=>S.meals[d]&&(S.meals[d].ingr||[]).length);
   if(writable&&need.length)h+='<button class="btn lime" type="button" data-a="mealshop" style="width:100%;margin:0 0 14px">'+ic('shopping',20)+'Add '+need.length+' ingredient'+(need.length>1?'s':'')+' to the shopping list</button>';
   else if(planned)h+='<p class="hint">Everything for '+(mW?'these days':'the next 7 days')+' is on the shopping list.</p>';
@@ -1020,7 +1021,7 @@ function addMealItems(){const t=today(),ws=addDays(t,mW*7),ds=[...Array(7)].map(
   actQ.push('added '+need.length+' meal ingredient'+(need.length>1?'s':'')+' to the shopping list');clearTimeout(actT);actT=setTimeout(flushAct,1500);
   render();buzz();toast('Added '+need.length+' item'+(need.length>1?'s':'')+' to the list',()=>{bulk=true;try{for(const id of ids)if(S.shopping[id])remove('shopping',id)}finally{bulk=false}render()})}
 function tonightCard(){const m=S.meals[today()];if(!m)return'';const n=(m.ingr||[]).length;
-  return '<button type="button" class="card ratec" data-a="gomeals">'+svg(IPOT,20)+'<span><b>Tonight: '+esc(m.title)+'</b><small>'+esc([m.cook?m.cook+' cooks':'Nobody picked to cook yet',n?n+' ingredient'+(n>1?'s':''):''].filter(Boolean).join(' · '))+'</small></span>'+ARROW+'</button>'}
+  return '<button type="button" class="card ratec" data-a="gomeals">'+svg(IPOT,20)+'<span><b>Tonight: '+esc(m.title)+'</b><small>'+spans([m.cook?m.cook+' cooks':'Nobody picked to cook yet',n?n+' ingredient'+(n>1?'s':''):''])+'</small></span>'+ARROW+'</button>'}
 
 /* ---------- helper mode: a locked view on a shared phone (or for someone whose role is Helper) ----------
    It only changes what this screen shows. It is not a separate account. */
@@ -1119,9 +1120,11 @@ function reportCard(L,by,m){if(!L.length)return'';const tot=L.reduce((s,[,o])=>s
   h+='<p class="fl">Where you spent most</p><ul class="repl">'+top.map(([k,v])=>'<li><span>'+esc(k)+'</span><b>'+esc(money(v))+'</b></li>').join('')+'</ul>';
   if(Object.keys(pb).length&&ch.length)h+='<p class="fl">Compared with '+esc(lm)+(isNow?' (so far)':'')+'</p><ul class="repl">'+ch.map(([k,d])=>'<li><span>'+esc(k)+'</span><b class="'+(d>0?'up':'dn')+'">'+(d>0?'▲ ':'▼ ')+esc(money(Math.abs(d)))+'</b></li>').join('')+'</ul>';
   return h+'<button type="button" class="btn lite sm" data-a="csv" style="margin-top:12px">'+svg('<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>',16)+'Download for a spreadsheet</button></div>'}
+function dlFile(name,type,txt){if(window.KinlyApp&&KinlyApp.save)return KinlyApp.save(name,type,txt);
+  const u=URL.createObjectURL(new Blob([txt],{type})),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(u);a.remove()},2000)}
 function exportCsv(m){const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"',rows=[['Date','Shop','Category','Amount','Items'].join(',')];
   for(const[,o]of spent(m).sort((a,b)=>String(a[1].date).localeCompare(b[1].date)))for(const[k,v]of parts(o))rows.push([q(o.date),q(o.title),q(k),r2(v).toFixed(2),q((o.items||[]).filter(x=>(o.split?x.c===k:true)).map(x=>x.n).join('; '))].join(','));
-  const u=URL.createObjectURL(new Blob(['﻿'+rows.join('\r\n')],{type:'text/csv'})),a=document.createElement('a');a.href=u;a.download='household-spending-'+m+'.csv';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(u);a.remove()},2000);toast('Saved '+(rows.length-1)+' lines for '+monthName(m),null)}
+  dlFile('household-spending-'+m+'.csv','text/csv','﻿'+rows.join('\r\n'));toast('Saved '+(rows.length-1)+' lines for '+monthName(m),null)}
 
 /* ---------- reading a slip: Claude (inside Claude), the household's slip reader (Gemini, signed in), or this phone ---------- */
 let slipCloud=true;
@@ -1384,7 +1387,7 @@ function gcalUrl(x){const end=fmt(new Date(parse(x.d).getTime()+864e5));return '
 const icsEsc=t=>String(t).replace(/[\;,]/g,m=>'\\'+m).replace(/\n/g,'\\n');
 function icsFor(list){const st=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
   return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Kinly//EN','CALSCALE:GREGORIAN',...list.flatMap(([k,x])=>['BEGIN:VEVENT','UID:'+k+'@household-tracker','DTSTAMP:'+st,...(x.tm?['DTSTART:'+tStart(x),'DTEND:'+tEnd(x)]:['DTSTART;VALUE=DATE:'+ymd(x.d),'DTEND;VALUE=DATE:'+ymd(fmt(new Date(parse(x.d).getTime()+864e5)))]),'SUMMARY:'+icsEsc(x.t),'DESCRIPTION:'+icsEsc(x.det),...(x.rr?['RRULE:FREQ='+x.rr]:[]),'END:VEVENT']),'END:VCALENDAR'].join('\r\n')}
-function dlIcs(name,list){const u=URL.createObjectURL(new Blob([icsFor(list)],{type:'text/calendar'})),a=document.createElement('a');a.href=u;a.download=name+'.ics';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(u);a.remove()},2000)}
+function dlIcs(name,list){dlFile(name+'.ics','text/calendar',icsFor(list))}
 function calBlock(c,id){const x=calInfo(c,id);if(!x)return'';return '<div class="calb"><span>'+svg('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',18)+'Add to calendar</span><a class="chip sm" target="_blank" rel="noopener noreferrer" href="'+esc(gcalUrl(x))+'">Google</a><button type="button" class="chip sm" data-a="icsone">Other (file)</button></div>'}
 function exportAll(){const me=myName(),L=[];for(const c of['bills','upkeep','chores'])for(const[id]of ents(c)){const o=S[c][id];if(c==='chores'&&(o.done||(me&&o.who&&o.who!==me)))continue;if(c==='bills'&&o.paid)continue;const x=calInfo(c,id);if(x)L.push([c+'-'+id,x])}
   if(!L.length)return toast('Nothing with a date to add yet',null);dlIcs('household-calendar',L);toast('Calendar file with '+L.length+' item'+(L.length>1?'s':'')+'. Open it to add them.',null)}
@@ -1400,7 +1403,7 @@ function vUpkeep(){let h='';{
 
 /* ---------- sheet (add / edit) ---------- */
 const DEF=c=>c==='chores'?{title:'',who:'',repeat:'weekly',due:sel>=today()?sel:today(),hasDue:''}:c==='shopping'?{title:'',qty:'',cat:'Pantry'}:c==='bills'?{title:'',amount:'',repeat:'monthly',due:today()}:c==='expenses'?{title:'',amount:'',date:today(),cat:'Groceries'}:c==='members'?{title:'',role:'Adult',color:SWATCH[ents('members').length%SWATCH.length][0]}:{title:'',every:6,last:today()};
-let sheetHist=false;let USECW=typeof CloseWatcher==='function';
+let sheetHist=false;let USECW=!!(window.KinlyApp&&KinlyApp.exit)||typeof CloseWatcher==='function';
 function showSheet(){$('sheet').classList.remove('full');$('sfull').classList.remove('on');$('sheet').classList.add('on');$('scrim').classList.add('on');if(!USECW&&!sheetHist){try{history.pushState({sheet:1},'');sheetHist=true}catch(e){}}}
 function openSheet(c,id){if(!writable)return;if(c==='members'&&!id&&!canManage()){toast('Only the household owner can add people',null);return}sheet={c,id:id||null,d:id?{...S[c][id]}:DEF(c)};drawSheet();showSheet();setTimeout(()=>{const t=$('sheet').querySelector('[name=title]');t&&!id&&t.focus()},330)}
 function closeSheet(fromBack){panScan=0;stopCook();if(sheetHist&&fromBack!==true){sheetHist=false;try{history.back()}catch(e){}}else if(fromBack===true)sheetHist=false;stopCam();if(sheet&&sheet.ctl)sheet.ctl.abort();if(sheet&&sheet.img)URL.revokeObjectURL(sheet.img);sheet=null;$('sheet').classList.remove('on','full');$('sheet').style.transform='';$('sfull').classList.remove('on');$('scrim').classList.remove('on');}
@@ -1489,6 +1492,7 @@ function submitSheet(){
       if(f){if(o.who===myName()){if(!sheet.okLoad){sheet.okLoad=true;$('err').textContent=fairMsg(o.who,f,true)+' Tap Save again to take it anyway.';return}}
         else{o.ask={to:o.who,by:myName()||'Someone',at:Date.now()};o.who='';pn=' · '+o.ask.to+' has a lot already, so they are asked to OK it'}}}
     if(o.who&&o.ask)delete o.ask}
+  if(c==='bills'&&id&&S.bills[id]&&o.due!==S.bills[id].due)delete o.dom;
   const nid=id||uid();if(!id)o.created=Date.now();
   if(c==='chores'&&id&&o.due>=today()){const p=S.chores[id]||{};o.done=!!(o.repeat==='none'&&p.lastDone&&o.due===p.due&&p.repeat!=='none')}
   if(c==='members'){if(ents('members').some(([i,x])=>i!==id&&String(x.title).toLowerCase()===o.title.toLowerCase())){$('err').textContent='There is already a member called '+o.title+'.';return}
@@ -1512,7 +1516,7 @@ function whereBlock(s){const t=String(s.d&&s.d.title||'').trim();if(!t)return'';
   let list=myStores.length?[...myStores]:[];for(const x of (s.stores||[]))if(!list.some(y=>y.toLowerCase()===x.toLowerCase()))list.push(x);for(const x of Object.keys(at))if(!list.includes(x))list.push(x);
   if(!list.length)list=['Checkers','Pick n Pay','Woolworths','Spar'];list=list.slice(0,6);
   const known=list.filter(x=>x in at),cheap=known.length>1?known.reduce((a,b)=>at[b]<at[a]?b:a):'';
-  let h='<div class="where"><b>'+svg('<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',18)+'Where to buy</b><p>'+((s.stores||[]).length?'Usually sold at '+esc(s.stores.join(', '))+'. ':'')+(myStores.length?'Your shops first.':'Pick your shops on the Me tab to see them here.')+' Prices are what your household paid.</p><ul class="wl">';
+  let h='<div class="where"><b>'+svg('<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',18)+'Where to buy</b><p>'+((s.stores||[]).length?'Usually sold at '+esc(s.stores.join(', '))+'. ':'')+(myStores.length?'Your shops first.':'Pick your shops on the Household tab to see them here.')+' Prices are what your household paid.</p><ul class="wl">';
   for(const n of list){const dm=storeDomain(n),srch=dm?'https://www.google.com/search?q='+q+'+site%3A'+dm:'https://www.google.com/search?q='+encodeURIComponent(t+' '+n);
     h+='<li><span class="wn">'+(myStores[0]===n?'★ ':'')+esc(n)+(n in at?'<small>'+esc(money(at[n]))+(n===cheap?' · cheapest':'')+'</small>':'')+'</span>'+
       '<a class="chip sm" href="'+srch+'"'+ext+' aria-label="Find '+esc(t)+' at '+esc(n)+'">Find</a><a class="chip sm" href="https://www.google.com/maps/search/'+encodeURIComponent(n+' near me')+'"'+ext+' aria-label="'+esc(n)+' near me">Map</a>'+
@@ -1557,12 +1561,12 @@ function onActivity(m){const ids=Object.keys(m);if(!seenAct){seenAct=new Set(ids
   if(!fresh.length)return;const o=fresh[fresh.length-1],msg=o.who+' '+o.text+(fresh.length>1?' (+'+(fresh.length-1)+' more)':'');
   if(sheet&&sheet.c==='activity'){drawSheet();markRead()}else toast(msg,null);
   if(document.hidden&&!pushIsOn()&&'Notification' in window&&Notification.permission==='granted')navigator.serviceWorker&&navigator.serviceWorker.ready.then(r=>r.showNotification('Kinly',{body:msg,tag:'hh-act',icon:'icon-192.png'})).catch(()=>{})}
-const ago=t=>{const m=Math.round((Date.now()-t)/60000);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':nice(new Date(t).toISOString().slice(0,10))};
+const ago=t=>{const m=Math.round((Date.now()-t)/60000);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':nice(fmt(new Date(t)))};
 function actRows(L,r){return '<ul class="acts-l">'+L.map(([,o])=>{const mem=ents('members').find(([,x])=>x.title===o.who),col=mem&&mem[1].color||'#3a3a3a';
   return '<li class="'+((o.at||0)>r&&!mineAct(o)?'new':'')+'"><span class="av" style="background:'+esc(col)+';color:'+inkOn(col)+'">'+esc(String(o.who||'?').slice(0,1).toUpperCase())+'</span><p>'+esc((mineAct(o)?'You':o.who)+' '+o.text)+'<small>'+esc(ago(o.at||0))+'</small></p></li>'}).join('')+'</ul>'}
 function drawAct(){const L=ents('activity').sort((a,b)=>(b[1].at||0)-(a[1].at||0)).slice(0,60);
   let h='<div class="grab"></div><h2>Household <b>activity</b></h2>';
-  if(SBMODE&&!pushIsOn())h+='<p class="fl" style="margin-top:0">Want an alert on your phone when something happens? <button type="button" class="glink" data-a="pushon" style="color:var(--pk)">Turn on notifications</button></p>';
+  if(SBMODE&&canPush()&&!pushIsOn())h+='<p class="fl" style="margin-top:0">Want an alert on your phone when something happens? <button type="button" class="glink" data-a="pushon" style="color:var(--pk)">Turn on notifications</button></p>';
   h+=L.length?actRows(L,sheet.read):'<p class="empty">Nothing yet. When someone adds, buys, finishes or pays something, it shows here.</p>';
   $('sheet').innerHTML=h+'<div class="acts"><button type="button" class="btn" data-a="cancel">Done</button></div>'}
 function actCard(){const L=ents('activity').sort((a,b)=>(b[1].at||0)-(a[1].at||0)).slice(0,4);if(!L.length||!(SBMODE||db))return'';
@@ -1575,7 +1579,7 @@ const canPush=()=>'Notification' in window&&'serviceWorker' in navigator&&'PushM
 const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent);
 function notifCard(){let t,btn='';
   if(!SBMODE)t='Notifications work in the signed-in app (flaz26.github.io/household-tracker).';
-  else if(!canPush())t=isIOS()&&!isApp()?'On iPhone, first add the app to your Home Screen (Share, then Add to Home Screen), then open it from there to turn notifications on.':'This browser cannot show notifications. Open the app in Chrome, or install it.';
+  else if(!canPush())t=isIOS()&&!isApp()?'On iPhone, first add the app to your Home Screen (Share, then Add to Home Screen), then open it from there to turn notifications on.':inApk()?'The Android app cannot show notifications yet.':'This browser cannot show notifications. Open the app in Chrome, or install it.';
   else if(pushIsOn()){t='On for this phone. You get a notification when someone else adds, buys, finishes or pays something.';btn='<button type="button" class="btn lite sm" data-a="pushtest">Send me a test</button><button type="button" class="btn lite sm" data-a="pushoff">Turn off</button>'}
   else if(Notification.permission==='denied')t='Notifications are blocked for this app. Allow them in your phone settings (Apps, then Chrome or Kinly, then Notifications), then come back here.';
   else{t='Get a notification when someone in your household adds, buys, finishes or pays something, even when the app is closed.';btn='<button type="button" class="btn lime" data-a="pushon">'+svg('<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',18)+'Turn on notifications</button>'}
@@ -1888,7 +1892,7 @@ async function backup(){const txt=JSON.stringify({app:'household-tracker',v:1,at
 
 /* ---------- render & events ---------- */
 function render(remote){
-  updBell();drawTitle();if($('gate').hidden)hideSplash();
+  document.body.classList.toggle('hsub',tab==='account'&&!!asub);updBell();drawTitle();if($('gate').hidden)hideSplash();
   for(const a of document.querySelectorAll('#tabs a')){const on=a.dataset.v===tab;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
   if(tab!==lastTab){const i=TABS.findIndex(([k])=>k===tab),b=$('bub');$('tabbar').style.setProperty('--ni',i);b.innerHTML=svg(P[tab],24,2.2);if(lastTab){b.classList.remove('go');void b.offsetWidth;b.classList.add('go')}lastTab=tab}
   if(remote&&document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#quick,.cur'))return;
@@ -2005,7 +2009,7 @@ document.addEventListener('click',e=>{
   else if(a==='asub'){asub=b.dataset.s;render();scrollTo(0,0)}
   else if(a==='guideall'){guideAll=!guideAll;render()}
   else if(a==='guideoff'){try{localStorage.setItem(guideKey(),'1')}catch(e){}render();toast('Guide hidden',null)}
-  else if(a==='go'){goTab(b.dataset.v)}
+  else if(a==='go'){goTab(b.dataset.v);if(tab==='account'){asub='shops';render()}}
   else if(a==='install')installApp();
   else if(a==='budgets'){const d={};for(const k of SPEND){const v=budgetOf(k);if(v)d['b_'+k.replace(/\W/g,'')]=String(v)}sheet={c:'budgets',d};drawSheet();showSheet()}
   else if(a==='staples'){sheet={c:'staples',d:{st:''}};drawSheet();showSheet()}
@@ -2099,11 +2103,13 @@ function goTab(h){try{history.replaceState(history.state,'',location.pathname+lo
 document.addEventListener('click',e=>{if(e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey)return;const a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;const h=a.getAttribute('href').slice(1);if(!h||h.includes('='))return;e.preventDefault();goTab(h)},true);
 let cw=null;
 const typing=()=>{const a=document.activeElement;return a&&a!==document.body&&$('sheet').contains(a)&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)?a:null};
-function onBack(){if($('sheet').classList.contains('on')){const a=typing();if(a){a.blur();armBack();return}closeSheet(true);armBack();return}
+function onBack(){if(!$('cq').hidden){askDone(false);armBack();return}if(tourI>=0){tourEnd();armBack();return}
+  if($('sheet').classList.contains('on')){const a=typing();if(a){a.blur();armBack();return}closeSheet(true);armBack();return}
   if(tab==='account'&&asub){asub='';render();scrollTo(0,0);armBack();return}
   if(tab!=='home'&&$('gate').hidden){goTab('home');armBack();return}
   exitAsk()} // nothing armed now: one more back closes the app
-function armBack(){if(!USECW||cw||exitOpen())return;try{cw=new CloseWatcher();cw.onclose=()=>{cw=null;onBack()}}catch(e){cw=null;USECW=false;addGuard()}} // can't make one: use history guards instead
+const NBACK=!!(window.KinlyApp&&KinlyApp.exit);window.kinlyBack=()=>{if(exitOpen())KinlyApp.exit();else onBack()}; // the Android app sends its back button here
+function armBack(){if(NBACK||!USECW||cw||exitOpen())return;try{cw=new CloseWatcher();cw.onclose=()=>{cw=null;onBack()}}catch(e){cw=null;USECW=false;addGuard()}} // can't make one: use history guards instead
 const gDepth=()=>history.state&&history.state.htg?history.state.d||1:0;
 let curD=gDepth(),jumping=false;
 /* a CloseWatcher is re-made on a tap so the back button treats it as user-made */
@@ -2118,7 +2124,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('cq').hidden){e.
 function exitOpen(){return !$('exitq').hidden}
 function exitAsk(){$('exitq').hidden=false;setTimeout(()=>$('exitno').focus(),50)}
 function exitStay(){$('exitq').hidden=true;addGuard()}
-function exitApp(){$('exitq').hidden=true;try{window.close()}catch(e){}
+function exitApp(){if(NBACK)return KinlyApp.exit();$('exitq').hidden=true;try{window.close()}catch(e){}
   // If the phone won't let the page close itself, nothing is armed, so the next back press closes it.
   setTimeout(()=>{if(document.visibilityState==='visible')toast('Press back once more to close',null)},300)}
 addEventListener('popstate',()=>{if(USECW)return;
@@ -2134,7 +2140,8 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTheme)
 /* installable Android app when the page is hosted on its own https site (not inside Claude's frame) */
 try{if(window.top===window&&(location.protocol==='https:'||location.hostname==='localhost')){const l=document.createElement('link');l.rel='manifest';l.id='mf';setAppIcon();l.href=MF;document.head.appendChild(l);
   if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}}catch(e){}
-const hr=new Date().getHours();$('hello').innerHTML='<span>'+(hr<12?'Good morning':hr<18?'Good afternoon':'Good evening')+'</span><small>'+esc(new Date().toLocaleDateString(LOC,{weekday:'long',day:'numeric',month:'long'}))+'</small>';
+let dayNow=today();const hello=()=>{const hr=new Date().getHours();$('hello').innerHTML='<span>'+(hr<12?'Good morning':hr<18?'Good afternoon':'Good evening')+'</span><small>'+esc(new Date().toLocaleDateString(LOC,{weekday:'long',day:'numeric',month:'long'}))+'</small>';};hello();
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;hello();if(dayNow!==today()){dayNow=today();sel=dayNow;cm=spM=dayNow.slice(0,7);render(true)}});
 route();
 
 function subscribeAll(u){

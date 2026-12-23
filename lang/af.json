@@ -599,8 +599,8 @@
 "Pick n Pay near me": "Pick n Pay naby my",
 "Pick the chore you would do instead. They get a request to accept.": "Kies die taak wat jy eerder sal doen. Hulle kry 'n versoek om te aanvaar.",
 "Pick the shops you like": "Kies die winkels waarvan jy hou",
-"Pick your shops on the Me tab to see them here.": "Kies jou winkels op die Ek-oortjie om hulle hier te sien.",
-"Pick your shops on the Me tab to see them here. Prices are what your household paid.": "Kies jou winkels op die Ek-oortjie om hulle hier te sien. Pryse is wat jou huishouding betaal het.",
+"Pick your shops on the Household tab to see them here.": "Kies jou winkels op die Huishouding-oortjie om hulle hier te sien.",
+"Pick your shops on the Household tab to see them here. Prices are what your household paid.": "Kies jou winkels op die Huishouding-oortjie om hulle hier te sien. Pryse is wat jou huishouding betaal het.",
 "Plan it for tonight": "Beplan dit vir vanaand",
 "Plan it for {0}": "Beplan dit vir {0}",
 "Plan when to cook it": "Beplan wanneer om dit te kook",
@@ -1196,5 +1196,11 @@
   "Reminders on this phone": "Herinnerings op hierdie foon",
   "A quick walkthrough": "’n Vinnige toer",
   "Put it on your home screen": "Sit dit op jou tuisskerm",
-  "Sync, currency and calendar": "Sinkroniseer, geldeenheid en kalender"
+  "Sync, currency and calendar": "Sinkroniseer, geldeenheid en kalender",
+  "One-off": "Eenmalig",
+  "{0} cooks": "{0} kook",
+  "{0} ingredient": "{0} bestanddeel",
+  "{0} thing": "{0} ding",
+  "In {0} days": "Oor {0} dae",
+  "The Android app cannot show notifications yet.": "Die Android-app kan nog nie kennisgewings wys nie."
 }
