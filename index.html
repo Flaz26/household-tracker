@@ -449,7 +449,7 @@ span.rb{display:block;flex:1;min-width:0}
 {
 /* ---------- updates: version.txt on the site names the newest version; when it differs, offer a refresh ---------- */
 try{history.scrollRestoration='manual'}catch(e){}
-const APPV='3.26.1';let updShown=false;
+const APPV='3.26.2';let updShown=false;
 async function checkUpdate(){if(updShown||location.protocol!=='https:'||!navigator.onLine||window.claude)return;
   try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();
     if(/^[0-9][0-9.\-]{3,30}$/.test(v)&&v!==APPV){updShown=true;$('upd').hidden=false}}catch(e){}}
@@ -545,7 +545,7 @@ let ME={id:null,name:'',email:null,avatarUrl:'',isOwner:false},db=null,sample=nu
 /* ---------- theme: the app's own data-mode attribute, so the viewer's theme never fights it ---------- */
 const RT=document.documentElement;let theme='auto';
 try{theme=localStorage.getItem('ht-theme')||'auto'}catch(e){}
-function applyTheme(){if(theme==='auto')RT.removeAttribute('data-mode');else RT.setAttribute('data-mode',theme);
+function applyTheme(){const m=theme==='auto'&&window.KinlyApp&&KinlyApp.dark()?'dark':theme;if(m==='auto')RT.removeAttribute('data-mode');else RT.setAttribute('data-mode',m);
   if(typeof applyColors==='function')applyColors();
   const b=$('modeBtn');b.innerHTML=ICON[theme];b.setAttribute('aria-label','Colour mode: '+theme+'. Tap to change');
   for(const x of document.querySelectorAll('[data-a=theme]')){const on=x.dataset.t===theme;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)}}

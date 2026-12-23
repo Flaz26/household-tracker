@@ -6,6 +6,9 @@ Versions follow MAJOR.MINOR.PATCH:
 - **Patch** (1.2.1): bug fixes and hotfixes.
 
 Every release before this one is kept on GitHub as a `backup/vX.Y.Z` branch, so the app can be rolled back.
+## 3.26.2
+- Auto colour mode now follows your phone's dark mode in the Android app.
+
 ## 3.26.1
 - The tutorial no longer pops up on the sign-in screen. It shows once you are in.
 
